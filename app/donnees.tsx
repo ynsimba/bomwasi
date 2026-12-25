@@ -7,7 +7,7 @@ import { journalVersCsv, nomFichierExport, type FormatExport } from '@/domain/ex
 import { FeuilleEffacement } from '@/features/confidentialite/FeuilleEffacement';
 import { partagerFichier } from '@/features/donnees/partage';
 import { useSession } from '@/features/session/session';
-import { Bandeau, Bouton, Ecran, Feuille, iconesMetier, LigneListe, Texte } from '@/ui';
+import { Bandeau, Bouton, CarteListe, Ecran, Feuille, iconesMetier, LigneListe, Texte } from '@/ui';
 
 type Etat = 'repos' | 'en-cours' | 'reussi' | 'erreur';
 
@@ -42,7 +42,7 @@ export default function EcranDonnees() {
           <View className="px-ecran">
             <Texte variante="titre-3">{t('donnees.exporter')}</Texte>
           </View>
-          <View className="border-t border-encre-douce/30">
+          <CarteListe>
             <LigneListe
               testID="export-json"
               icone={iconesMetier.export}
@@ -57,15 +57,15 @@ export default function EcranDonnees() {
               sousTitre={t('donnees.csvAide', { count: nbJours })}
               onPress={() => setFormat('csv')}
             />
-          </View>
-          {etat === 'reussi' ? <Bandeau ton="succes" testID="export-reussi" message={t('donnees.reussi')} /> : null}
+          </CarteListe>
+          {etat === 'reussi' ? <Bandeau marge ton="succes" testID="export-reussi" message={t('donnees.reussi')} /> : null}
         </View>
 
         <View className="gap-2">
           <View className="px-ecran">
             <Texte variante="titre-3">{t('donnees.effacer')}</Texte>
           </View>
-          <View className="border-t border-encre-douce/30">
+          <CarteListe>
             <LigneListe
               testID="effacer-tout"
               icone={iconesMetier.suppression}
@@ -73,7 +73,7 @@ export default function EcranDonnees() {
               sousTitre={t('donnees.effacerAide')}
               onPress={() => setEffacer(true)}
             />
-          </View>
+          </CarteListe>
         </View>
       </View>
 

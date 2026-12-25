@@ -107,7 +107,7 @@ export function Ecran({
           {children}
         </ScrollView>
       )}
-      {pied ? <View className="gap-3 border-t border-encre-douce/30 px-ecran pb-2 pt-3">{pied}</View> : null}
+      {pied ? <View className="gap-3 px-ecran pb-2 pt-3">{pied}</View> : null}
     </SafeAreaView>
   );
 }

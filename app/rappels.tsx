@@ -14,7 +14,7 @@ import {
 } from '@/features/contraception/notifications';
 import { texteNotification } from '@/features/contraception/textes-notifications';
 import { useSession } from '@/features/session/session';
-import { Bandeau, Bouton, ChoixHeure, Ecran, Icone, iconesMetier, Interrupteur, Texte } from '@/ui';
+import { Bandeau, Bouton, CarteListe, ChoixHeure, Ecran, Icone, iconesMetier, Interrupteur, Texte } from '@/ui';
 
 type CleInterrupteur = 'quotidienActif' | 'relances' | 'renouvellement' | 'echeance';
 
@@ -71,16 +71,16 @@ export default function EcranRappels() {
       <View className="gap-6 pt-4">
         {permission === 'refusee' ? (
           <View className="gap-3" testID="rappels-refuses">
-            <Bandeau ton="attention" message={t('rappels.refuse')} />
+            <Bandeau marge ton="attention" message={t('rappels.refuse')} />
             <View className="px-ecran">
               <Bouton variante="secondaire" libelle={t('rappels.ouvrirReglages')} onPress={ouvrirReglagesSysteme} />
             </View>
           </View>
         ) : null}
-        {permission === 'indisponible' ? <Bandeau ton="info" testID="rappels-web" message={t('rappels.indisponible')} /> : null}
+        {permission === 'indisponible' ? <Bandeau marge ton="info" testID="rappels-web" message={t('rappels.indisponible')} /> : null}
         {permission === 'accordee' && unActif && !alarmesExactes ? (
           <View className="gap-3" testID="rappels-alarmes-exactes">
-            <Bandeau ton="info" message={t('rappels.heureApprochee')} />
+            <Bandeau marge ton="info" message={t('rappels.heureApprochee')} />
             <View className="px-ecran">
               <Bouton
                 variante="secondaire"
@@ -91,7 +91,7 @@ export default function EcranRappels() {
           </View>
         ) : null}
 
-        <View className="border-t border-encre-douce/30">
+        <CarteListe>
           <Interrupteur
             testID="rappel-quotidien"
             libelle={t('rappels.quotidien')}
@@ -108,7 +108,7 @@ export default function EcranRappels() {
               onChange={(v) => void enregistrer({ relances: v })}
             />
           ) : null}
-        </View>
+        </CarteListe>
 
         {rappels.quotidienActif ? (
           <ChoixHeure
@@ -120,7 +120,7 @@ export default function EcranRappels() {
           />
         ) : null}
 
-        <View className="border-t border-encre-douce/30">
+        <CarteListe>
           <Interrupteur
             testID="rappel-renouvellement"
             libelle={t('rappels.renouvellement')}
@@ -142,9 +142,9 @@ export default function EcranRappels() {
             valeur={reglages.masquerNom}
             onChange={(v) => void modifierReglages({ masquerNom: v }).catch(() => setErreur(true))}
           />
-        </View>
+        </CarteListe>
 
-        {erreur ? <Bandeau ton="attention" message={t('commun.erreur')} /> : null}
+        {erreur ? <Bandeau marge ton="attention" message={t('commun.erreur')} /> : null}
 
         <View className="gap-3 px-ecran" testID="apercu">
           <Texte variante="titre-3">{t('rappels.apercu')}</Texte>

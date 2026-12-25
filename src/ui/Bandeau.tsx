@@ -13,6 +13,8 @@ export interface PropsBandeau {
   message: string;
   titre?: string;
   testID?: string;
+  /** Ajoute les marges latérales de l'écran (bandeau posé hors d'un conteneur à marges). */
+  marge?: boolean;
 }
 
 interface StyleBandeau {
@@ -24,29 +26,29 @@ interface StyleBandeau {
 /** Le texte reste en `encre` (contraste AA) ; le ton est porté par l'icône, la bande et le titre. */
 const styles: Record<TonBandeau, StyleBandeau> = {
   info: {
-    classes: 'bg-indigo/10 border-indigo/40',
+    classes: 'bg-bleu/25',
     icone: iconesInterface.info,
-    tonIcone: 'indigo',
+    tonIcone: 'encre',
   },
   succes: {
-    classes: 'bg-feuille/15 border-feuille/50',
+    classes: 'bg-feuille/15',
     icone: iconesInterface.valide,
     tonIcone: 'feuille',
   },
   attention: {
-    classes: 'bg-ocre/20 border-ocre',
+    classes: 'bg-peche',
     icone: iconesInterface.alerte,
-    tonIcone: 'ocre-texte',
+    tonIcone: 'terre',
   },
   'non-valide': {
-    classes: 'bg-ocre/20 border-ocre border-dashed',
+    classes: 'bg-citron/60 border-2 border-dashed border-encre/30',
     icone: iconesInterface.alerte,
-    tonIcone: 'ocre-texte',
+    tonIcone: 'encre',
   },
 };
 
-/** Bande pleine largeur avec filets haut et bas. */
-export function Bandeau({ ton, message, titre, testID }: PropsBandeau) {
+/** Encart arrondi ; le ton est porté par l'icône, le fond et, pour « non validé », un tour en pointillés. */
+export function Bandeau({ ton, message, titre, testID, marge = false }: PropsBandeau) {
   const { t } = useTranslation();
   const style = styles[ton];
   const titreAffiche = ton === 'non-valide' ? (titre ?? t('contenu.nonValide')) : titre;
@@ -57,7 +59,7 @@ export function Bandeau({ ton, message, titre, testID }: PropsBandeau) {
       accessible
       accessibilityRole={ton === 'attention' ? 'alert' : 'text'}
       accessibilityLabel={[titreAffiche, message].filter(Boolean).join('. ')}
-      className={`flex-row items-start gap-3 border-y px-5 py-4 ${style.classes}`}
+      className={`flex-row items-start gap-3 rounded-carte px-5 py-4 ${marge ? 'mx-ecran' : ''} ${style.classes}`}
     >
       <Icone icone={style.icone} ton={style.tonIcone} />
       <View className="flex-1 gap-1">

@@ -53,7 +53,7 @@ function Touche({ libelle, onPress, onLongPress, aide, desactive, children, test
       disabled={desactive}
       onPress={onPress}
       onLongPress={onLongPress}
-      className="h-16 w-20 items-center justify-center rounded-bouton border border-encre-douce/30 bg-surface active:bg-indigo/10"
+      className="h-16 w-20 items-center justify-center rounded-full bg-surface active:bg-encre/10"
     >
       {children}
     </Pressable>

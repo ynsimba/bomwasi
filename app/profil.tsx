@@ -47,6 +47,7 @@ export default function EcranProfil() {
     <Ecran testID="ecran-profil" onRetour={() => router.back()} titre={t('profil.titre')}>
       <View className="gap-8 pt-4">
         <Groupe titre={t('profil.durees')} aide={t('profil.dureesAide')}>
+          {reglages.dureeCycle === null ? <Texte variante="corps-fort">{t('demarrage.durees.cycle')}</Texte> : null}
           {reglages.dureeCycle !== null ? (
             <Compteur
               testID="profil-cycle"
@@ -64,6 +65,7 @@ export default function EcranProfil() {
             selectionnee={reglages.dureeCycle === null}
             onPress={() => modifier({ dureeCycle: reglages.dureeCycle === null ? DUREE_CYCLE_INITIALE : null })}
           />
+          {reglages.dureeRegles === null ? <Texte variante="corps-fort">{t('demarrage.durees.regles')}</Texte> : null}
           {reglages.dureeRegles !== null ? (
             <Compteur
               testID="profil-regles"
@@ -131,7 +133,7 @@ export default function EcranProfil() {
           </Texte>
         </Groupe>
 
-        {erreur ? <Bandeau ton="attention" message={t('commun.erreur')} /> : null}
+        {erreur ? <Bandeau marge ton="attention" message={t('commun.erreur')} /> : null}
       </View>
     </Ecran>
   );

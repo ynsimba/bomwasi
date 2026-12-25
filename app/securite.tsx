@@ -9,7 +9,7 @@ import { authentifier, biometrieDisponible } from '@/features/confidentialite/bi
 import { definirPin, supprimerPin, verifierPin } from '@/features/confidentialite/pin';
 import { libelleAttente } from '@/features/confidentialite/Verrou';
 import { useSession } from '@/features/session/session';
-import { Bandeau, ClavierPin, Ecran, iconesMetier, Interrupteur, LigneListe, Puce, Texte } from '@/ui';
+import { Bandeau, CarteListe, ClavierPin, Ecran, iconesMetier, Interrupteur, LigneListe, Puce, Texte } from '@/ui';
 
 /** Parcours du code : vérifier l'actuel, puis saisir et confirmer le nouveau. */
 type Parcours = 'creer' | 'changer' | 'supprimer';
@@ -128,13 +128,13 @@ export default function EcranSecurite() {
   return (
     <Ecran testID="ecran-securite" onRetour={() => router.back()} titre={t('securite.titre')}>
       <View className="gap-8 pt-4">
-        {message ? <Bandeau ton="succes" testID="securite-message" message={message} /> : null}
+        {message ? <Bandeau marge ton="succes" testID="securite-message" message={message} /> : null}
 
         <View className="gap-2">
           <View className="px-ecran">
             <Texte variante="titre-3">{t('securite.code')}</Texte>
           </View>
-          <View className="border-t border-encre-douce/30">
+          <CarteListe>
             {pinActif ? (
               <>
                 <LigneListe
@@ -169,7 +169,7 @@ export default function EcranSecurite() {
                 onChange={(v) => void basculerBiometrie(v)}
               />
             ) : null}
-          </View>
+          </CarteListe>
           {pinActif ? (
             <View className="px-ecran">
               <Texte variante="petit" ton="encre-douce">
@@ -197,7 +197,7 @@ export default function EcranSecurite() {
           </View>
         ) : null}
 
-        <View className="border-t border-encre-douce/30">
+        <CarteListe>
           <Interrupteur
             testID="securite-captures"
             libelle={t('securite.captures')}
@@ -205,9 +205,9 @@ export default function EcranSecurite() {
             valeur={reglages.bloquerCaptures}
             onChange={(v) => modifier({ bloquerCaptures: v })}
           />
-        </View>
+        </CarteListe>
 
-        {erreur ? <Bandeau ton="attention" message={t('commun.erreur')} /> : null}
+        {erreur ? <Bandeau marge ton="attention" message={t('commun.erreur')} /> : null}
       </View>
     </Ecran>
   );

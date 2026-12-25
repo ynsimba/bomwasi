@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { ajouterJours } from '@/domain/dates';
 import { NB_ETAPES_DEMARRAGE, useBrouillonDemarrage } from '@/features/session/demarrage';
 import { useSession } from '@/features/session/session';
-import { Bouton, Ecran, Feuille, iconesMetier, libelleDateLong, LigneListe, SelecteurDate } from '@/ui';
+import { Bouton, CarteListe, Ecran, Feuille, iconesMetier, libelleDateLong, LigneListe, SelecteurDate } from '@/ui';
 
 export default function DernieresRegles() {
   const { t } = useTranslation();
@@ -44,14 +44,14 @@ export default function DernieresRegles() {
       }
     >
       <View className="pt-4">
-        <View className="border-t border-encre-douce/30">
+        <CarteListe>
           <LigneListe
             testID="choisir-date"
             icone={iconesMetier.calendrier}
             titre={date ? t('demarrage.regles.date', { date: libelleDateLong(t, date) }) : t('demarrage.regles.choisir')}
             onPress={() => setFeuille(true)}
           />
-        </View>
+        </CarteListe>
       </View>
       <Feuille visible={feuille} titre={t('demarrage.regles.choisir')} onFermer={() => setFeuille(false)}>
         <SelecteurDate

@@ -16,8 +16,8 @@ export interface PropsEtatVide {
 export function EtatVide({ icone, titre, message, action }: PropsEtatVide) {
   return (
     <View className="items-center gap-3 px-5 py-8">
-      <View className="h-16 w-16 items-center justify-center rounded-full border border-encre-douce/40 bg-surface">
-        <Icone icone={icone} ton="indigo" />
+      <View className="h-20 w-20 items-center justify-center rounded-full bg-lilas">
+        <Icone icone={icone} ton="encre" />
       </View>
       <Texte variante="titre-3" className="text-center">
         {titre}

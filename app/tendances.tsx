@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
@@ -13,11 +13,11 @@ import {
   Bandeau,
   Bouton,
   CarteAction,
-  Degrade,
+  CarteListe,
+  CarteVedette,
   Ecran,
   EtatVide,
   Feuille,
-  Icone,
   iconesInterface,
   iconesMetier,
   libelleJourMois,
@@ -71,7 +71,8 @@ export default function Tendances() {
         </View>
       ) : null}
 
-      <View className="gap-4 px-ecran pb-8">
+      <View className="gap-4 pb-8">
+        <View className="gap-4 px-ecran">
         <Texte variante="titre-3">{t('tendances.ressenti')}</Texte>
         <View className="flex-row gap-4">
           <CarteAction
@@ -89,22 +90,15 @@ export default function Tendances() {
             onPress={() => router.push('/comprendre')}
           />
         </View>
-        <Pressable
+        </View>
+        <CarteVedette
           testID="tendances-soignant"
-          accessibilityRole="button"
-          accessibilityLabel={`${t('tendances.soignantTitre')}. ${t('tendances.soignantTexte')}`}
+          titre={t('tendances.soignantTitre')}
+          texte={t('tendances.soignantTexte')}
+          arrets={[{ couleur: 'rose', opacite: 0.75 }, { couleur: 'peche' }, { couleur: 'lilas' }]}
+          icone={iconesInterface.ouvrir}
           onPress={() => router.push('/donnees')}
-          className="min-h-32 flex-row items-end gap-4 overflow-hidden rounded-carte p-5 active:opacity-80"
-        >
-          <Degrade arrets={[{ couleur: 'rose', opacite: 0.75 }, { couleur: 'peche' }, { couleur: 'lilas' }]} sens="horizontal" rayon={28} />
-          <View className="flex-1 gap-1">
-            <Texte variante="titre-2">{t('tendances.soignantTitre')}</Texte>
-            <Texte variante="petit">{t('tendances.soignantTexte')}</Texte>
-          </View>
-          <View className="h-14 w-14 items-center justify-center rounded-full bg-indigo">
-            <Icone icone={iconesInterface.ouvrir} taille={24} ton="sur-indigo" />
-          </View>
-        </Pressable>
+        />
       </View>
 
       {tendances ? (
@@ -115,7 +109,7 @@ export default function Tendances() {
               {t('tendances.resume', { n: tendances.nbCycles })}
             </Texte>
           </View>
-          <View className="border-t border-encre-douce/30">
+          <CarteListe>
             <LigneListe titre={t('tendances.moyenne')} valeur={jours(tendances.dureeMoyenne)} />
             <LigneListe titre={t('tendances.mediane')} valeur={jours(tendances.dureeMediane)} />
             <LigneListe
@@ -126,7 +120,7 @@ export default function Tendances() {
                 ecart: tendances.variabilite,
               })}
             />
-          </View>
+          </CarteListe>
           <View className="gap-2">
             <View className="px-ecran">
               <Texte variante="titre-3">{t('tendances.symptomes')}</Texte>
@@ -138,7 +132,7 @@ export default function Tendances() {
                 </Texte>
               </View>
             ) : (
-              <View className="border-t border-encre-douce/30">
+              <CarteListe>
                 {tendances.symptomesRecurrents.map((s) => (
                   <LigneListe
                     key={s.symptome}
@@ -146,7 +140,7 @@ export default function Tendances() {
                     valeur={t('tendances.symptomeCycles', { n: s.cycles, total: tendances.nbCycles })}
                   />
                 ))}
-              </View>
+              </CarteListe>
             )}
           </View>
         </View>
@@ -166,9 +160,9 @@ export default function Tendances() {
               <Bandeau ton="attention" message={t('commun.erreur')} />
             </View>
           ) : null}
-          <View className="border-t border-encre-douce/30">
+          <CarteListe>
             {[...cycles].reverse().map((c) => (
-              <View key={c.debut} className="gap-2 border-b border-encre-douce/30 px-ecran py-3" testID={`cycle-${c.debut}`}>
+              <View key={c.debut} className="gap-2 px-5 py-3" testID={`cycle-${c.debut}`}>
                 <View className="flex-row items-center justify-between gap-3">
                   <View className="flex-1">
                     <Texte variante="corps">
@@ -201,7 +195,7 @@ export default function Tendances() {
                 ) : null}
               </View>
             ))}
-          </View>
+          </CarteListe>
         </View>
       ) : null}
 

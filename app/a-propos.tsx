@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { contenusMedicaux, sourcesContenus } from '@/features/contraception/contenus';
-import { Ecran, iconesInterface, LigneListe, Texte } from '@/ui';
+import { CarteListe, Ecran, iconesInterface, LigneListe, Texte } from '@/ui';
 
 export default function EcranAPropos() {
   const { t } = useTranslation();
@@ -30,14 +30,14 @@ export default function EcranAPropos() {
           <View className="px-ecran">
             <Texte variante="titre-3">{t('aPropos.versions')}</Texte>
           </View>
-          <View className="border-t border-encre-douce/30">
+          <CarteListe>
             <LigneListe testID="version-app" titre={t('aPropos.versionApp')} valeur={version} />
             <LigneListe
               testID="version-contenus"
               titre={t('aPropos.versionContenus', { version: versionContenus })}
               sousTitre={t('aPropos.etatContenus', { valides: nbValides, total: contenusMedicaux.length })}
             />
-          </View>
+          </CarteListe>
         </View>
 
         <View className="gap-2">
@@ -47,7 +47,7 @@ export default function EcranAPropos() {
               {t('aPropos.sourcesAide')}
             </Texte>
           </View>
-          <View className="border-t border-encre-douce/30">
+          <CarteListe>
             {sources.map((s) => (
               <LigneListe
                 key={s.url}
@@ -57,7 +57,7 @@ export default function EcranAPropos() {
                 onPress={() => void Linking.openURL(s.url)}
               />
             ))}
-          </View>
+          </CarteListe>
         </View>
       </View>
     </Ecran>

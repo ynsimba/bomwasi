@@ -2,6 +2,7 @@ import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
+import { Embleme } from '@/features/accueil/Embleme';
 import { NB_ETAPES_DEMARRAGE, useBrouillonDemarrage } from '@/features/session/demarrage';
 import { langues } from '@/i18n';
 import { Bouton, Ecran, Puce, Texte, usePreferences } from '@/ui';
@@ -27,7 +28,10 @@ export default function Bienvenue() {
         />
       }
     >
-      <View className="gap-3 px-ecran pt-6">
+      <View className="py-6">
+        <Embleme />
+      </View>
+      <View className="gap-3 px-ecran">
         <Texte variante="etiquette">{t('demarrage.bienvenue.langue')}</Texte>
         <View accessibilityRole="radiogroup" className="flex-row flex-wrap gap-2">
           {langues.map((l) => (

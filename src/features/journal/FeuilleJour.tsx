@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import type { NatureJour } from '@/domain/cycle';
 import type { DateCivile } from '@/domain/dates';
 import { useSession } from '@/features/session/session';
-import { Bandeau, Bouton, Feuille, libelleJourSemaine, LigneListe, Texte } from '@/ui';
+import { Bandeau, Bouton, CarteListe, Feuille, libelleJourSemaine, LigneListe, Texte } from '@/ui';
 
 export interface PropsFeuilleJour {
   date: DateCivile | null;
@@ -48,7 +48,7 @@ export function FeuilleJour({ date, nature, jour, onFermer, onModifier }: PropsF
           ) : null}
 
           {note ? (
-            <View className="-mx-5 border-t border-encre-douce/30">
+            <CarteListe marge={false}>
               {note.flux ? <LigneListe titre={t('journal.flux')} valeur={t(`journal.fluxValeurs.${note.flux}`)} /> : null}
               {note.douleur !== null ? (
                 <LigneListe
@@ -64,7 +64,7 @@ export function FeuilleJour({ date, nature, jour, onFermer, onModifier }: PropsF
                 />
               ) : null}
               {note.note ? <LigneListe titre={t('journal.note')} sousTitre={note.note} /> : null}
-            </View>
+            </CarteListe>
           ) : (
             <Texte variante="corps" ton="encre-douce">
               {futur ? t('jour.futur') : t('jour.aucuneNote')}

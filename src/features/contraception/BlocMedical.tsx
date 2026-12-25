@@ -22,7 +22,7 @@ export function BlocMedical({ paragraphes, bandeau = true, testID }: PropsBlocMe
   const repli = paragraphes.some((p) => p.repli);
   return (
     <View className="gap-3" testID={testID}>
-      {brouillon ? <Bandeau ton="non-valide" message={t('contenu.nonValideDetail')} testID="bandeau-non-valide" /> : null}
+      {brouillon ? <Bandeau marge ton="non-valide" message={t('contenu.nonValideDetail')} testID="bandeau-non-valide" /> : null}
       {repli ? (
         <View className="px-ecran">
           <Texte variante="petit" ton="encre-douce">

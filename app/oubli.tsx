@@ -229,7 +229,7 @@ export default function EcranOubli() {
                 />
               </View>
             ) : null}
-            <Bandeau ton="info" message={t('oubli.soignant')} />
+            <Bandeau marge ton="info" message={t('oubli.soignant')} />
           </View>
         ) : null}
       </View>

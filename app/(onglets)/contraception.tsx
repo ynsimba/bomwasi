@@ -19,20 +19,7 @@ import { formatsPlaquette, methodesAEcheance, type FormatPlaquette, type Methode
 import { GrillePlaquette } from '@/features/contraception/GrillePlaquette';
 import { methodeCourante, plaquetteEnCours } from '@/features/session/selecteurs';
 import { useSession } from '@/features/session/session';
-import {
-  Bandeau,
-  Bouton,
-  Ecran,
-  Feuille,
-  iconesInterface,
-  iconesMetier,
-  libelleDateLong,
-  libelleJourMois,
-  LigneListe,
-  Puce,
-  SelecteurDate,
-  Texte,
-} from '@/ui';
+import { Bandeau, Bouton, CarteListe, CarteVedette, Ecran, Feuille, iconesInterface, iconesMetier, libelleDateLong, libelleJourMois, LigneListe, Puce, SelecteurDate, Texte } from '@/ui';
 
 /** Échéance proche : bandeau d'information à partir de 14 jours avant. */
 const JOURS_ECHEANCE_PROCHE = 14;
@@ -156,6 +143,7 @@ function SectionPilule({ methode, jour }: { methode: Methode; jour: DateCivile }
           </View>
           {renouveler ? (
             <Bandeau
+              marge
               ton="info"
               testID="alerte-renouvellement"
               message={t('plaquette.renouvellement', { date: libelleJourMois(t, dernierJourPlaquette(plaquette)) })}
@@ -191,14 +179,14 @@ function SectionPilule({ methode, jour }: { methode: Methode; jour: DateCivile }
           />
         </View>
       )}
-      <View className="border-t border-encre-douce/30">
+      <CarteListe>
         <LigneListe
           testID="lien-oubli"
           icone={iconesMetier.contraception}
           titre={t('contraception.oubli')}
           onPress={() => router.push('/oubli')}
         />
-      </View>
+      </CarteListe>
       {feuille ? (
         <FeuillePlaquette methode={methode} precedente={plaquette} jour={jour} onFermer={() => setFeuille(false)} />
       ) : null}
@@ -213,7 +201,7 @@ function EtatEcheance({ methode, jour }: { methode: Methode; jour: DateCivile })
   const restants = joursAvantEcheance(methode, jour);
   if (echeance === null || restants === null) {
     return (
-      <View className="border-t border-encre-douce/30">
+      <CarteListe>
         <LigneListe
           testID="echeance-a-renseigner"
           icone={iconesInterface.heure}
@@ -221,12 +209,12 @@ function EtatEcheance({ methode, jour }: { methode: Methode; jour: DateCivile })
           sousTitre={t('contraception.echeanceInconnueAide')}
           onPress={() => router.push({ pathname: '/methode', params: { modifier: '1' } })}
         />
-      </View>
+      </CarteListe>
     );
   }
   return (
     <View className="gap-3">
-      <View className="border-t border-encre-douce/30">
+      <CarteListe>
         <LigneListe
           testID="echeance"
           icone={iconesInterface.heure}
@@ -236,11 +224,11 @@ function EtatEcheance({ methode, jour }: { methode: Methode; jour: DateCivile })
           }
           onPress={() => router.push({ pathname: '/methode', params: { modifier: '1' } })}
         />
-      </View>
+      </CarteListe>
       {restants < 0 ? (
-        <Bandeau ton="attention" testID="echeance-depassee" message={t('contraception.echeanceDepassee')} />
+        <Bandeau marge ton="attention" testID="echeance-depassee" message={t('contraception.echeanceDepassee')} />
       ) : restants <= JOURS_ECHEANCE_PROCHE ? (
-        <Bandeau ton="info" testID="echeance-proche" message={t('contraception.echeanceProche')} />
+        <Bandeau marge ton="info" testID="echeance-proche" message={t('contraception.echeanceProche')} />
       ) : null}
     </View>
   );
@@ -264,45 +252,42 @@ export default function OngletContraception() {
     <Ecran testID="ecran-contraception" bords={['top']} titre={t('onglets.contraception')}>
       <View className="gap-8 pt-2">
         <Section titre={t('contraception.maMethode')}>
-          <View className="border-t border-encre-douce/30">
-            <LigneListe
-              testID="methode-courante"
-              icone={iconesMetier.contraception}
-              titre={courante ? t(`methodes.${courante.type}`) : t('contraception.aucuneMethode')}
-              sousTitre={
-                courante
-                  ? [
-                      t('contraception.depuis', { date: libelleDateLong(t, courante.debut) }),
-                      courante.type === 'pilule_progestative' && courante.sousType
-                        ? t(`contraception.sousTypes.${courante.sousType}`)
-                        : null,
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')
-                  : t('contraception.aucuneAide')
-              }
-            />
-            <LigneListe
-              testID="changer-methode"
-              icone={iconesInterface.modifier}
-              titre={t(courante && courante.type !== 'aucune' ? 'contraception.changer' : 'contraception.choisir')}
-              onPress={() => router.push('/methode')}
-            />
-          </View>
+          <CarteVedette
+            testID="changer-methode"
+            testIDTitre="methode-courante"
+            titre={courante ? t(`methodes.${courante.type}`) : t('contraception.aucuneMethode')}
+            texte={
+              courante
+                ? [
+                    t('contraception.depuis', { date: libelleDateLong(t, courante.debut) }),
+                    courante.type === 'pilule_progestative' && courante.sousType
+                      ? t(`contraception.sousTypes.${courante.sousType}`)
+                      : null,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')
+                : t('contraception.aucuneAide')
+            }
+            arrets={[{ couleur: 'lilas' }, { couleur: 'bleu', opacite: 0.6 }]}
+            icone={iconesInterface.modifier}
+            libelleAction={t(courante && courante.type !== 'aucune' ? 'contraception.changer' : 'contraception.choisir')}
+            onPress={() => router.push('/methode')}
+          />
           {courante && methodesAEcheance.has(courante.type) ? <EtatEcheance methode={courante} jour={jour} /> : null}
         </Section>
 
         {estPilule(courante) ? <SectionPilule methode={courante} jour={jour} /> : null}
 
         <Section titre={t('contraception.urgenceTitre')}>
-          <View className="border-t border-encre-douce/30">
-            <LigneListe
-              testID="lien-urgence"
-              icone={iconesMetier.urgence}
-              titre={t('contraception.urgence')}
-              sousTitre={t('contraception.urgenceAide')}
-              onPress={() => router.push('/urgence')}
-            />
+          <CarteVedette
+            testID="lien-urgence"
+            titre={t('contraception.urgence')}
+            texte={t('contraception.urgenceAide')}
+            arrets={[{ couleur: 'rose', opacite: 0.75 }, { couleur: 'peche' }]}
+            icone={iconesInterface.ouvrir}
+            onPress={() => router.push('/urgence')}
+          />
+          <CarteListe>
             {rapportsRecents.map((r) => (
               <LigneListe
                 key={r.id}
@@ -311,11 +296,11 @@ export default function OngletContraception() {
                 onPress={() => router.push({ pathname: '/urgence/[id]', params: { id: r.id } })}
               />
             ))}
-          </View>
+          </CarteListe>
         </Section>
 
         <Section titre={t('contraception.rappelsTitre')}>
-          <View className="border-t border-encre-douce/30">
+          <CarteListe>
             <LigneListe
               testID="lien-rappels"
               icone={iconesMetier.rappel}
@@ -323,12 +308,12 @@ export default function OngletContraception() {
               sousTitre={t('contraception.rappelsAide')}
               onPress={() => router.push('/rappels')}
             />
-          </View>
+          </CarteListe>
         </Section>
 
         {historique.length > 0 ? (
           <Section titre={t('contraception.historique')}>
-            <View className="border-t border-encre-douce/30">
+            <CarteListe>
               {historique.map((m) => (
                 <LigneListe
                   key={m.id}
@@ -339,7 +324,7 @@ export default function OngletContraception() {
                   })}
                 />
               ))}
-            </View>
+            </CarteListe>
           </Section>
         ) : null}
       </View>

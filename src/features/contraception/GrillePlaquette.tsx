@@ -26,10 +26,10 @@ function etatComprime(pris: boolean, position: number, positionAujourdhui: numbe
 
 /** Forme et contenu distinguent les états, pas seulement la couleur. */
 const classesCase: Record<EtatComprime, string> = {
-  pris: 'border-2 border-indigo bg-indigo',
-  aujourdhui: 'border-2 border-indigo bg-surface',
-  manque: 'border-2 border-dashed border-ocre bg-surface',
-  futur: 'border border-encre-douce/40 bg-surface',
+  pris: 'bg-indigo',
+  aujourdhui: 'border-2 border-pervenche bg-fond',
+  manque: 'border-2 border-dashed border-terre bg-rose-pale',
+  futur: 'bg-fond',
 };
 
 /**
@@ -57,7 +57,7 @@ export function GrillePlaquette({ plaquette, prises, jour, progestative, onBascu
 
   return (
     <View className="gap-3" testID="grille-plaquette">
-      <View className="gap-2 px-3">
+      <View className="mx-ecran gap-2 rounded-carte bg-surface p-2">
         {lignes.map((ligne) => (
           <View key={ligne[0]} className="flex-row">
             {ligne.map((position) => {
@@ -85,7 +85,7 @@ export function GrillePlaquette({ plaquette, prises, jour, progestative, onBascu
                   className="h-12 flex-1 items-center justify-center"
                 >
                   <View
-                    className={`h-11 w-11 items-center justify-center ${actif ? 'rounded-full' : 'rounded-champ'} ${classesCase[etat]}`}
+                    className={`h-11 w-11 items-center justify-center ${actif ? 'rounded-full' : 'rounded-xl'} ${classesCase[etat]}`}
                   >
                     {pris ? (
                       <Icone icone={iconesInterface.valide} ton="sur-indigo" taille={22} />

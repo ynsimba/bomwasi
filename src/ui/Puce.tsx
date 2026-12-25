@@ -26,7 +26,7 @@ export function Puce({ libelle, selectionnee, onPress, mode = 'case', testID }: 
       accessibilityState={{ checked: selectionnee }}
       onPress={onPress}
       className={`min-h-12 flex-row items-center gap-2 rounded-bouton border px-4 py-2 ${
-        selectionnee ? 'border-indigo bg-indigo' : 'border-encre-douce bg-surface'
+        selectionnee ? 'border-indigo bg-indigo' : 'border-encre/15 bg-surface'
       }`}
     >
       {selectionnee ? <Icone icone={iconesInterface.valide} taille={22} ton="sur-indigo" /> : null}

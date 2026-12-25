@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { structuresAnnuaire } from '@/features/contraception/contenus';
-import { Bandeau, Ecran, EtatVide, iconesMetier, LigneListe, Texte } from '@/ui';
+import { EtatVide, Bandeau, CarteListe, Ecran, iconesMetier, LigneListe, Texte } from '@/ui';
 
 /**
  * Annuaire local chargé depuis content/annuaire. Aucune adresse ni aucun numéro
@@ -26,8 +26,8 @@ export default function EcranAide() {
         </View>
       ) : (
         <View className="gap-4 pt-4">
-          {brouillon ? <Bandeau ton="non-valide" message={t('contenu.nonValideDetail')} /> : null}
-          <View className="border-t border-encre-douce/30">
+          {brouillon ? <Bandeau marge ton="non-valide" message={t('contenu.nonValideDetail')} /> : null}
+          <CarteListe>
             {structures.map((s) => (
               <LigneListe
                 key={s.id}
@@ -38,7 +38,7 @@ export default function EcranAide() {
                   .join(' · ')}
               />
             ))}
-          </View>
+          </CarteListe>
         </View>
       )}
     </Ecran>

@@ -165,7 +165,7 @@ export default function EcranMethode() {
           </Groupe>
         ) : null}
 
-        {erreur ? <Bandeau ton="attention" message={t('commun.erreur')} /> : null}
+        {erreur ? <Bandeau marge ton="attention" message={t('commun.erreur')} /> : null}
       </View>
     </Ecran>
   );

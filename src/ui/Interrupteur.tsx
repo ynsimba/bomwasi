@@ -1,4 +1,4 @@
-import { Switch, View } from 'react-native';
+import { Platform, Switch, View } from 'react-native';
 
 import { Texte } from './Texte';
 import { useCouleurs } from './theme';
@@ -16,7 +16,7 @@ export interface PropsInterrupteur {
 export function Interrupteur({ libelle, aide, valeur, onChange, desactive, testID }: PropsInterrupteur) {
   const c = useCouleurs();
   return (
-    <View className="min-h-14 flex-row items-center gap-4 border-b border-encre-douce/30 px-ecran py-3">
+    <View className="min-h-14 flex-row items-center gap-4 px-5 py-3">
       <View className="flex-1 gap-1">
         <Texte variante="corps">{libelle}</Texte>
         {aide ? (
@@ -33,7 +33,9 @@ export function Interrupteur({ libelle, aide, valeur, onChange, desactive, testI
         disabled={desactive}
         onValueChange={onChange}
         trackColor={{ false: c['encre-douce'], true: c.indigo }}
-        thumbColor={c.surface}
+        thumbColor={c.fond}
+        // react-native-web ignore thumbColor quand l'interrupteur est activé.
+        {...(Platform.OS === 'web' ? { activeThumbColor: c.fond } : null)}
       />
     </View>
   );

@@ -8,8 +8,10 @@ import { Bandeau, Bouton, Ecran, Icone, iconesMetier, Texte, type LucideIcon } f
 
 function Point({ icone, texte }: { icone: LucideIcon; texte: string }) {
   return (
-    <View className="flex-row gap-4 border-b border-encre-douce/30 py-4" accessible accessibilityLabel={texte}>
-      <Icone icone={icone} ton="indigo" />
+    <View className="flex-row items-center gap-4 rounded-carte bg-surface p-4" accessible accessibilityLabel={texte}>
+      <View className="h-12 w-12 items-center justify-center rounded-full bg-lilas">
+        <Icone icone={icone} ton="encre" />
+      </View>
       <View className="flex-1">
         <Texte variante="corps">{texte}</Texte>
       </View>
@@ -30,7 +32,7 @@ export default function ConfidentialiteDemarrage() {
       titre={t('demarrage.confidentialite.titre')}
       pied={<Bouton libelle={t('commun.continuer')} onPress={() => router.push('/naissance')} />}
     >
-      <View className="px-ecran pt-2">
+      <View className="gap-3 px-ecran pt-2">
         <Point icone={iconesMetier.flux} texte={t('demarrage.confidentialite.stocke')} />
         <Point icone={iconesMetier.verrou} texte={t('demarrage.confidentialite.ou')} />
         <Point icone={iconesMetier.masquer} texte={t('demarrage.confidentialite.jamais')} />

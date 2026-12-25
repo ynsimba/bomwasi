@@ -55,10 +55,13 @@ export function Feuille({ visible, titre, onFermer, children, testID }: PropsFeu
           style={{ maxHeight: '92%' }}
         >
           <View
-            className="shrink rounded-t-feuille border-t border-encre-douce/40 bg-surface"
+            className="shrink rounded-t-feuille bg-fond"
             style={{ paddingBottom: marges.bottom + 20 }}
           >
-          <View className="flex-row items-center justify-between gap-2 pb-2 pl-5 pr-2 pt-3">
+          <View className="items-center pt-3">
+            <View className="h-1.5 w-12 rounded-full bg-encre/15" />
+          </View>
+          <View className="flex-row items-center justify-between gap-2 pb-2 pl-5 pr-3 pt-2">
             <View className="shrink">
               <Texte variante="titre-3">{titre}</Texte>
             </View>
@@ -66,7 +69,7 @@ export function Feuille({ visible, titre, onFermer, children, testID }: PropsFeu
               accessibilityRole="button"
               accessibilityLabel={t('commun.fermer')}
               onPress={onFermer}
-              className="h-12 w-12 items-center justify-center rounded-bouton"
+              className="h-12 w-12 items-center justify-center rounded-full bg-surface"
             >
               <Icone icone={iconesInterface.fermer} />
             </Pressable>

@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { articleMedical, idsArticles, langueContenu, rechercherArticles } from '@/features/contraception/contenus';
-import { Bandeau, Champ, Ecran, EtatVide, iconesInterface, iconesMetier, LigneListe } from '@/ui';
+import { Bandeau, CarteListe, Champ, Ecran, EtatVide, iconesInterface, iconesMetier, LigneListe } from '@/ui';
 
 /** Articles courts disponibles hors ligne, avec recherche locale (aucune requête réseau). */
 export default function EcranComprendre() {
@@ -30,7 +30,7 @@ export default function EcranComprendre() {
           />
         </View>
         {brouillon ? (
-          <Bandeau ton="non-valide" testID="bandeau-non-valide" message={t('contenu.nonValideDetail')} />
+          <Bandeau marge ton="non-valide" testID="bandeau-non-valide" message={t('contenu.nonValideDetail')} />
         ) : null}
         {resultats.length === 0 ? (
           <EtatVide
@@ -40,7 +40,8 @@ export default function EcranComprendre() {
             action={{ libelle: t('comprendre.effacer'), onPress: () => setRequete('') }}
           />
         ) : (
-          <View className="border-t border-encre-douce/30" accessibilityLiveRegion="polite">
+          <View accessibilityLiveRegion="polite">
+            <CarteListe>
             {resultats.map((a) => (
               <LigneListe
                 key={a.id}
@@ -50,6 +51,7 @@ export default function EcranComprendre() {
                 onPress={() => router.push({ pathname: '/article/[id]', params: { id: a.id } })}
               />
             ))}
+            </CarteListe>
           </View>
         )}
       </View>

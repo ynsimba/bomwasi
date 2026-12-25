@@ -8,7 +8,7 @@ import { dateTestGrossesse, etatUrgence, heuresEcoulees, heuresRestantes } from 
 import { BlocMedical } from '@/features/contraception/BlocMedical';
 import { useParagraphesMedicaux, type IdTexteMedical } from '@/features/contraception/contenus';
 import { useSession } from '@/features/session/session';
-import { Bandeau, Bouton, Ecran, EtatVide, iconesMetier, libelleDateLong, LigneListe, Texte } from '@/ui';
+import { Bandeau, Bouton, CarteListe, Degrade, Ecran, EtatVide, iconesMetier, libelleDateLong, LigneListe, Texte } from '@/ui';
 
 /** Rafraîchit l'affichage ; le calcul repart toujours de l'heure enregistrée du rapport. */
 const RAFRAICHISSEMENT_MS = 60_000;
@@ -82,11 +82,12 @@ export default function UrgenceSituation() {
     >
       <View className="gap-8 pt-2">
         {brouillon ? (
-          <Bandeau ton="non-valide" testID="bandeau-non-valide" message={t('contenu.nonValideDetail')} />
+          <Bandeau marge ton="non-valide" testID="bandeau-non-valide" message={t('contenu.nonValideDetail')} />
         ) : null}
 
-        <View className="gap-1 px-ecran" accessibilityLiveRegion="polite">
-          <Texte variante="corps-fort" testID="urgence-ecoule">
+        <View className="mx-ecran gap-1 overflow-hidden rounded-carte px-5 py-5" accessibilityLiveRegion="polite">
+          <Degrade arrets={agir ? [{ couleur: 'rose', opacite: 0.75 }, { couleur: 'peche' }] : [{ couleur: 'surface' }]} sens="horizontal" rayon={28} />
+          <Texte variante="titre-3" testID="urgence-ecoule">
             {heures < 1 ? t('urgence.ecouleMoinsUneHeure') : t('urgence.ecoule', { count: Math.floor(heures) })}
           </Texte>
           {agir ? (
@@ -124,7 +125,7 @@ export default function UrgenceSituation() {
           </View>
         </Section>
 
-        <View className="border-t border-encre-douce/30">
+        <CarteListe>
           <LigneListe
             testID="lien-pas-voulu"
             icone={iconesMetier.soin}
@@ -132,7 +133,7 @@ export default function UrgenceSituation() {
             sousTitre={t('urgence.pasVouluAide')}
             onPress={() => router.push('/urgence/pas-voulu')}
           />
-        </View>
+        </CarteListe>
 
         <View className="gap-3 px-ecran">
           {confirmer ? (

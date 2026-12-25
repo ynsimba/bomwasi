@@ -3,7 +3,7 @@ import { useRouter, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { useSession } from '@/features/session/session';
-import { Ecran, iconesInterface, iconesMetier, LigneListe, Texte, type LucideIcon } from '@/ui';
+import { CarteListe, Ecran, iconesInterface, iconesMetier, LigneListe, type LucideIcon, Texte } from '@/ui';
 
 interface Entree {
   testID: string;
@@ -63,7 +63,7 @@ export default function OngletMoi() {
             <View className="px-ecran">
               <Texte variante="titre-3">{s.titre}</Texte>
             </View>
-            <View className="border-t border-encre-douce/30">
+            <CarteListe>
               {s.entrees.map((e) => (
                 <LigneListe
                   key={e.testID}
@@ -74,7 +74,7 @@ export default function OngletMoi() {
                   onPress={() => router.push(e.route)}
                 />
               ))}
-            </View>
+            </CarteListe>
           </View>
         ))}
       </View>

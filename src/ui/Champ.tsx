@@ -14,7 +14,7 @@ export interface PropsChamp
   erreur?: string | null;
 }
 
-/** Champ de saisie : rayon 6, ≥ 48 dp, erreur signalée par icône, texte et bordure. */
+/** Champ de saisie : rayon 24, ≥ 48 dp, erreur signalée par icône, texte et bordure. */
 export function Champ({ libelle, aide, erreur, onFocus, onBlur, ...reste }: PropsChamp) {
   const { t, i18n } = useTranslation();
   const couleurs = useCouleurs();
@@ -47,7 +47,7 @@ export function Champ({ libelle, aide, erreur, onFocus, onBlur, ...reste }: Prop
           setActif(false);
           onBlur?.(e);
         }}
-        className={`min-h-12 rounded-champ bg-surface px-3 py-2 text-encre ${classesTexte('corps', langueActive(i18n.language))} ${bordure}`}
+        className={`min-h-14 rounded-3xl bg-surface px-5 py-3 text-encre ${classesTexte('corps', langueActive(i18n.language))} ${bordure}`}
         {...reste}
       />
       {erreur ? (

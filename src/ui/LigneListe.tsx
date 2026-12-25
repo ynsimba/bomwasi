@@ -16,7 +16,7 @@ export interface PropsLigneListe {
   testID?: string;
 }
 
-/** Ligne pleine largeur, séparée par un filet de 1 px (pas de carte). */
+/** Ligne d'un groupe `CarteListe` : icône dans une pastille ronde, chevron si elle mène ailleurs. */
 export function LigneListe({
   titre,
   sousTitre,
@@ -28,7 +28,11 @@ export function LigneListe({
 }: PropsLigneListe) {
   const contenu: ReactNode = (
     <>
-      {icone ? <Icone icone={icone} ton="indigo" /> : null}
+      {icone ? (
+        <View className="h-10 w-10 items-center justify-center rounded-full bg-fond">
+          <Icone icone={icone} taille={22} ton="encre" />
+        </View>
+      ) : null}
       <View className="flex-1 gap-0.5">
         <Texte variante="corps">{titre}</Texte>
         {sousTitre ? (
@@ -48,7 +52,7 @@ export function LigneListe({
     </>
   );
 
-  const classes = 'min-h-14 flex-row items-center gap-4 border-b border-encre-douce/30 px-5 py-3';
+  const classes = 'min-h-14 flex-row items-center gap-4 px-5 py-3';
 
   if (!onPress) {
     return (
@@ -65,7 +69,7 @@ export function LigneListe({
       accessibilityLabel={[titre, sousTitre, valeur].filter(Boolean).join(', ')}
       accessibilityHint={aide}
       onPress={onPress}
-      className={`${classes} active:bg-indigo/10`}
+      className={`${classes} active:bg-encre/5`}
     >
       {contenu}
     </Pressable>

@@ -26,18 +26,18 @@ export interface PropsBouton {
 }
 
 const fonds: Record<VarianteBouton, string> = {
-  principal: 'bg-indigo border border-indigo',
-  secondaire: 'bg-surface border border-indigo',
-  discret: 'bg-transparent border border-transparent',
+  principal: 'bg-indigo',
+  secondaire: 'bg-surface',
+  discret: 'bg-transparent',
 };
 
 const tonsTexte: Record<VarianteBouton, TonTexte> = {
   principal: 'sur-indigo',
-  secondaire: 'indigo',
-  discret: 'indigo',
+  secondaire: 'encre',
+  discret: 'encre',
 };
 
-/** Bouton : hauteur ≥ 48 dp, rayon 14, échelle 0,98 à l'appui (sauf mouvement réduit). */
+/** Bouton en pilule : hauteur ≥ 48 dp, échelle 0,98 à l'appui (sauf mouvement réduit). */
 export function Bouton({
   libelle,
   onPress,
@@ -72,7 +72,7 @@ export function Bouton({
         onPressOut={() => {
           echelle.set(withTiming(1, { duration: mouvementReduit ? 0 : 140 }));
         }}
-        className={`min-h-12 flex-row items-center justify-center gap-2 rounded-bouton px-5 py-3 ${fonds[variante]} ${desactive ? 'opacity-50' : ''}`}
+        className={`min-h-14 flex-row items-center justify-center gap-2 rounded-bouton px-6 py-3 ${fonds[variante]} ${desactive ? 'opacity-50' : ''}`}
       >
         {chargement ? (
           <ActivityIndicator color={couleurs[ton]} />

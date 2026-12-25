@@ -8,7 +8,7 @@ import { ajouterJours, type DateCivile } from '@/domain/dates';
 import { raisonsRapport, type RaisonRapport, type Rapport } from '@/domain/types';
 import { etatUrgence, heuresEcoulees, rappelsUrgence } from '@/domain/urgence';
 import { useSession } from '@/features/session/session';
-import { Bandeau, Bouton, ChoixHeure, Ecran, LigneListe, iconesMetier, Puce, SelecteurDate, Texte } from '@/ui';
+import { Bandeau, Bouton, CarteListe, ChoixHeure, Ecran, iconesMetier, LigneListe, SelecteurDate, Puce, Texte } from '@/ui';
 
 /** Au-delà, le parcours oriente de toute façon vers un soignant. */
 const JOURS_MAX_SAISIE = 60;
@@ -100,13 +100,14 @@ export default function UrgenceSaisie() {
 
         {erreur ? (
           <Bandeau
+            marge
             ton="attention"
             testID="urgence-erreur"
             message={t(erreur === 'futur' ? 'urgence.heureFuture' : 'commun.erreur')}
           />
         ) : null}
 
-        <View className="border-t border-encre-douce/30">
+        <CarteListe>
           <LigneListe
             testID="lien-pas-voulu"
             icone={iconesMetier.soin}
@@ -114,7 +115,7 @@ export default function UrgenceSaisie() {
             sousTitre={t('urgence.pasVouluAide')}
             onPress={() => router.push('/urgence/pas-voulu')}
           />
-        </View>
+        </CarteListe>
       </View>
     </Ecran>
   );

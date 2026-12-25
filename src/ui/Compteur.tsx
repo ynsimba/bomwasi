@@ -39,7 +39,7 @@ function Touche({
       accessibilityState={{ disabled: desactive }}
       disabled={desactive}
       onPress={onPress}
-      className={`h-12 w-12 items-center justify-center rounded-bouton border border-indigo active:bg-indigo/10 ${desactive ? 'opacity-40' : ''}`}
+      className={`h-12 w-12 items-center justify-center rounded-full bg-surface active:bg-encre/10 ${desactive ? 'opacity-40' : ''}`}
     >
       <Icone icone={icone} taille={22} ton="indigo" />
     </Pressable>

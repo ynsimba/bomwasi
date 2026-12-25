@@ -52,7 +52,7 @@ export function SelecteurDate({
   const joursCourts = t('dates.joursCourts', { returnObjects: true });
 
   return (
-    <View testID={testID} className="-mx-2 gap-2">
+    <View testID={testID} className="gap-2 rounded-carte bg-surface p-2">
       <View className="flex-row items-center justify-between">
         <Pressable
           accessibilityRole="button"
@@ -125,8 +125,10 @@ export function SelecteurDate({
                     choisi
                       ? 'bg-indigo'
                       : estAujourdhui
-                        ? 'border-2 border-indigo'
-                        : ''
+                        ? 'border-2 border-pervenche bg-fond'
+                        : possible
+                          ? 'bg-fond'
+                          : ''
                   } ${possible ? '' : 'opacity-40'}`}
                 >
                   <Texte

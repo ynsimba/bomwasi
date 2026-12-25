@@ -7,6 +7,7 @@ import { creerCoffreMemoire } from '@/data/coffre-type';
 import { DepotMemoire } from '@/data/depot-memoire';
 import { ouvrirBase } from '@/data/ouvrir';
 import type { Flux } from '@/domain/types';
+import { predictionDe } from '@/features/session/selecteurs';
 import { useSession } from '@/features/session/session';
 import i18n from '@/i18n';
 
@@ -111,5 +112,28 @@ describe('écran Tendances', () => {
 
     await fireEvent.press(screen.getByText('Réintégrer dans les calculs'));
     expect(useSession.getState().exclusions).not.toContain('2026-09-26');
+  });
+
+  it('modifier un ancien cycle recalcule les tendances et la prévision', async () => {
+    for (const debut of ['2026-08-01', '2026-08-29', '2026-09-26', '2026-10-24', '2026-11-21']) {
+      await noter(debut, 'moyen');
+    }
+    const prevision = () => predictionDe(useSession.getState(), '2026-12-14');
+    expect(prevision()?.dureePrevue).toBe(28);
+    await rendre(<Tendances />);
+    expect(screen.getByText('D’après 4 cycles complets')).toBeTruthy();
+
+    // Le début du 24/10 est effacé depuis le calendrier : les cycles 26/09 et 24/10 fusionnent (56 j, atypique).
+    await rendre(<Calendrier />);
+    await fireEvent.press(screen.getByTestId('mois-precedent'));
+    await fireEvent.press(screen.getByTestId('mois-precedent'));
+    await fireEvent.press(screen.getByTestId('cal-2026-10-24'));
+    await fireEvent.press(screen.getByTestId('jour-supprimer'));
+    await fireEvent.press(screen.getByTestId('jour-confirmer-suppression'));
+
+    await rendre(<Tendances />);
+    expect(screen.getByText('D’après 3 cycles complets')).toBeTruthy();
+    expect(screen.getByTestId('exclure-2026-09-26')).toBeTruthy();
+    expect(prevision()?.dernierDebut).toBe('2026-11-21');
   });
 });

@@ -203,7 +203,7 @@
   },
   "fleuve": {
     "titreJour": "Mokolo {{n}}",
-    "vide": "Ebale na yo ebandi awa",
+    "vide": "Cycle na yo ebandi awa",
     "videDetail": "Koma mokolo ya liboso ya sánzá na yo oyo ekoya mpo omona cycle na yo.",
     "attendues": "Sánzá ekoki koya kati na {{debut}} mpe {{fin}}",
     "enCours": "Sánzá ezali kotambola",
@@ -213,30 +213,41 @@
     "fiabiliteMoyenne": "Bosakoli ya katikati, na ba cycle {{n}}.",
     "fiabiliteBonne": "Bosakoli ya solo, na ba cycle {{n}}.",
     "hormonale": "Na méthode na yo ya hormone, tolakisaka ntango ya kozwa zemi te.",
-    "selection": "{{date}} : {{nature}}",
     "natures": {
       "regles": "sánzá ekomami",
       "regles_estimees": "sánzá oyo ezelami",
       "fertile_estimee": "ntango ya kozwa zemi oyo ekanisami",
       "spotting": "makila moke ekomami",
       "autre": "eloko te ekomami"
-    },
-    "jourPrecedent": "Mokolo eleki",
-    "jourSuivant": "Mokolo ekoya",
-    "noterCeJour": "Koma mokolo oyo"
+    }
   },
   "accueil": {
     "noter": "Koma",
-    "etatDuJour": "Lɛlɔ́",
-    "rienNote": "Eloko te ekomami lɛlɔ́",
-    "noteDuJour": "Makomi na yo ya lɛlɔ́",
     "reglesCommencees": "Sánzá na ngai ebandi",
     "retardTitre": "Kobanga te",
     "retardMessage": "Cycle ekoki kobongwana sánzá na sánzá. Koma sánzá na yo ntango ekoya : bosakoli ekobongisama.",
     "test": "Sánzá eleki mikolo 7 : okoki kosala test ya zemi na pharmacie to na centre de santé.",
     "prochainRappel": "Bokundoli oyo ekoya",
     "aucunRappel": "Bokundoli moko te ebongisami",
-    "rappelLe": "{{date}} na {{heure}}"
+    "rappelLe": "{{date}} na {{heure}}",
+    "bonjour": "Mbote !",
+    "bonsoir": "Mbote na mpokwa !",
+    "carteNoter": "Koma mokolo na ngai",
+    "carteTendances": "Ndenge cycle na ngai ezali",
+    "anneau": {
+      "videDetail": "Koma mokolo ya liboso ya makila na yo oyo ekoya mpo na komona cycle na yo.",
+      "dans": "Makila oyo ekoya na",
+      "dici": "Makila ekoya liboso ya",
+      "enCours": "Makila ezali kobima banda",
+      "retard": "Ewumeli koleka ndelo",
+      "jours_one": "mokolo",
+      "jours_other": "mikolo",
+      "confiance": {
+        "faible": "Ekeke ya kozanga ntembe te",
+        "moyenne": "Ekeke ya kati na kati",
+        "bonne": "Ekeke ya kotyela motema"
+      }
+    }
   },
   "journal": {
     "titre": "Koma : {{date}}",
@@ -284,18 +295,23 @@
     "supprimerJour": "Kolongola mokolo oyo"
   },
   "calendrier": {
-    "legende": "Ndimbola",
-    "legendes": {
-      "regles": "Sánzá ekomami (lingumba etondi)",
-      "regles_estimees": "Sánzá ezelami (lingumba ya ba points)",
-      "fertile_estimee": "Ntango ya kozwa zemi ekanisami (carré ya ocre)",
-      "spotting": "Makila moke ekomami (point na nse ya mokolo)",
-      "note": "Makomi mosusu (molongo na nse ya mokolo)",
-      "aujourdhui": "Lɛlɔ́ (lingumba ya monene)"
-    },
     "noteePresente": "makomi ebombami",
     "tendances": "Bizaleli na ngai",
-    "tendancesAide": "Molai ya katikati, bobongwani, bilembo oyo ezongaka"
+    "tendancesAide": "Molai ya katikati, bobongwani, bilembo oyo ezongaka",
+    "choisirMois": "Pona sanza",
+    "legendesCourtes": {
+      "regles": "Makila",
+      "regles_estimees": "Makila ekanisami",
+      "fertile_estimee": "Mikolo ya kozwa zemi ekanisami",
+      "spotting": "Matonga",
+      "aujourdhui": "Lelo"
+    },
+    "prochaines": "Makila na yo oyo ekoya ekanisami kati na {{debut}} mpe {{fin}}.",
+    "dernieresRegles": "Makila ya nsuka",
+    "commencees": "Ebandaki na {{date}}",
+    "ilYa_one": "Mokolo {{count}} eleki",
+    "ilYa_other": "Mikolo {{count}} eleki",
+    "ilYaAujourdhui": "Lelo"
   },
   "jour": {
     "estime": "Bosakoli, ezali ya solo te.",
@@ -335,7 +351,21 @@
     "confirmerTitre": "Kolongola cycle oyo ?",
     "confirmerTexte": "Cycle oyo ekotikala na lisolo na yo, kasi ekotangama lisusu te na bosakoli mpe na bizaleli. Okoki kozongisa yango.",
     "confirmer": "Iyo, longola cycle oyo",
-    "dureeValeur": "mikolo {{n}}"
+    "dureeValeur": "mikolo {{n}}",
+    "anneauResume": "Cycle ya kati : {{cycle}}. Makila : {{regles}}. Bokeseni : {{variation}}. {{cycles}}.",
+    "dureeCycle": "Molai ya cycle",
+    "surCycles_one": "Na cycle {{count}}",
+    "surCycles_other": "Na ba cycle {{count}}",
+    "legende": {
+      "cycle": "Molai ya cycle",
+      "variation": "Bokeseni",
+      "regles": "Molai ya makila"
+    },
+    "ressenti": "Ozali koyoka ndenge nini ?",
+    "carteComprendre": "Kososola nzoto na ngai",
+    "soignantTitre": "Mpo na monganga na yo",
+    "soignantTexte": "Bimisa makomi na yo mpo na kolakisa yango na monganga.",
+    "chiffres": "Mitango na ngai"
   },
   "heure": {
     "heures": "Ngonga",

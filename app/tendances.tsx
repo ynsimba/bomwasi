@@ -1,12 +1,29 @@
 import { useMemo, useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-import { cyclesComplets, episodesRegles, type CycleComplet } from '@/domain/cycle';
+import { cyclesComplets, episodesRegles, mediane, type CycleComplet } from '@/domain/cycle';
+import { ecartJours } from '@/domain/dates';
 import { calculerTendances } from '@/domain/tendances';
+import { FeuilleNoter } from '@/features/journal/FeuilleNoter';
 import { useSession } from '@/features/session/session';
-import { Bandeau, Bouton, Ecran, EtatVide, Feuille, iconesMetier, libelleJourMois, LigneListe, Texte } from '@/ui';
+import { AnneauTendances } from '@/features/tendances/AnneauTendances';
+import {
+  Bandeau,
+  Bouton,
+  CarteAction,
+  Degrade,
+  Ecran,
+  EtatVide,
+  Feuille,
+  Icone,
+  iconesInterface,
+  iconesMetier,
+  libelleJourMois,
+  LigneListe,
+  Texte,
+} from '@/ui';
 
 export default function Tendances() {
   const { t } = useTranslation();
@@ -14,11 +31,20 @@ export default function Tendances() {
   const journal = useSession((s) => s.journal);
   const exclusions = useSession((s) => s.exclusions);
   const ecrire = useSession((s) => s.ecrire);
+  const jour = useSession((s) => s.jour);
+  const [noter, setNoter] = useState(false);
   const [aExclure, setAExclure] = useState<CycleComplet | null>(null);
   const [erreur, setErreur] = useState(false);
 
-  const cycles = useMemo(() => cyclesComplets(episodesRegles(journal), exclusions), [journal, exclusions]);
+  const episodes = useMemo(() => episodesRegles(journal), [journal]);
+  const cycles = useMemo(() => cyclesComplets(episodes, exclusions), [episodes, exclusions]);
   const tendances = useMemo(() => calculerTendances(cycles, journal), [cycles, journal]);
+  /** Durée médiane des règles qui ouvrent les cycles retenus. */
+  const reglesMediane = useMemo(() => {
+    const debuts = new Set(cycles.filter((c) => !c.exclu).map((c) => c.debut));
+    const durees = episodes.filter((e) => debuts.has(e.debut)).map((e) => ecartJours(e.debut, e.fin) + 1);
+    return durees.length > 0 ? Math.round(mediane(durees)) : null;
+  }, [cycles, episodes]);
   const jours = (n: number) => t('tendances.dureeValeur', { n });
 
   const changer = async (debut: string, exclu: boolean) => {
@@ -32,9 +58,59 @@ export default function Tendances() {
 
   return (
     <Ecran testID="ecran-tendances" onRetour={() => router.back()} titre={t('tendances.titre')}>
+      {tendances && reglesMediane !== null ? (
+        <View className="pb-8 pt-2">
+          <AnneauTendances
+            valeurs={{
+              cycle: tendances.dureeMediane,
+              regles: reglesMediane,
+              variation: tendances.variabilite,
+              nbCycles: tendances.nbCycles,
+            }}
+          />
+        </View>
+      ) : null}
+
+      <View className="gap-4 px-ecran pb-8">
+        <Texte variante="titre-3">{t('tendances.ressenti')}</Texte>
+        <View className="flex-row gap-4">
+          <CarteAction
+            testID="tendances-noter"
+            titre={t('accueil.carteNoter')}
+            icone={iconesInterface.humeur}
+            arrets={[{ couleur: 'peche' }, { couleur: 'peche', opacite: 0.45 }]}
+            onPress={() => setNoter(true)}
+          />
+          <CarteAction
+            testID="tendances-comprendre"
+            titre={t('tendances.carteComprendre')}
+            icone={iconesInterface.tendances}
+            arrets={[{ couleur: 'lilas' }, { couleur: 'lilas', opacite: 0.45 }]}
+            onPress={() => router.push('/comprendre')}
+          />
+        </View>
+        <Pressable
+          testID="tendances-soignant"
+          accessibilityRole="button"
+          accessibilityLabel={`${t('tendances.soignantTitre')}. ${t('tendances.soignantTexte')}`}
+          onPress={() => router.push('/donnees')}
+          className="min-h-32 flex-row items-end gap-4 overflow-hidden rounded-carte p-5 active:opacity-80"
+        >
+          <Degrade arrets={[{ couleur: 'rose', opacite: 0.75 }, { couleur: 'peche' }, { couleur: 'lilas' }]} sens="horizontal" rayon={28} />
+          <View className="flex-1 gap-1">
+            <Texte variante="titre-2">{t('tendances.soignantTitre')}</Texte>
+            <Texte variante="petit">{t('tendances.soignantTexte')}</Texte>
+          </View>
+          <View className="h-14 w-14 items-center justify-center rounded-full bg-indigo">
+            <Icone icone={iconesInterface.ouvrir} taille={24} ton="sur-indigo" />
+          </View>
+        </Pressable>
+      </View>
+
       {tendances ? (
-        <View className="gap-6 pt-2">
+        <View className="gap-6">
           <View className="px-ecran">
+            <Texte variante="titre-3">{t('tendances.chiffres')}</Texte>
             <Texte variante="corps" ton="encre-douce">
               {t('tendances.resume', { n: tendances.nbCycles })}
             </Texte>
@@ -141,6 +217,7 @@ export default function Tendances() {
         />
         <Bouton variante="discret" libelle={t('commun.annuler')} onPress={() => setAExclure(null)} />
       </Feuille>
+      <FeuilleNoter date={noter ? jour : null} onFermer={() => setNoter(false)} />
     </Ecran>
   );
 }

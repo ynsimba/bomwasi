@@ -40,23 +40,43 @@ export function Ecran({
   bords = ['top', 'bottom'],
 }: PropsEcran) {
   const { t } = useTranslation();
-  const entete = (
+  const boutonRetour = onRetour ? (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t('commun.retour')}
+      onPress={onRetour}
+      hitSlop={4}
+      className="h-12 w-12 items-center justify-center rounded-full bg-surface active:opacity-70"
+    >
+      <Icone icone={iconesInterface.retour} taille={22} ton="encre" />
+    </Pressable>
+  ) : null;
+
+  // Avec un surtitre (parcours de démarrage), le titre reste grand et aligné à gauche.
+  const enteteCompact = Boolean(titre) && !surtitre;
+
+  const entete = enteteCompact ? (
+    <View className="gap-3 px-ecran pb-4 pt-2">
+      <View className="min-h-12 flex-row items-center gap-2">
+        <View className="w-12">{boutonRetour}</View>
+        <View className="flex-1">
+          <Texte variante="titre-3" className="text-center">
+            {titre}
+          </Texte>
+        </View>
+        <View className="min-w-12 items-end">{actionEntete}</View>
+      </View>
+      {intro ? (
+        <Texte variante="corps" ton="encre-douce">
+          {intro}
+        </Texte>
+      ) : null}
+    </View>
+  ) : (
     <View className="gap-2 px-ecran pb-2 pt-2">
       {onRetour || actionEntete ? (
         <View className="min-h-12 flex-row items-center justify-between">
-          {onRetour ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t('commun.retour')}
-              onPress={onRetour}
-              hitSlop={4}
-              className="-ml-3 h-12 w-12 items-center justify-center rounded-bouton active:bg-indigo/10"
-            >
-              <Icone icone={iconesInterface.precedent} taille={24} ton="indigo" />
-            </Pressable>
-          ) : (
-            <View />
-          )}
+          {boutonRetour ?? <View />}
           {actionEntete}
         </View>
       ) : null}

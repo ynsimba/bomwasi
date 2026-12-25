@@ -18,3 +18,6 @@ export { Compteur } from './Compteur';
 export { Ecran } from './Ecran';
 export { ChoixHeure } from './ChoixHeure';
 export { Interrupteur } from './Interrupteur';
+export { Degrade, type ArretDegrade } from './Degrade';
+export { CarteAction } from './CarteAction';
+export { ombres } from './jetons';

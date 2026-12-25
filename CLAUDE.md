@@ -21,7 +21,7 @@ Expo change à chaque SDK : vérifier les API dans https://docs.expo.dev/version
 app/            écrans expo-router (racine explicite "./app" ; ne pas créer src/app)
 src/domain/     fonctions pures, sans React (couverture >= 95 %)
 src/data/       SQLite chiffrée, migrations, dépôts derrière des interfaces (*.web.ts : mémoire)
-src/features/   session (état racine), fleuve, journal, contraception, confidentialite
+src/features/   session (état racine), accueil, fleuve (résumé), journal, tendances, contraception, confidentialite, donnees
 src/ui/         composants de base, icons.ts, jetons.ts, theme.ts
 src/i18n/       fr.json, ln.json (mêmes clés, vérifié par test)
 content/medical/ contenus médicaux + statut de validation
@@ -34,11 +34,11 @@ __tests__/      tests jest
 - Phase par phase (SPEC §11). Fin de phase : `npm run check`, commit, résumé de 5 lignes, attendre l'accord.
 - Aucun texte en dur dans les composants : tout passe par `t()` (fr par défaut, ln).
 - Couleurs : classes Tailwind issues des variables de `global.css`. Aucun hexadécimal hors de `global.css`, `tailwind.config.js` et `src/ui/jetons.ts` (vérifié par test). Pour SVG/icônes : `useCouleurs()`.
-- Typo : composant `Texte` uniquement (variantes de l'échelle 32/38 … 14/20, rien sous 14). Le lingala utilise Noto Sans partout (Bricolage n'a pas ɛ/ɔ).
+- Typo : composant `Texte` uniquement (variantes de l'échelle 48/54, 32/38 … 14/20, rien sous 14). Le lingala utilise Noto Sans partout (Bricolage n'a pas ɛ/ɔ).
 - Icônes : seulement depuis `src/ui/icons.ts`, via `<Icone>` (trait 1,75, taille 22 ou 24).
 - Dates civiles en chaîne `YYYY-MM-DD`, jamais converties en UTC (`src/domain/dates.ts`).
 - Animations : seulement `transform`, `opacity` et propriétés SVG ; respecter `useReducedMotion()`.
-- Pas d'ombres, pas de dégradés ; filet de 1 px. Cibles tactiles >= 48 dp.
+- Dégradés seulement avec `<Degrade>` et ombres seulement avec `ombres` de `src/ui/jetons.ts` (D41). Cibles tactiles >= 48 dp.
 - Pas de `TODO`, pas de bouton sans effet. Ce qui est hors périmètre n'est pas affiché.
 - Babel : `babel-preset-expo` reçoit `reanimated: false` car `nativewind/babel` déclare déjà le plugin Worklets (une seule déclaration).
 

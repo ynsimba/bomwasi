@@ -203,7 +203,7 @@
   },
   "fleuve": {
     "titreJour": "Jour {{n}}",
-    "vide": "Ton fleuve commence ici",
+    "vide": "Ton cycle commence ici",
     "videDetail": "Note le premier jour de tes prochaines règles pour voir ton cycle se dessiner.",
     "attendues": "Règles attendues entre le {{debut}} et le {{fin}}",
     "enCours": "Règles en cours",
@@ -213,30 +213,41 @@
     "fiabiliteMoyenne": "Estimation moyenne, d’après {{n}} cycles.",
     "fiabiliteBonne": "Estimation fiable, d’après {{n}} cycles.",
     "hormonale": "Avec ta méthode hormonale, aucune période fertile n’est affichée.",
-    "selection": "{{date}} : {{nature}}",
     "natures": {
       "regles": "règles notées",
       "regles_estimees": "règles estimées",
       "fertile_estimee": "période fertile estimée",
       "spotting": "traces notées",
       "autre": "rien de noté"
-    },
-    "jourPrecedent": "Jour précédent",
-    "jourSuivant": "Jour suivant",
-    "noterCeJour": "Noter ce jour"
+    }
   },
   "accueil": {
     "noter": "Noter",
-    "etatDuJour": "Aujourd’hui",
-    "rienNote": "Rien de noté aujourd’hui",
-    "noteDuJour": "Ta note du jour",
     "reglesCommencees": "Mes règles ont commencé",
     "retardTitre": "Pas d’inquiétude",
     "retardMessage": "Un cycle peut varier d’un mois à l’autre. Note tes règles dès qu’elles arrivent : les prévisions s’ajusteront.",
     "test": "Ton retard dépasse 7 jours : tu peux faire un test de grossesse, en pharmacie ou dans un centre de santé.",
     "prochainRappel": "Prochain rappel",
     "aucunRappel": "Aucun rappel programmé",
-    "rappelLe": "{{date}} à {{heure}}"
+    "rappelLe": "{{date}} à {{heure}}",
+    "bonjour": "Bonjour !",
+    "bonsoir": "Bonsoir !",
+    "carteNoter": "Noter ma journée",
+    "carteTendances": "Mes tendances",
+    "anneau": {
+      "videDetail": "Note le premier jour de tes prochaines règles pour voir ton cycle.",
+      "dans": "Prochaines règles dans",
+      "dici": "Règles attendues d’ici",
+      "enCours": "Règles en cours depuis",
+      "retard": "Retard sur la fourchette",
+      "jours_one": "jour",
+      "jours_other": "jours",
+      "confiance": {
+        "faible": "Estimation peu sûre",
+        "moyenne": "Estimation moyenne",
+        "bonne": "Estimation fiable"
+      }
+    }
   },
   "journal": {
     "titre": "Noter : {{date}}",
@@ -284,18 +295,23 @@
     "supprimerJour": "Effacer ce jour"
   },
   "calendrier": {
-    "legende": "Légende",
-    "legendes": {
-      "regles": "Règles notées (rond plein)",
-      "regles_estimees": "Règles estimées (cercle pointillé)",
-      "fertile_estimee": "Période fertile estimée (carré ocre)",
-      "spotting": "Traces notées (point sous le jour)",
-      "note": "Autre note (trait sous le jour)",
-      "aujourdhui": "Aujourd’hui (cercle épais)"
-    },
     "noteePresente": "note enregistrée",
     "tendances": "Mes tendances",
-    "tendancesAide": "Durée moyenne, variabilité, symptômes récurrents"
+    "tendancesAide": "Durée moyenne, variabilité, symptômes récurrents",
+    "choisirMois": "Choisir un mois",
+    "legendesCourtes": {
+      "regles": "Règles",
+      "regles_estimees": "Règles estimées",
+      "fertile_estimee": "Fertilité estimée",
+      "spotting": "Traces",
+      "aujourdhui": "Aujourd’hui"
+    },
+    "prochaines": "Tes prochaines règles sont attendues entre le {{debut}} et le {{fin}}.",
+    "dernieresRegles": "Dernières règles",
+    "commencees": "Commencées le {{date}}",
+    "ilYa_one": "Il y a {{count}} jour",
+    "ilYa_other": "Il y a {{count}} jours",
+    "ilYaAujourdhui": "Aujourd’hui"
   },
   "jour": {
     "estime": "Estimation, pas une certitude.",
@@ -335,7 +351,21 @@
     "confirmerTitre": "Exclure ce cycle ?",
     "confirmerTexte": "Ce cycle restera dans ton historique, mais ne comptera plus dans les prévisions ni dans les tendances. Tu pourras le réintégrer.",
     "confirmer": "Oui, exclure ce cycle",
-    "dureeValeur": "{{n}} jours"
+    "dureeValeur": "{{n}} jours",
+    "anneauResume": "Cycle médian : {{cycle}}. Règles : {{regles}}. Variation : {{variation}}. {{cycles}}.",
+    "dureeCycle": "Durée du cycle",
+    "surCycles_one": "Sur {{count}} cycle",
+    "surCycles_other": "Sur {{count}} cycles",
+    "legende": {
+      "cycle": "Durée du cycle",
+      "variation": "Variation",
+      "regles": "Durée des règles"
+    },
+    "ressenti": "Comment te sens-tu ?",
+    "carteComprendre": "Comprendre mon corps",
+    "soignantTitre": "Pour ton soignant",
+    "soignantTexte": "Exporte tes notes pour les montrer lors d’une consultation.",
+    "chiffres": "Mes chiffres"
   },
   "heure": {
     "heures": "Heures",

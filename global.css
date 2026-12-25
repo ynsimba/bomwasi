@@ -2,31 +2,45 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Jetons « Le fleuve » (SPEC §4). Valeurs RVB, miroir exact de src/ui/jetons.ts (vérifié par test). */
+/* Jetons de couleur (DECISIONS D41). Valeurs RVB, miroir exact de src/ui/jetons.ts (vérifié par test). */
 :root {
-  --fond: 251 246 238;        /* #FBF6EE */
-  --surface: 255 255 255;     /* #FFFFFF */
-  --encre: 29 39 51;          /* #1D2733 */
-  --encre-douce: 90 99 112;   /* #5A6370 */
-  --indigo: 31 75 110;        /* #1F4B6E */
-  --sur-indigo: 255 255 255;  /* #FFFFFF */
-  --terre: 174 64 41;         /* #AE4029 */
-  --ocre: 224 163 58;         /* #E0A33A */
-  --ocre-texte: 128 86 11;    /* #80560B */
-  --feuille: 74 110 80;       /* #4A6E50 */
-  --voile: 29 39 51;          /* #1D2733 */
+  --fond: 255 255 255;       /* #FFFFFF */
+  --surface: 244 244 248;    /* #F4F4F8 */
+  --encre: 29 29 41;         /* #1D1D29 */
+  --encre-douce: 94 95 110;  /* #5E5F6E */
+  --indigo: 37 38 58;        /* #25263A */
+  --sur-indigo: 255 255 255; /* #FFFFFF */
+  --terre: 192 44 104;       /* #C02C68 */
+  --ocre: 205 211 250;       /* #CDD3FA */
+  --ocre-texte: 60 69 166;   /* #3C45A6 */
+  --feuille: 35 120 74;      /* #23784A */
+  --voile: 29 29 41;         /* #1D1D29 */
+  --rose: 240 106 158;       /* #F06A9E */
+  --rose-pale: 253 228 238;  /* #FDE4EE */
+  --bleu: 163 189 247;       /* #A3BDF7 */
+  --pervenche: 106 116 221;  /* #6A74DD */
+  --lilas: 239 211 250;      /* #EFD3FA */
+  --peche: 249 215 192;      /* #F9D7C0 */
+  --citron: 245 239 158;     /* #F5EF9E */
 }
 
 .dark:root {
-  --fond: 20 32 43;           /* #14202B */
-  --surface: 30 45 58;        /* #1E2D3A */
-  --encre: 244 236 224;       /* #F4ECE0 */
-  --encre-douce: 169 180 191; /* #A9B4BF */
-  --indigo: 143 187 221;      /* #8FBBDD */
-  --sur-indigo: 20 32 43;     /* #14202B */
-  --terre: 232 134 109;       /* #E8866D */
-  --ocre: 233 182 88;         /* #E9B658 */
-  --ocre-texte: 233 182 88;   /* #E9B658 */
-  --feuille: 147 189 153;     /* #93BD99 */
-  --voile: 20 32 43;          /* #14202B */
+  --fond: 20 20 30;          /* #14141E */
+  --surface: 31 32 48;       /* #1F2030 */
+  --encre: 242 242 248;      /* #F2F2F8 */
+  --encre-douce: 169 170 187; /* #A9AABB */
+  --indigo: 230 231 244;     /* #E6E7F4 */
+  --sur-indigo: 20 20 30;    /* #14141E */
+  --terre: 245 146 186;      /* #F592BA */
+  --ocre: 62 68 133;         /* #3E4485 */
+  --ocre-texte: 188 194 250; /* #BCC2FA */
+  --feuille: 134 207 164;    /* #86CFA4 */
+  --voile: 0 0 0;            /* #000000 */
+  --rose: 227 100 157;       /* #E3649D */
+  --rose-pale: 75 36 54;     /* #4B2436 */
+  --bleu: 110 143 221;       /* #6E8FDD */
+  --pervenche: 157 165 246;  /* #9DA5F6 */
+  --lilas: 74 47 94;         /* #4A2F5E */
+  --peche: 85 56 41;         /* #553829 */
+  --citron: 91 86 38;        /* #5B5626 */
 }

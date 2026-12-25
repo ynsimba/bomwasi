@@ -47,11 +47,18 @@ beforeEach(async () => {
 describe('écran Calendrier', () => {
   it('affiche le mois courant, la légende et navigue entre les mois', async () => {
     await rendre(<Calendrier />);
-    expect(screen.getByText('Décembre 2026')).toBeTruthy();
+    expect(screen.getByText('Décembre')).toBeTruthy();
+    expect(screen.getByText('2026')).toBeTruthy();
     expect(screen.getByTestId('legende')).toBeTruthy();
     expect(screen.getByLabelText(/lundi 14 décembre.*aujourd/i)).toBeTruthy();
+    // Jours des mois voisins affichés en retrait pour compléter la grille.
+    expect(screen.getByTestId('cal-voisin-2026-11-30')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('mois-suivant'));
-    expect(screen.getByText('Janvier 2027')).toBeTruthy();
+    expect(screen.getByText('Janvier')).toBeTruthy();
+    expect(screen.getByText('2027')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('choisir-mois'));
+    await fireEvent.press(screen.getByTestId('mois-2026-10'));
+    expect(screen.getByText('Octobre')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('lien-tendances'));
     expect(mockPousser).toHaveBeenCalledWith('/tendances');
   });
@@ -84,6 +91,14 @@ describe('écran Calendrier', () => {
     expect(screen.getByText('Estimation, pas une certitude.')).toBeTruthy();
     expect(screen.queryByTestId('jour-modifier')).toBeNull();
   });
+
+  it('prochaines règles en fourchette et dernières règles', async () => {
+    await noter('2026-12-10', 'moyen');
+    await rendre(<Calendrier />);
+    expect(screen.getByTestId('carte-prochaines')).toHaveTextContent(/Tes prochaines règles sont attendues entre le \d+ \w+ et le \d+ \w+\./);
+    expect(screen.getByText('Commencées le 10 décembre')).toBeTruthy();
+    expect(screen.getByText('Il y a 4 jours')).toBeTruthy();
+  });
 });
 
 describe('écran Tendances', () => {
@@ -100,7 +115,16 @@ describe('écran Tendances', () => {
     }
     await rendre(<Tendances />);
     expect(screen.getByText('D’après 4 cycles complets')).toBeTruthy();
+    expect(screen.getByTestId('anneau-tendances').props.accessibilityLabel).toBe(
+      'Cycle médian : 28 jours. Règles : 1 jour. Variation : 31 jours. Sur 4 cycles.',
+    );
     expect(screen.getByText('Crampes')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('tendances-soignant'));
+    expect(mockPousser).toHaveBeenCalledWith('/donnees');
+    await fireEvent.press(screen.getByTestId('tendances-comprendre'));
+    expect(mockPousser).toHaveBeenCalledWith('/comprendre');
+    await fireEvent.press(screen.getByTestId('tendances-noter'));
+    expect(screen.getByTestId('noter-enregistrer')).toBeTruthy();
     expect(screen.getByText('Cycle inhabituel : moins de 21 ou plus de 45 jours.')).toBeTruthy();
 
     await fireEvent.press(screen.getByTestId('exclure-2026-09-26'));

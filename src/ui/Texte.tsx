@@ -7,6 +7,7 @@ import type { NomJeton } from './jetons';
 import { usePreferences } from './preferences';
 
 export type VarianteTexte =
+  | 'grand'
   | 'titre-1'
   | 'titre-2'
   | 'titre-3'
@@ -20,8 +21,9 @@ export type TonTexte = Extract<
   'encre' | 'encre-douce' | 'indigo' | 'sur-indigo' | 'terre' | 'ocre-texte' | 'feuille'
 >;
 
-/** Échelle 32/38, 24/30, 18/26, 16/24, 14/20 : rien sous 14. */
+/** Échelle 48/54 (chiffre de l'anneau), 32/38, 24/30, 18/26, 16/24, 14/20 : rien sous 14. */
 const tailles: Record<VarianteTexte, string> = {
+  grand: 'text-grand',
   'titre-1': 'text-titre-1',
   'titre-2': 'text-titre-2',
   'titre-3': 'text-titre-3',
@@ -32,6 +34,7 @@ const tailles: Record<VarianteTexte, string> = {
 };
 
 const famillesFr: Record<VarianteTexte, string> = {
+  grand: 'font-titre-600',
   'titre-1': 'font-titre-700',
   'titre-2': 'font-titre-600',
   'titre-3': 'font-titre-600',
@@ -44,6 +47,7 @@ const famillesFr: Record<VarianteTexte, string> = {
 /** Bricolage Grotesque n'a pas ɛ ni ɔ : le lingala est tout en Noto Sans (DECISIONS D2). */
 const famillesLn: Record<VarianteTexte, string> = {
   ...famillesFr,
+  grand: 'font-texte-600',
   'titre-1': 'font-texte-600',
   'titre-2': 'font-texte-600',
   'titre-3': 'font-texte-600',
@@ -61,6 +65,7 @@ const tons: Record<TonTexte, string> = {
 
 /** Taille et interligne de base (px), identiques à tailwind.config.js. */
 const metriques: Record<VarianteTexte, readonly [number, number]> = {
+  grand: [48, 54],
   'titre-1': [32, 38],
   'titre-2': [24, 30],
   'titre-3': [18, 26],

@@ -1,72 +1,67 @@
 import { useMemo, useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { proposerTestApresRetard } from '@/domain/cycle';
 import { depuisDateLocale, type DateCivile } from '@/domain/dates';
 import type { Flux } from '@/domain/types';
-import { FleuveCycle } from '@/features/fleuve/FleuveCycle';
+import { AnneauCycle } from '@/features/accueil/AnneauCycle';
+import { cleSalutation } from '@/features/accueil/anneau';
+import { BandeSemaine } from '@/features/accueil/BandeSemaine';
 import { FeuilleNoter } from '@/features/journal/FeuilleNoter';
 import { planSession } from '@/features/session/rappels-session';
 import { estHormonale, methodeCourante, predictionDe } from '@/features/session/selecteurs';
 import { useSession } from '@/features/session/session';
-import { Bandeau, Bouton, Ecran, iconesMetier, libelleJourSemaine, LigneListe, Texte } from '@/ui';
+import { Bandeau, Bouton, CarteAction, Ecran, Icone, iconesInterface, iconesMetier, libelleJourSemaine, Texte } from '@/ui';
 
 export default function Aujourdhui() {
   const { t } = useTranslation();
+  const router = useRouter();
   const session = useSession();
   const { jour, journal } = session;
   const [saisie, setSaisie] = useState<{ date: DateCivile; flux?: Flux } | null>(null);
-  const [onde, setOnde] = useState(0);
 
   const prediction = useMemo(() => predictionDe(session, jour), [session, jour]);
   const hormonale = estHormonale(methodeCourante(session.methodes, jour));
-  const noteDuJour = journal.find((j) => j.date === jour);
+  const avecNote = useMemo(() => new Set(journal.map((j) => j.date)), [journal]);
   const prochain = useMemo(() => planSession(session, jour, new Date())[0] ?? null, [session, jour]);
 
-  const resumeNote = noteDuJour
-    ? [
-        noteDuJour.flux ? `${t('journal.flux')} : ${t(`journal.fluxValeurs.${noteDuJour.flux}`)}` : null,
-        noteDuJour.douleur !== null
-          ? `${t('journal.douleur')} : ${t('journal.douleurs', { returnObjects: true })[noteDuJour.douleur] ?? ''}`
-          : null,
-        ...noteDuJour.symptomes.map((s) => t(`journal.symptomesValeurs.${s}`)),
-      ]
-        .filter(Boolean)
-        .join(' · ') || t('journal.note')
-    : undefined;
-
-  const libelleRappel = prochain
-    ? t('accueil.rappelLe', {
+  const libelleRappels = prochain
+    ? `${t('rappels.titre')}. ${t('accueil.prochainRappel')} : ${t('accueil.rappelLe', {
         date: libelleJourSemaine(t, depuisDateLocale(prochain.quand)),
         heure: `${String(prochain.quand.getHours()).padStart(2, '0')}:${String(prochain.quand.getMinutes()).padStart(2, '0')}`,
-      })
-    : t('accueil.aucunRappel');
+      })}`
+    : `${t('rappels.titre')}. ${t('accueil.aucunRappel')}`;
 
   return (
-    <Ecran
-      testID="ecran-aujourdhui"
-      bords={['top']}
-      surtitre={libelleJourSemaine(t, jour)}
-      actionEntete={
-        <Bouton
-          testID="bouton-noter"
-          variante="secondaire"
-          icone={iconesMetier.ajouter}
-          libelle={t('accueil.noter')}
-          onPress={() => setSaisie({ date: jour })}
-        />
-      }
-    >
+    <Ecran testID="ecran-aujourdhui" bords={['top']}>
       <View className="gap-6 pt-2">
-        <FleuveCycle
-          prediction={prediction}
-          journal={journal}
-          jour={jour}
-          hormonale={hormonale}
-          onde={onde}
-          onChoisirJour={(date) => setSaisie({ date })}
-        />
+        <View className="flex-row items-center gap-3 px-ecran">
+          <View className="h-14 w-14 items-center justify-center rounded-full bg-rose-pale">
+            <Icone icone={iconesMetier.flux} taille={24} ton="terre" />
+          </View>
+          <View className="flex-1">
+            <Texte variante="petit" ton="encre-douce">
+              {t(`accueil.${cleSalutation(new Date())}`)}
+            </Texte>
+            <Texte variante="titre-3">{libelleJourSemaine(t, jour)}</Texte>
+          </View>
+          <Pressable
+            testID="bouton-rappels"
+            accessibilityRole="button"
+            accessibilityLabel={libelleRappels}
+            onPress={() => router.push('/rappels')}
+            className="h-14 w-14 items-center justify-center rounded-full bg-surface active:opacity-70"
+          >
+            <Icone icone={iconesMetier.rappel} taille={24} ton="encre" />
+            {prochain ? <View testID="rappel-actif" className="absolute right-3.5 top-3.5 h-2.5 w-2.5 rounded-full bg-terre" /> : null}
+          </Pressable>
+        </View>
+
+        <BandeSemaine jour={jour} aUneNote={(d) => avecNote.has(d)} onChoisir={(date) => setSaisie({ date })} />
+
+        <AnneauCycle prediction={prediction} jour={jour} hormonale={hormonale} />
 
         {prediction && prediction.retard > 0 ? (
           <View className="gap-3 px-ecran">
@@ -74,6 +69,23 @@ export default function Aujourdhui() {
             {proposerTestApresRetard(prediction) ? <Bandeau ton="info" message={t('accueil.test')} /> : null}
           </View>
         ) : null}
+
+        <View className="flex-row gap-4 px-ecran">
+          <CarteAction
+            testID="carte-noter"
+            titre={t('accueil.carteNoter')}
+            icone={iconesInterface.humeur}
+            arrets={[{ couleur: 'peche' }, { couleur: 'peche', opacite: 0.45 }]}
+            onPress={() => setSaisie({ date: jour })}
+          />
+          <CarteAction
+            testID="carte-tendances"
+            titre={t('accueil.carteTendances')}
+            icone={iconesInterface.tendances}
+            arrets={[{ couleur: 'lilas' }, { couleur: 'lilas', opacite: 0.45 }]}
+            onPress={() => router.push('/tendances')}
+          />
+        </View>
 
         {prediction?.reglesEnCours ? null : (
           <View className="px-ecran">
@@ -86,30 +98,9 @@ export default function Aujourdhui() {
             />
           </View>
         )}
-
-        <View>
-          <View className="px-ecran pb-2">
-            <Texte variante="titre-3">{t('accueil.etatDuJour')}</Texte>
-          </View>
-          <View className="border-t border-encre-douce/30">
-            <LigneListe
-              testID="note-du-jour"
-              icone={iconesMetier.flux}
-              titre={noteDuJour ? t('accueil.noteDuJour') : t('accueil.rienNote')}
-              sousTitre={resumeNote}
-              onPress={() => setSaisie({ date: jour })}
-            />
-            <LigneListe icone={iconesMetier.rappel} titre={t('accueil.prochainRappel')} sousTitre={libelleRappel} />
-          </View>
-        </View>
       </View>
 
-      <FeuilleNoter
-        date={saisie?.date ?? null}
-        fluxInitial={saisie?.flux}
-        onFermer={() => setSaisie(null)}
-        onEnregistre={() => setOnde((n) => n + 1)}
-      />
+      <FeuilleNoter date={saisie?.date ?? null} fluxInitial={saisie?.flux} onFermer={() => setSaisie(null)} />
     </Ecran>
   );
 }

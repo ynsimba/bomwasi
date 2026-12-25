@@ -11,6 +11,13 @@ const jetons = [
   'ocre-texte',
   'feuille',
   'voile',
+  'rose',
+  'rose-pale',
+  'bleu',
+  'pervenche',
+  'lilas',
+  'peche',
+  'citron',
 ];
 
 const couleurs = Object.fromEntries(
@@ -26,6 +33,7 @@ module.exports = {
     colors: { transparent: 'transparent', ...couleurs },
     // Échelle typographique fermée : rien sous 14.
     fontSize: {
+      grand: ['48px', { lineHeight: '54px' }],
       'titre-1': ['32px', { lineHeight: '38px' }],
       'titre-2': ['24px', { lineHeight: '30px' }],
       'titre-3': ['18px', { lineHeight: '26px' }],
@@ -39,12 +47,13 @@ module.exports = {
       'texte-500': ['NotoSans-500'],
       'texte-600': ['NotoSans-600'],
     },
-    // Pas d'ombre : les plans se séparent par la couleur et un filet de 1 px.
+    // Ombres : style `boxShadow` depuis src/ui/jetons.ts (ombres), jamais de classe.
     boxShadow: { none: 'none' },
     extend: {
       borderRadius: {
         champ: '6px',
-        bouton: '14px',
+        bouton: '999px',
+        carte: '28px',
         feuille: '28px',
       },
       spacing: {

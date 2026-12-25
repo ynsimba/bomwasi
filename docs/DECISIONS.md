@@ -130,3 +130,13 @@ Trois tailles dans l'application (normale, grande ×1,15, très grande ×1,3), q
 
 ### D40. « Comprendre » et « Trouver de l'aide »
 Seuls les sujets dont la source a été vérifiée sont écrits (contraception d'urgence, oubli de pilule, injections), en brouillon. La recherche est locale et ignore accents et majuscules. L'annuaire `content/annuaire/structures.json` est vide : aucune adresse ni aucun numéro n'est inventé, l'écran oriente vers le centre de santé ou la pharmacie le plus proche jusqu'à ce qu'une liste vérifiée soit fournie.
+
+### D41. Refonte visuelle d'après la maquette fournie (25 décembre 2026)
+À la demande explicite de l'utilisatrice du projet (« implemente exactement ce design », répété deux fois), l'apparence suit la maquette fournie : palette pastel (rose, bleu pervenche, lilas, pêche, citron) sur fond blanc, cartes arrondies en dégradé, ombres douces, bande de la semaine, grand anneau du cycle, barre d'onglets avec bouton « + » central, calendrier en cases rondes dans un panneau gris, anneau des tendances avec bulles de valeurs. Cela remplace la direction « Le fleuve » de la SPEC §4-5 (palette et visualisation horizontale) et la règle « pas d'ombres, pas de dégradés ». Contrastes AA vérifiés par test dans les deux thèmes.
+
+Écarts gardés par rapport à la maquette, parce qu'ils relèvent des règles non négociables :
+- Pas de nom ni de photo sur l'accueil (pas de compte ; discrétion sur un téléphone partagé) : une pastille neutre et la date du jour.
+- Fourchettes au lieu de dates uniques (règle 5) : « Prochaines règles dans 9–13 jours », « attendues entre le 1er et le 9 janvier », avec le niveau de confiance.
+- Fertilité affichée comme estimation, élargie de la fourchette et absente avec une méthode hormonale (SPEC §191-192) ; pas de « phase » ni de date d'ovulation au centre de l'anneau.
+- L'onglet Contraception reste ; la carte « Rapport pour le médecin » mène à l'export existant (Mes données).
+- La bande de la semaine ne permet pas de saisir un jour futur. Le chiffre de l'anneau (48 px) est plafonné à 125 % d'agrandissement : il fait déjà trois fois la taille du texte courant et reste lu en entier par le lecteur d'écran.

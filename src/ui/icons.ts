@@ -3,10 +3,13 @@
  * L'existence de chaque nom dans la version installée est vérifiée par test.
  */
 import {
+  ArrowLeft,
+  ArrowUpRight,
   Bell,
   BookOpen,
   CalendarDays,
   Check,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   CircleAlert,
@@ -14,6 +17,7 @@ import {
   Download,
   Droplet,
   EyeOff,
+  FaceSlightlySmiling,
   Fingerprint,
   HeartHandshake,
   Info,
@@ -23,6 +27,7 @@ import {
   Pill,
   Plus,
   Search,
+  Sunrise,
   Clock,
   Timer,
   Trash2,
@@ -67,4 +72,9 @@ export const iconesInterface = {
   recherche: Search,
   heure: Clock,
   modifier: Pencil,
+  retour: ArrowLeft,
+  ouvrir: ArrowUpRight,
+  deroulant: ChevronDown,
+  humeur: FaceSlightlySmiling,
+  tendances: Sunrise,
 } as const satisfies Record<string, LucideIcon>;

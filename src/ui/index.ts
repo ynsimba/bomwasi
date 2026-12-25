@@ -4,7 +4,7 @@ export { Champ } from './Champ';
 export { ClavierPin } from './ClavierPin';
 export { EtatVide } from './EtatVide';
 export { Feuille } from './Feuille';
-export { libelleDateLong, libelleMois } from './formatDate';
+export { libelleDateLong, libelleJourMois, libelleJourSemaine, libelleMois } from './formatDate';
 export { Icone } from './Icone';
 export { iconesInterface, iconesMetier, type LucideIcon, type NomIconeMetier } from './icons';
 export { jetons, nomsJetons, type NomJeton, type Schema } from './jetons';

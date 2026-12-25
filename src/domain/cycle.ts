@@ -204,6 +204,10 @@ export function natureJour(
   if (flux !== null && fluxRegles.has(flux)) return 'regles';
   if (flux === 'spotting') return 'spotting';
   if (!prediction) return 'autre';
+  // Fin probable des règles en cours : jours à venir seulement, jamais les jours passés non notés.
+  const aujourdhuiPrediction = ajouterJours(prediction.dernierDebut, prediction.jourCycle - 1);
+  const finEnCours = ajouterJours(prediction.dernierDebut, prediction.dureeRegles - 1);
+  if (prediction.reglesEnCours && date > aujourdhuiPrediction && date <= finEnCours) return 'regles_estimees';
   const finEstimee = ajouterJours(prediction.prochainesReglesEstimees, prediction.dureeRegles - 1);
   if (date >= prediction.prochainesReglesEstimees && date <= finEstimee && date > prediction.dernierDebut) {
     return 'regles_estimees';

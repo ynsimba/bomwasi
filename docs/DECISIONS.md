@@ -82,3 +82,15 @@ En plus de la taille système (jusqu'à 200 %), le profil propose trois tailles 
 
 ### D25. Thème sombre sur le web
 Avec `darkMode: 'class'`, les variables sombres de `global.css` ne s'appliquent que si la racine porte la classe `dark`. Sur le web, NativeWind ne la pose pas quand le thème suit le système : la racine de l'application l'ajoute elle-même selon le schéma actif. Sans cela, les classes restaient claires alors que les couleurs brutes (icônes, barre d'onglets) passaient en sombre.
+
+### D26. Vues animées sans classes NativeWind
+Les vues `Animated.View` de Reanimated ne reçoivent pas les classes NativeWind (constaté sur le web : ni position, ni taille, ni couleur). La vue animée porte seulement l'animation ; le style est sur une vue interne (`Feuille`) ou en style explicite tiré de `useCouleurs()` (galet et onde du fleuve).
+
+### D27. Barre d'onglets à largeur de libellé
+Avec quatre onglets de largeur égale, « Contraception » en 14 px était tronqué sur un écran de 360 dp. La barre d'onglets est donc dessinée par l'application : chaque entrée prend la largeur de son libellé, sans jamais descendre sous 14 px ni tronquer.
+
+### D28. Conseil du jour et causes de retard différés au contenu médical
+L'accueil prévoit « un conseil court lié à la situation » et l'accueil en retard « les causes fréquentes ». Ce sont des informations médicales : elles seront tirées des fichiers de contenu sourcés (phase 6) et porteront le bandeau « Non validé ». En phase 4, l'accueil en retard affiche un message calme, le bouton « Mes règles ont commencé » et la proposition de test (logique de la SPEC §7), sans texte médical inventé.
+
+### D29. Fin probable des règles en cours
+Pendant les règles, les jours à venir jusqu'à la durée habituelle des règles s'affichent en « règles estimées » (pointillés terre). Les jours passés non notés ne sont jamais présentés comme des règles.

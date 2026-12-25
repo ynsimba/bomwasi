@@ -53,7 +53,9 @@
     "aujourdhui": "aujourd'hui",
     "indisponible": "indisponible",
     "formatLong": "{{jour}} {{date}} {{mois}} {{annee}}",
-    "formatMois": "{{mois}} {{annee}}"
+    "formatMois": "{{mois}} {{annee}}",
+    "formatJourMois": "{{date}} {{mois}}",
+    "formatJourSemaine": "{{jour}} {{date}} {{mois}}"
   },
   "dates": {
     "mois": [
@@ -192,5 +194,87 @@
     "calendrier": "Calendrier",
     "contraception": "Contraception",
     "moi": "Moi"
+  },
+  "fleuve": {
+    "titreJour": "Jour {{n}}",
+    "vide": "Ton fleuve commence ici",
+    "videDetail": "Note le premier jour de tes prochaines règles pour voir ton cycle se dessiner.",
+    "attendues": "Règles attendues entre le {{debut}} et le {{fin}}",
+    "enCours": "Règles en cours",
+    "retard_one": "Tes règles ont {{count}} jour de retard sur la fourchette prévue.",
+    "retard_other": "Tes règles ont {{count}} jours de retard sur la fourchette prévue.",
+    "fiabiliteFaible": "Estimation peu sûre : il faut encore quelques cycles notés.",
+    "fiabiliteMoyenne": "Estimation moyenne, d’après {{n}} cycles.",
+    "fiabiliteBonne": "Estimation fiable, d’après {{n}} cycles.",
+    "hormonale": "Avec ta méthode hormonale, aucune période fertile n’est affichée.",
+    "selection": "{{date}} : {{nature}}",
+    "natures": {
+      "regles": "règles notées",
+      "regles_estimees": "règles estimées",
+      "fertile_estimee": "période fertile estimée",
+      "spotting": "traces notées",
+      "autre": "rien de noté"
+    },
+    "jourPrecedent": "Jour précédent",
+    "jourSuivant": "Jour suivant",
+    "noterCeJour": "Noter ce jour"
+  },
+  "accueil": {
+    "noter": "Noter",
+    "etatDuJour": "Aujourd’hui",
+    "rienNote": "Rien de noté aujourd’hui",
+    "noteDuJour": "Ta note du jour",
+    "reglesCommencees": "Mes règles ont commencé",
+    "retardTitre": "Pas d’inquiétude",
+    "retardMessage": "Un cycle peut varier d’un mois à l’autre. Note tes règles dès qu’elles arrivent : les prévisions s’ajusteront.",
+    "test": "Ton retard dépasse 7 jours : tu peux faire un test de grossesse, en pharmacie ou dans un centre de santé.",
+    "prochainRappel": "Prochain rappel",
+    "aucunRappel": "Aucun rappel programmé",
+    "rappelLe": "{{date}} à {{heure}}"
+  },
+  "journal": {
+    "titre": "Noter : {{date}}",
+    "flux": "Flux",
+    "aucunFlux": "Aucun",
+    "fluxValeurs": {
+      "spotting": "Traces",
+      "leger": "Léger",
+      "moyen": "Moyen",
+      "abondant": "Abondant",
+      "indetermine": "Non précisé"
+    },
+    "douleur": "Douleurs",
+    "douleurs": [
+      "Aucune",
+      "Légères",
+      "Moyennes",
+      "Fortes",
+      "Très fortes"
+    ],
+    "humeur": "Humeur",
+    "humeurs": {
+      "calme": "Calme",
+      "joyeuse": "Joyeuse",
+      "triste": "Triste",
+      "irritable": "Irritable",
+      "anxieuse": "Anxieuse",
+      "fatiguee": "Fatiguée"
+    },
+    "symptomes": "Symptômes",
+    "symptomesValeurs": {
+      "crampes": "Crampes",
+      "maux_tete": "Maux de tête",
+      "seins_sensibles": "Seins sensibles",
+      "ballonnements": "Ballonnements",
+      "mal_dos": "Mal de dos",
+      "nausees": "Nausées",
+      "acne": "Acné",
+      "fatigue": "Fatigue"
+    },
+    "note": "Note libre",
+    "noteAide": "Visible seulement sur ce téléphone.",
+    "noteTropLongue": "500 caractères au maximum.",
+    "enregistre": "Enregistré",
+    "supprimerJour": "Effacer ce jour"
   }
 }

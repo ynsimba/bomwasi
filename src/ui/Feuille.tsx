@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Modal, Pressable, ScrollView, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, ReduceMotion, SlideInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -37,12 +37,13 @@ export function Feuille({ visible, titre, onFermer, children, testID }: PropsFeu
       onRequestClose={onFermer}
     >
       <View className="flex-1 justify-end" testID={testID}>
+        {/* Les vues animées ne reçoivent pas les classes NativeWind : la vue animée porte l'entrée, la vue interne le style. */}
         <Animated.View
           entering={FadeIn.duration(DUREE_ENTREE).reduceMotion(ReduceMotion.System)}
-          className="absolute inset-0 bg-voile/60"
+          style={StyleSheet.absoluteFill}
         >
           <Pressable
-            className="flex-1"
+            className="flex-1 bg-voile/60"
             accessibilityRole="button"
             accessibilityLabel={t('commun.fermer')}
             onPress={onFermer}
@@ -51,9 +52,12 @@ export function Feuille({ visible, titre, onFermer, children, testID }: PropsFeu
         <Animated.View
           entering={SlideInDown.duration(DUREE_ENTREE).reduceMotion(ReduceMotion.System)}
           accessibilityViewIsModal
-          className="max-h-[92%] rounded-t-feuille border-t border-encre-douce/40 bg-surface"
-          style={{ paddingBottom: marges.bottom + 20 }}
+          style={{ maxHeight: '92%' }}
         >
+          <View
+            className="shrink rounded-t-feuille border-t border-encre-douce/40 bg-surface"
+            style={{ paddingBottom: marges.bottom + 20 }}
+          >
           <View className="flex-row items-center justify-between gap-2 pb-2 pl-5 pr-2 pt-3">
             <View className="shrink">
               <Texte variante="titre-3">{titre}</Texte>
@@ -70,6 +74,7 @@ export function Feuille({ visible, titre, onFermer, children, testID }: PropsFeu
           <ScrollView className="grow-0" contentContainerClassName="px-5 pb-2 gap-4">
             {children}
           </ScrollView>
+          </View>
         </Animated.View>
       </View>
     </Modal>

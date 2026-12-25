@@ -27,3 +27,18 @@ export function libelleDateLong(t: TFunction, d: DateCivile): string {
 export function libelleMois(t: TFunction, { annee, mois }: MoisCivil): string {
   return t('date.formatMois', { mois: majuscule(nomMois(t, mois)), annee });
 }
+
+/** « 14 mars ». */
+export function libelleJourMois(t: TFunction, d: DateCivile): string {
+  return t('date.formatJourMois', { date: Number(d.slice(8, 10)), mois: nomMois(t, moisDe(d).mois) });
+}
+
+/** « mardi 8 décembre ». */
+export function libelleJourSemaine(t: TFunction, d: DateCivile): string {
+  const jours = t('dates.jours', { returnObjects: true });
+  return t('date.formatJourSemaine', {
+    jour: jours[jourSemaine(d)] ?? '',
+    date: Number(d.slice(8, 10)),
+    mois: nomMois(t, moisDe(d).mois),
+  });
+}

@@ -53,7 +53,9 @@
     "aujourdhui": "lɛlɔ́",
     "indisponible": "ekoki te",
     "formatLong": "{{jour}}, {{date}} {{mois}} {{annee}}",
-    "formatMois": "{{mois}} {{annee}}"
+    "formatMois": "{{mois}} {{annee}}",
+    "formatJourMois": "{{date}} {{mois}}",
+    "formatJourSemaine": "{{jour}}, {{date}} {{mois}}"
   },
   "dates": {
     "mois": [
@@ -188,9 +190,91 @@
     "effacer": "Kolongola nyonso mpe kobanda lisusu"
   },
   "onglets": {
-    "aujourdhui": "Lelo",
+    "aujourdhui": "Lɛlɔ́",
     "calendrier": "Manáka",
     "contraception": "Contraception",
     "moi": "Ngai"
+  },
+  "fleuve": {
+    "titreJour": "Mokolo {{n}}",
+    "vide": "Ebale na yo ebandi awa",
+    "videDetail": "Koma mokolo ya liboso ya sánzá na yo oyo ekoya mpo omona cycle na yo.",
+    "attendues": "Sánzá ekoki koya kati na {{debut}} mpe {{fin}}",
+    "enCours": "Sánzá ezali kotambola",
+    "retard_one": "Sánzá na yo eleki mokolo {{count}} likolo ya ntango oyo ezalaki kozelama.",
+    "retard_other": "Sánzá na yo eleki mikolo {{count}} likolo ya ntango oyo ezalaki kozelama.",
+    "fiabiliteFaible": "Bosakoli ezali naino ya solo te : esengeli kokoma ba cycle mosusu.",
+    "fiabiliteMoyenne": "Bosakoli ya katikati, na ba cycle {{n}}.",
+    "fiabiliteBonne": "Bosakoli ya solo, na ba cycle {{n}}.",
+    "hormonale": "Na méthode na yo ya hormone, tolakisaka ntango ya kozwa zemi te.",
+    "selection": "{{date}} : {{nature}}",
+    "natures": {
+      "regles": "sánzá ekomami",
+      "regles_estimees": "sánzá oyo ezelami",
+      "fertile_estimee": "ntango ya kozwa zemi oyo ekanisami",
+      "spotting": "makila moke ekomami",
+      "autre": "eloko te ekomami"
+    },
+    "jourPrecedent": "Mokolo eleki",
+    "jourSuivant": "Mokolo ekoya",
+    "noterCeJour": "Koma mokolo oyo"
+  },
+  "accueil": {
+    "noter": "Koma",
+    "etatDuJour": "Lɛlɔ́",
+    "rienNote": "Eloko te ekomami lɛlɔ́",
+    "noteDuJour": "Makomi na yo ya lɛlɔ́",
+    "reglesCommencees": "Sánzá na ngai ebandi",
+    "retardTitre": "Kobanga te",
+    "retardMessage": "Cycle ekoki kobongwana sánzá na sánzá. Koma sánzá na yo ntango ekoya : bosakoli ekobongisama.",
+    "test": "Sánzá eleki mikolo 7 : okoki kosala test ya zemi na pharmacie to na centre de santé.",
+    "prochainRappel": "Bokundoli oyo ekoya",
+    "aucunRappel": "Bokundoli moko te ebongisami",
+    "rappelLe": "{{date}} na {{heure}}"
+  },
+  "journal": {
+    "titre": "Koma : {{date}}",
+    "flux": "Makila",
+    "aucunFlux": "Te",
+    "fluxValeurs": {
+      "spotting": "Moke mpenza",
+      "leger": "Moke",
+      "moyen": "Katikati",
+      "abondant": "Mingi",
+      "indetermine": "Eyebani te"
+    },
+    "douleur": "Mpasi",
+    "douleurs": [
+      "Te",
+      "Moke",
+      "Katikati",
+      "Makasi",
+      "Makasi mpenza"
+    ],
+    "humeur": "Motema",
+    "humeurs": {
+      "calme": "Kimya",
+      "joyeuse": "Esengo",
+      "triste": "Mawa",
+      "irritable": "Nkanda",
+      "anxieuse": "Komitungisa",
+      "fatiguee": "Kolɛmba"
+    },
+    "symptomes": "Bilembo",
+    "symptomesValeurs": {
+      "crampes": "Mpasi ya libumu",
+      "maux_tete": "Mpasi ya motó",
+      "seins_sensibles": "Mabɛ́lɛ́ mpasi",
+      "ballonnements": "Libumu kovimba",
+      "mal_dos": "Mpasi ya mokɔngɔ",
+      "nausees": "Kolinga kosanza",
+      "acne": "Mputa ya elongi",
+      "fatigue": "Kolɛmba"
+    },
+    "note": "Makomi ya bonsomi",
+    "noteAide": "Emonanaka kaka na telefone oyo.",
+    "noteTropLongue": "Bilembo 500 kaka.",
+    "enregistre": "Ebombami",
+    "supprimerJour": "Kolongola mokolo oyo"
   }
 }

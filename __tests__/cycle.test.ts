@@ -188,6 +188,15 @@ describe('nature des jours', () => {
     expect(natureJour('2026-12-15', journal, null)).toBe('autre');
   });
 
+  it('fin probable des règles en cours, dans le futur seulement', () => {
+    const enCours = predire({ jours: [...regles(['2026-11-24'], 5), ...regles(['2026-12-22'], 2)], aujourdhui: '2026-12-23' });
+    const vide = new Map<DateCivile, Flux | null>();
+    expect(enCours?.reglesEnCours).toBe(true);
+    expect(natureJour('2026-12-24', vide, enCours)).toBe('regles_estimees');
+    expect(natureJour('2026-12-23', vide, enCours)).toBe('autre');
+    expect(natureJour('2026-12-26', vide, enCours)).toBe('autre');
+  });
+
   it('sans fertilité affichée sous méthode hormonale', () => {
     const h = predire({ jours, hormonale: true, aujourdhui: '2026-12-10' });
     expect(natureJour('2026-12-05', new Map(), h)).toBe('autre');

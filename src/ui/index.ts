@@ -14,3 +14,5 @@ export { Puce } from './Puce';
 export { SelecteurDate } from './SelecteurDate';
 export { Texte, type TonTexte, type VarianteTexte } from './Texte';
 export { useCouleurs, useSchema } from './theme';
+export { Compteur } from './Compteur';
+export { Ecran } from './Ecran';

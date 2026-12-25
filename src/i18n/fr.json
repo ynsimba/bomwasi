@@ -6,7 +6,21 @@
     "fermer": "Fermer",
     "valider": "Valider",
     "aucune": "Aucune",
-    "chargement": "Chargement en cours"
+    "chargement": "Chargement en cours",
+    "continuer": "Continuer",
+    "retour": "Retour",
+    "nsp": "Je ne sais pas",
+    "annuler": "Annuler",
+    "enregistrer": "Enregistrer",
+    "modifier": "Modifier",
+    "supprimer": "Supprimer",
+    "reessayer": "Réessayer",
+    "etape": "Étape {{n}} sur {{total}}",
+    "erreur": "Une erreur est survenue. Réessaie.",
+    "jours_one": "{{count}} jour",
+    "jours_other": "{{count}} jours",
+    "diminuer": "Diminuer",
+    "augmenter": "Augmenter"
   },
   "theme": {
     "libelle": "Thème",
@@ -75,106 +89,108 @@
       "D"
     ]
   },
-  "couleurs": {
-    "fond": "Fond",
-    "surface": "Surface",
-    "encre": "Encre",
-    "encre-douce": "Encre douce",
-    "indigo": "Indigo",
-    "sur-indigo": "Sur indigo",
-    "terre": "Terre",
-    "ocre": "Ocre",
-    "ocre-texte": "Ocre texte",
-    "feuille": "Feuille",
-    "voile": "Voile"
-  },
-  "icones": {
-    "flux": "Flux",
-    "calendrier": "Calendrier",
-    "ajouter": "Ajouter",
-    "contraception": "Contraception",
-    "urgence": "Urgence",
-    "comprendre": "Comprendre",
-    "moi": "Moi",
-    "verrou": "Verrou",
-    "masquer": "Masquer",
-    "rappel": "Rappel",
-    "export": "Export",
-    "suppression": "Suppression",
-    "soin": "Soin"
-  },
-  "demo": {
-    "titre": "Bomwasi",
-    "sousTitre": "Démonstration des composants de base",
-    "sections": {
-      "preferences": "Affichage",
-      "typographie": "Typographie",
-      "couleurs": "Couleurs",
-      "boutons": "Boutons",
-      "champs": "Champs et puces",
-      "listes": "Listes",
-      "bandeaux": "Bandeaux",
-      "etatVide": "État vide",
-      "icones": "Icônes"
-    },
-    "typo": {
-      "titre1": "Le fleuve avance",
-      "titre2": "Ton cycle, à ton rythme",
-      "titre3": "Calme et en privé",
-      "corps": "Bomwasi t'aide à comprendre ton cycle et à gérer ta contraception, sans compte et sans réseau.",
-      "etiquette": "Étiquette",
-      "petit": "Texte secondaire : jamais sous 14.",
-      "lingalaTitre": "Rendu du lingala",
-      "lingalaEchantillon": "ɛ ɔ é è ê ǎ · ɛ́ ɔ́ ɛ̌ ɔ̌ · Mbɔ́tɛ ndeko, lɛlɔ́ ezali malámu."
-    },
-    "boutons": {
-      "date": "Choisir une date",
-      "pin": "Essayer le clavier PIN",
-      "chargement": "Montrer l'état de chargement",
-      "masquerBandeaux": "Masquer les bandeaux",
-      "afficherBandeaux": "Afficher les bandeaux"
-    },
-    "champ": {
-      "libelle": "Surnom (facultatif)",
-      "aide": "Visible seulement sur ce téléphone.",
-      "tropLong": "20 caractères au maximum.",
-      "placeholder": "Par exemple : Nsimba"
-    },
-    "puces": {
-      "titre": "Comment te sens-tu ?",
-      "calme": "Calme",
-      "fatiguee": "Fatiguée",
-      "energique": "Pleine d'énergie"
-    },
-    "liste": {
-      "date": "Date choisie",
-      "pin": "Essai du clavier",
-      "pinReussi": "Réussi",
-      "pinAttente": "Pas encore",
-      "version": "Version de l'application"
-    },
-    "bandeaux": {
-      "info": "Tes données restent sur ce téléphone.",
-      "succes": "Code saisi. Rien n'a été enregistré : c'est une démonstration.",
-      "attention": "Exemple d'avertissement : vérifie ta saisie avant de continuer."
-    },
-    "etatVide": {
-      "titre": "Rien à afficher pour l'instant",
-      "message": "Un écran vide explique toujours quoi faire ensuite.",
-      "action": "Choisir une date"
-    },
-    "feuilleDate": {
-      "titre": "Choisir une date"
-    },
-    "feuillePin": {
-      "titre": "Clavier de démonstration",
-      "explication": "Saisis six chiffres. Le code n'est ni enregistré ni envoyé."
-    }
-  },
   "notifications": {
     "rappelHeure": "Bomwasi : ton rappel de {{heure}}",
     "rappelHeureSansNom": "Ton rappel de {{heure}}",
     "petitPoint": "Bomwasi : un petit point t’attend",
     "petitPointSansNom": "Un petit point t’attend"
+  },
+  "duree": {
+    "secondes": "{{n}} s",
+    "minutes": "{{n}} min"
+  },
+  "methodes": {
+    "aucune": "Aucune",
+    "pilule_combinee": "Pilule combinée",
+    "pilule_progestative": "Pilule progestative",
+    "injection": "Injection",
+    "implant": "Implant",
+    "diu_cuivre": "DIU au cuivre",
+    "diu_hormonal": "DIU hormonal",
+    "preservatif": "Préservatif",
+    "autre": "Autre"
+  },
+  "demarrage": {
+    "bienvenue": {
+      "promesse": "Suis ton cycle et ta contraception, en privé, même sans connexion.",
+      "langue": "Langue",
+      "commencer": "Commencer"
+    },
+    "confidentialite": {
+      "titre": "Tes données restent sur ce téléphone",
+      "stocke": "Bomwasi garde tes notes de cycle, ta méthode et tes rappels.",
+      "ou": "Tout est enregistré sur ce téléphone, dans une base chiffrée.",
+      "jamais": "Aucune donnée de santé n’est envoyée. Pas de compte, pas de publicité, pas de suivi.",
+      "controle": "Tu peux tout exporter ou tout effacer à tout moment, depuis l’onglet Moi.",
+      "apercuWeb": "Aperçu web : rien n’est conservé après rechargement de la page."
+    },
+    "naissance": {
+      "titre": "Ton année de naissance",
+      "aide": "Elle sert seulement à adapter les contenus.",
+      "champ": "Année de naissance",
+      "erreur": "Entre une année entre {{min}} et {{max}}.",
+      "refus": "Je préfère ne pas répondre"
+    },
+    "regles": {
+      "titre": "Le premier jour de tes dernières règles",
+      "aide": "Une estimation suffit. Tu pourras corriger plus tard.",
+      "choisir": "Choisir la date",
+      "date": "Date choisie : {{date}}"
+    },
+    "durees": {
+      "titre": "Tes durées habituelles",
+      "aide": "Les prévisions s’affineront avec tes notes.",
+      "cycle": "Durée du cycle",
+      "cycleAide": "Du premier jour des règles au premier jour des suivantes.",
+      "regles": "Durée des règles"
+    },
+    "contraception": {
+      "titre": "Ta contraception actuelle",
+      "aide": "Tu pourras la changer à tout moment."
+    },
+    "protection": {
+      "titre": "Protège l’accès à Bomwasi",
+      "aide": "Un code à 6 chiffres sera demandé à chaque ouverture.",
+      "creer": "Créer un code",
+      "sansCode": "Continuer sans code",
+      "sansCodeExplication": "Sans code, toute personne qui utilise ton téléphone peut ouvrir Bomwasi et lire tes notes. Tu pourras en créer un plus tard dans Moi.",
+      "saisir": "Choisis un code à 6 chiffres",
+      "confirmer": "Saisis-le encore une fois",
+      "different": "Les deux codes ne correspondent pas. Recommence.",
+      "avertissement": "Retiens bien ce code : s’il est oublié, la seule solution est de tout effacer.",
+      "biometrieTitre": "Déverrouiller aussi avec l’empreinte ou le visage ?",
+      "biometrieAide": "Ton code restera toujours utilisable.",
+      "activer": "Activer",
+      "plusTard": "Pas maintenant",
+      "terminer": "Terminer",
+      "pret": "Ton code est enregistré."
+    }
+  },
+  "verrou": {
+    "titre": "Entre ton code",
+    "incorrect": "Code incorrect.",
+    "attente": "Trop d’essais. Réessaie dans {{duree}}.",
+    "oublie": "Code oublié ?",
+    "oublieTitre": "Code oublié",
+    "oublieTexte": "Pour protéger tes données, Bomwasi ne peut pas retrouver ton code. La seule solution est de tout effacer et de recommencer.",
+    "effacer": "Tout effacer",
+    "confirmerTitre": "Effacer toutes les données ?",
+    "confirmerTexte": "Tes notes, ta méthode, tes rappels et ton code seront supprimés de ce téléphone. C’est définitif.",
+    "confirmer": "Oui, tout effacer définitivement",
+    "biometriePrompt": "Déverrouiller Bomwasi",
+    "masque": "Contenu masqué"
+  },
+  "erreurBase": {
+    "titre": "Impossible d’ouvrir tes données",
+    "illisible": "La clé de chiffrement de ce téléphone ne correspond plus à tes données. Cela peut arriver après une restauration ou une réinitialisation du téléphone.",
+    "version": "Tes données ont été créées par une version plus récente de Bomwasi. Mets l’application à jour.",
+    "inconnue": "Une erreur est survenue à l’ouverture. Réessaie.",
+    "effacer": "Tout effacer et recommencer"
+  },
+  "onglets": {
+    "aujourdhui": "Aujourd’hui",
+    "calendrier": "Calendrier",
+    "contraception": "Contraception",
+    "moi": "Moi"
   }
 }

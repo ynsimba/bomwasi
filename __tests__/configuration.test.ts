@@ -35,7 +35,7 @@ describe('configuration Babel', () => {
   it('déclare le plugin Worklets une seule fois', () => {
     const babel = require('@babel/core');
     const options = babel.loadOptions({
-      filename: path.join(racine, 'app/demo.tsx'),
+      filename: path.join(racine, 'app/_layout.tsx'),
       cwd: racine,
       root: racine,
       caller: { name: 'metro', bundler: 'metro', platform: 'android' },

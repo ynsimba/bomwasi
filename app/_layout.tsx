@@ -2,6 +2,7 @@ import '../global.css';
 import '@/i18n';
 
 import { useEffect } from 'react';
+import { Platform, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
@@ -9,7 +10,11 @@ import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { useCouleurs, useSchema } from '@/ui';
+import { CacheApp, useProtectionCaptures, useVerrouillageAuto } from '@/features/confidentialite/protection-ecran';
+import { Verrou } from '@/features/confidentialite/Verrou';
+import { EcranErreurBase } from '@/features/session/EcranErreurBase';
+import { useSession } from '@/features/session/session';
+import { useCouleurs, usePreferences, useSchema, type ChoixTheme } from '@/ui';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -22,29 +27,100 @@ const polices = {
   'NotoSans-600': require('../assets/fonts/NotoSans_600SemiBold.ttf'),
 };
 
-export default function Racine() {
-  const [chargees, erreur] = useFonts(polices);
-  const schema = useSchema();
-  const couleurs = useCouleurs();
+const themes: Record<'system' | 'light' | 'dark', ChoixTheme> = {
+  system: 'systeme',
+  light: 'clair',
+  dark: 'sombre',
+};
 
+/** Applique la langue et le thème enregistrés. */
+function useAppliquerReglages() {
+  const langue = useSession((s) => s.reglages.langue);
+  const theme = useSession((s) => s.reglages.theme);
   useEffect(() => {
-    if (chargees || erreur) void SplashScreen.hideAsync();
-  }, [chargees, erreur]);
+    if (langue) usePreferences.getState().choisirLangue(langue);
+  }, [langue]);
+  useEffect(() => {
+    usePreferences.getState().choisirTheme(themes[theme]);
+  }, [theme]);
+}
 
-  // En cas d'échec (improbable, fichiers locaux), on continue avec la police système.
-  if (!chargees && !erreur) return null;
+/**
+ * Web : `darkMode: 'class'` exige la classe `dark` sur la racine du document,
+ * que NativeWind ne pose pas pour le thème système (DECISIONS D25).
+ */
+function useClasseSombreWeb() {
+  const schema = useSchema();
+  const theme = useSession((s) => s.reglages.theme);
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+    document.documentElement.classList.toggle('dark', schema === 'sombre');
+  }, [schema, theme]);
+}
+
+function Contenu() {
+  const couleurs = useCouleurs();
+  const phase = useSession((s) => s.phase);
+  const verrouille = useSession((s) => s.verrouille);
+  useAppliquerReglages();
+  // Après useAppliquerReglages : colorScheme.set('system') retire la classe.
+  useClasseSombreWeb();
+  useProtectionCaptures();
+  useVerrouillageAuto();
+
+  if (phase === 'erreur') return <EcranErreurBase />;
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <SafeAreaProvider>
-        <StatusBar style={schema === 'sombre' ? 'light' : 'dark'} />
+    <>
+      <View
+        className="flex-1"
+        importantForAccessibility={verrouille ? 'no-hide-descendants' : 'auto'}
+        accessibilityElementsHidden={verrouille}
+      >
         <Stack
           screenOptions={{
             headerShown: false,
             animation: 'fade',
             contentStyle: { backgroundColor: couleurs.fond },
           }}
-        />
+        >
+          <Stack.Screen name="index" />
+          <Stack.Protected guard={phase === 'demarrage'}>
+            <Stack.Screen name="(demarrage)" />
+          </Stack.Protected>
+          <Stack.Protected guard={phase === 'pret'}>
+            <Stack.Screen name="(onglets)" />
+          </Stack.Protected>
+        </Stack>
+      </View>
+      {verrouille ? <Verrou /> : null}
+      <CacheApp />
+    </>
+  );
+}
+
+export default function Racine() {
+  const [chargees, erreurPolices] = useFonts(polices);
+  const schema = useSchema();
+  const phase = useSession((s) => s.phase);
+  const pret = (chargees || erreurPolices) && phase !== 'chargement';
+
+  useEffect(() => {
+    void useSession.getState().demarrer();
+  }, []);
+
+  useEffect(() => {
+    if (pret) void SplashScreen.hideAsync();
+  }, [pret]);
+
+  // L'écran de lancement reste affiché pendant l'ouverture de la base.
+  if (!pret) return null;
+
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <StatusBar style={schema === 'sombre' ? 'light' : 'dark'} />
+        <Contenu />
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

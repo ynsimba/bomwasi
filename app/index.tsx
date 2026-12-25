@@ -1,6 +1,9 @@
 import { Redirect } from 'expo-router';
 
-/** Phase 1 : l'entrée mène à la démonstration des composants. Le démarrage arrive en phase 3. */
+import { useSession } from '@/features/session/session';
+
+/** Aiguillage : démarrage tant qu'il n'est pas terminé, sinon l'accueil. */
 export default function Entree() {
-  return <Redirect href="/demo" />;
+  const phase = useSession((s) => s.phase);
+  return <Redirect href={phase === 'pret' ? '/aujourdhui' : '/bienvenue'} />;
 }

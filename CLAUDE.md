@@ -20,8 +20,8 @@ Expo change à chaque SDK : vérifier les API dans https://docs.expo.dev/version
 ```text
 app/            écrans expo-router (racine explicite "./app" ; ne pas créer src/app)
 src/domain/     fonctions pures, sans React (couverture >= 95 %)
-src/data/       SQLite chiffrée, migrations, dépôts derrière des interfaces
-src/features/   fleuve, journal, contraception, confidentialite
+src/data/       SQLite chiffrée, migrations, dépôts derrière des interfaces (*.web.ts : mémoire)
+src/features/   session (état racine), fleuve, journal, contraception, confidentialite
 src/ui/         composants de base, icons.ts, jetons.ts, theme.ts
 src/i18n/       fr.json, ln.json (mêmes clés, vérifié par test)
 content/medical/ contenus médicaux + statut de validation

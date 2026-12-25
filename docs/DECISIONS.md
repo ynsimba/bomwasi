@@ -79,3 +79,6 @@ La date des dernières règles saisie au démarrage est enregistrée comme un jo
 
 ### D24. Taille du texte dans l'application
 En plus de la taille système (jusqu'à 200 %), le profil propose trois tailles : normale, grande (×1,15) et très grande (×1,3). Le produit des deux reste plafonné par `maxFontSizeMultiplier`.
+
+### D25. Thème sombre sur le web
+Avec `darkMode: 'class'`, les variables sombres de `global.css` ne s'appliquent que si la racine porte la classe `dark`. Sur le web, NativeWind ne la pose pas quand le thème suit le système : la racine de l'application l'ajoute elle-même selon le schéma actif. Sans cela, les classes restaient claires alors que les couleurs brutes (icônes, barre d'onglets) passaient en sombre.

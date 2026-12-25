@@ -6,7 +6,21 @@
     "fermer": "Kokanga",
     "valider": "Kondima",
     "aucune": "Ata moko te",
-    "chargement": "Ezali kobanda"
+    "chargement": "Ezali kobanda",
+    "continuer": "Kokoba",
+    "retour": "Kozonga",
+    "nsp": "Nayebi te",
+    "annuler": "Kotika",
+    "enregistrer": "Kobomba",
+    "modifier": "Kobongola",
+    "supprimer": "Kolongola",
+    "reessayer": "Komeka lisusu",
+    "etape": "Etape {{n}} na {{total}}",
+    "erreur": "Likambo moko esalemi mabe. Meka lisusu.",
+    "jours_one": "Mokolo {{count}}",
+    "jours_other": "Mikolo {{count}}",
+    "diminuer": "Kokitisa",
+    "augmenter": "Kobakisa"
   },
   "theme": {
     "libelle": "Ndenge ya kolakisa",
@@ -75,106 +89,108 @@
       "e"
     ]
   },
-  "couleurs": {
-    "fond": "Nsé",
-    "surface": "Likoló",
-    "encre": "Makomi",
-    "encre-douce": "Makomi ya pɛpɛlɛ",
-    "indigo": "Bulé ya molili",
-    "sur-indigo": "Likoló ya bulé",
-    "terre": "Mabelé",
-    "ocre": "Mosaka",
-    "ocre-texte": "Makomi ya mosaka",
-    "feuille": "Lokasa",
-    "voile": "Elili"
-  },
-  "icones": {
-    "flux": "Makilá",
-    "calendrier": "Manáka",
-    "ajouter": "Kobakisa",
-    "contraception": "Kopekisa zémi",
-    "urgence": "Likama",
-    "comprendre": "Koyeba",
-    "moi": "Ngai",
-    "verrou": "Fungola",
-    "masquer": "Kobomba",
-    "rappel": "Kokundwela",
-    "export": "Kobimisa",
-    "suppression": "Kolongola",
-    "soin": "Bobateli"
-  },
-  "demo": {
-    "titre": "Bomwasi",
-    "sousTitre": "Ndakisa ya biloko ya ebandeli",
-    "sections": {
-      "preferences": "Kolakisa",
-      "typographie": "Makomi",
-      "couleurs": "Balangi",
-      "boutons": "Bitúká",
-      "champs": "Bisika ya kokoma mpe maponi",
-      "listes": "Milɔ́ngɔ",
-      "bandeaux": "Bansango",
-      "etatVide": "Eloko ezali te",
-      "icones": "Bilembo"
-    },
-    "typo": {
-      "titre1": "Ebale ezali kokende",
-      "titre2": "Sánzá na yo, na ndenge na yo",
-      "titre3": "Na kimya mpe na nkuku",
-      "corps": "Bomwasi esalisaka yo koyeba sánzá na yo mpe kobatela yo, ezanga konta mpe ezanga réseau.",
-      "etiquette": "Elembo",
-      "petit": "Makomi ya mibale : moke te koleka 14.",
-      "lingalaTitre": "Ndenge lingála emonani",
-      "lingalaEchantillon": "ɛ ɔ é è ê ǎ · ɛ́ ɔ́ ɛ̌ ɔ̌ · Mbɔ́tɛ ndeko, lɛlɔ́ ezali malámu."
-    },
-    "boutons": {
-      "date": "Kopona mokɔlɔ",
-      "pin": "Komeka kode",
-      "chargement": "Kolakisa ntángo ya kozela",
-      "masquerBandeaux": "Kobomba bansango",
-      "afficherBandeaux": "Kolakisa bansango"
-    },
-    "champ": {
-      "libelle": "Nkómbó ya bolingo (soki olingi)",
-      "aide": "Emonanaka kaka na telefone oyo.",
-      "tropLong": "Bilembo 20 kaka.",
-      "placeholder": "Ndakisa : Nsimba"
-    },
-    "puces": {
-      "titre": "Ozali komiyoka ndenge nini ?",
-      "calme": "Na kimya",
-      "fatiguee": "Nalɛmbi",
-      "energique": "Na makási"
-    },
-    "liste": {
-      "date": "Mokɔlɔ oponi",
-      "pin": "Komeka kode",
-      "pinReussi": "Elongi",
-      "pinAttente": "Naino te",
-      "version": "Version ya application"
-    },
-    "bandeaux": {
-      "info": "Makambo na yo etikalaka na telefone oyo.",
-      "succes": "Kode ekɔti. Eloko moko ebombami te : ezali kaka ndakisa.",
-      "attention": "Ndakisa ya likebisi : talá malámu liboso ya kokoba."
-    },
-    "etatVide": {
-      "titre": "Eloko ya kolakisa ezali naino te",
-      "message": "Ekrán ya pamba elakisaka ntángo nyonso nini ya kosala sima.",
-      "action": "Kopona mokɔlɔ"
-    },
-    "feuilleDate": {
-      "titre": "Kopona mokɔlɔ"
-    },
-    "feuillePin": {
-      "titre": "Kode ya ndakisa",
-      "explication": "Kotisa mitángo motóbá. Kode ebombamaka te mpe etindamaka te."
-    }
-  },
   "notifications": {
     "rappelHeure": "Bomwasi : bokundoli na yo ya {{heure}}",
     "rappelHeureSansNom": "Bokundoli na yo ya {{heure}}",
     "petitPoint": "Bomwasi : likambo moke ezali kozela yo",
     "petitPointSansNom": "Likambo moke ezali kozela yo"
+  },
+  "duree": {
+    "secondes": "{{n}} s",
+    "minutes": "{{n}} min"
+  },
+  "methodes": {
+    "aucune": "Ata moko te",
+    "pilule_combinee": "Pilile ya kosangisa",
+    "pilule_progestative": "Pilile ya progestatif",
+    "injection": "Tonga",
+    "implant": "Implant",
+    "diu_cuivre": "DIU ya cuivre",
+    "diu_hormonal": "DIU ya hormone",
+    "preservatif": "Kapoti",
+    "autre": "Mosusu"
+  },
+  "demarrage": {
+    "bienvenue": {
+      "promesse": "Landa sánzá na yo mpe contraception na yo, na kobombama, ata soki internet ezali te.",
+      "langue": "Lokota",
+      "commencer": "Kobanda"
+    },
+    "confidentialite": {
+      "titre": "Ba sango na yo etikalaka na telefone oyo",
+      "stocke": "Bomwasi ebombaka makomi ya sánzá na yo, méthode na yo mpe bokundoli na yo.",
+      "ou": "Nyonso ebombami na telefone oyo, na esika ya kokangama na sekele.",
+      "jamais": "Sango moko te ya nzoto etindamaka. Compte te, piblisite te, bolandi te.",
+      "controle": "Okoki kobimisa to kolongola nyonso ntango nyonso, na Ngai.",
+      "apercuWeb": "Bomoni ya web : eloko moko te ebombamaka soki ozongisi lokasa."
+    },
+    "naissance": {
+      "titre": "Mobu oyo obotamaki",
+      "aide": "Esalisaka kaka mpo na kobongisa makambo oyo tokolakisa yo.",
+      "champ": "Mobu ya mbotama",
+      "erreur": "Koma mobu kati na {{min}} mpe {{max}}.",
+      "refus": "Nalingi koyanola te"
+    },
+    "regles": {
+      "titre": "Mokolo ya liboso ya sánzá na yo ya nsuka",
+      "aide": "Ekoki kozala pene-pene. Okoki kobongisa na nsima.",
+      "choisir": "Pona mokolo",
+      "date": "Mokolo oponi : {{date}}"
+    },
+    "durees": {
+      "titre": "Ntango na yo ya momesano",
+      "aide": "Bosakoli ekokóma malamu na makomi na yo.",
+      "cycle": "Molai ya cycle",
+      "cycleAide": "Banda mokolo ya liboso ya sánzá kino mokolo ya liboso ya oyo ekolanda.",
+      "regles": "Molai ya sánzá"
+    },
+    "contraception": {
+      "titre": "Contraception na yo sikoyo",
+      "aide": "Okoki kobongola yango ntango nyonso."
+    },
+    "protection": {
+      "titre": "Batela bokoti na Bomwasi",
+      "aide": "Code ya mituya 6 ekosɛngama ntango nyonso okofungola.",
+      "creer": "Kosala code",
+      "sansCode": "Kokoba na code te",
+      "sansCodeExplication": "Soki code ezali te, moto nyonso oyo asaleli telefone na yo akoki kofungola Bomwasi mpe kotánga makomi na yo. Okoki kosala yango na nsima na Ngai.",
+      "saisir": "Pona code ya mituya 6",
+      "confirmer": "Koma yango lisusu",
+      "different": "Ba code mibale ekokani te. Banda lisusu.",
+      "avertissement": "Kobosana code oyo te : soki obosani yango, nzela kaka moko ezali : kolongola nyonso.",
+      "biometrieTitre": "Kofungola mpe na elembo ya mosapi to na elongi ?",
+      "biometrieAide": "Code na yo ekosalaka ntango nyonso.",
+      "activer": "Kopelisa",
+      "plusTard": "Sikoyo te",
+      "terminer": "Kosilisa",
+      "pret": "Code na yo ebombami."
+    }
+  },
+  "verrou": {
+    "titre": "Koma code na yo",
+    "incorrect": "Code ezali malamu te.",
+    "attente": "Omekaki mingi. Meka lisusu nsima ya {{duree}}.",
+    "oublie": "Obosani code ?",
+    "oublieTitre": "Code ebosani",
+    "oublieTexte": "Mpo na kobatela ba sango na yo, Bomwasi ekoki kozwa code na yo lisusu te. Nzela kaka moko : kolongola nyonso mpe kobanda lisusu.",
+    "effacer": "Kolongola nyonso",
+    "confirmerTitre": "Kolongola ba sango nyonso ?",
+    "confirmerTexte": "Makomi na yo, méthode na yo, bokundoli na yo mpe code na yo ekolongwa na telefone oyo. Ekozonga lisusu te.",
+    "confirmer": "Iyo, longola nyonso libela",
+    "biometriePrompt": "Kofungola Bomwasi",
+    "masque": "Makambo ebombami"
+  },
+  "erreurBase": {
+    "titre": "Tokoki kofungola ba sango na yo te",
+    "illisible": "Fungola ya sekele ya telefone oyo ekokani lisusu te na ba sango na yo. Yango ekoki kosalema nsima ya kozongisa to kobongisa telefone sika.",
+    "version": "Ba sango na yo esalemaki na version ya sika ya Bomwasi. Bongisa application.",
+    "inconnue": "Likambo moko esalemi mabe na kofungola. Meka lisusu.",
+    "effacer": "Kolongola nyonso mpe kobanda lisusu"
+  },
+  "onglets": {
+    "aujourdhui": "Lelo",
+    "calendrier": "Manáka",
+    "contraception": "Contraception",
+    "moi": "Ngai"
   }
 }

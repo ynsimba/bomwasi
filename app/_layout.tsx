@@ -90,6 +90,7 @@ function Contenu() {
           </Stack.Protected>
           <Stack.Protected guard={phase === 'pret'}>
             <Stack.Screen name="(onglets)" />
+            <Stack.Screen name="tendances" options={{ animation: 'slide_from_right' }} />
           </Stack.Protected>
         </Stack>
       </View>

@@ -276,5 +276,59 @@
     "noteTropLongue": "500 caractères au maximum.",
     "enregistre": "Enregistré",
     "supprimerJour": "Effacer ce jour"
+  },
+  "calendrier": {
+    "legende": "Légende",
+    "legendes": {
+      "regles": "Règles notées (rond plein)",
+      "regles_estimees": "Règles estimées (cercle pointillé)",
+      "fertile_estimee": "Période fertile estimée (carré ocre)",
+      "spotting": "Traces notées (point sous le jour)",
+      "note": "Autre note (trait sous le jour)",
+      "aujourdhui": "Aujourd’hui (cercle épais)"
+    },
+    "noteePresente": "note enregistrée",
+    "tendances": "Mes tendances",
+    "tendancesAide": "Durée moyenne, variabilité, symptômes récurrents"
+  },
+  "jour": {
+    "estime": "Estimation, pas une certitude.",
+    "aucuneNote": "Rien de noté ce jour-là.",
+    "futur": "Ce jour n’est pas encore arrivé.",
+    "noter": "Noter ce jour",
+    "modifier": "Modifier",
+    "supprimer": "Effacer les notes de ce jour",
+    "confirmerSuppression": "Oui, effacer ce jour",
+    "humeur": "Humeur : {{humeur}}",
+    "natures": {
+      "regles": "Règles notées",
+      "regles_estimees": "Règles estimées",
+      "fertile_estimee": "Période fertile estimée",
+      "spotting": "Traces notées",
+      "autre": "Rien de noté"
+    }
+  },
+  "tendances": {
+    "titre": "Mes tendances",
+    "videTitre": "Pas encore de tendances",
+    "videMessage": "Il faut au moins deux cycles complets notés. Continue à noter le premier jour de tes règles.",
+    "resume": "D’après {{n}} cycles complets",
+    "moyenne": "Durée moyenne",
+    "mediane": "Durée médiane",
+    "variabilite": "Variabilité",
+    "variabiliteValeur": "de {{min}} à {{max}} jours (écart de {{ecart}})",
+    "symptomes": "Symptômes récurrents",
+    "symptomesAucun": "Aucun symptôme noté dans au moins la moitié des cycles.",
+    "symptomeCycles": "{{n}} cycles sur {{total}}",
+    "cycles": "Mes cycles",
+    "cycle": "Du {{debut}} au {{fin}}",
+    "atypique": "Cycle inhabituel : moins de 21 ou plus de 45 jours.",
+    "exclu": "Exclu des calculs.",
+    "exclure": "Exclure des calculs",
+    "reintegrer": "Réintégrer dans les calculs",
+    "confirmerTitre": "Exclure ce cycle ?",
+    "confirmerTexte": "Ce cycle restera dans ton historique, mais ne comptera plus dans les prévisions ni dans les tendances. Tu pourras le réintégrer.",
+    "confirmer": "Oui, exclure ce cycle",
+    "dureeValeur": "{{n}} jours"
   }
 }

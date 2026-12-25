@@ -276,5 +276,59 @@
     "noteTropLongue": "Bilembo 500 kaka.",
     "enregistre": "Ebombami",
     "supprimerJour": "Kolongola mokolo oyo"
+  },
+  "calendrier": {
+    "legende": "Ndimbola",
+    "legendes": {
+      "regles": "Sánzá ekomami (lingumba etondi)",
+      "regles_estimees": "Sánzá ezelami (lingumba ya ba points)",
+      "fertile_estimee": "Ntango ya kozwa zemi ekanisami (carré ya ocre)",
+      "spotting": "Makila moke ekomami (point na nse ya mokolo)",
+      "note": "Makomi mosusu (molongo na nse ya mokolo)",
+      "aujourdhui": "Lɛlɔ́ (lingumba ya monene)"
+    },
+    "noteePresente": "makomi ebombami",
+    "tendances": "Bizaleli na ngai",
+    "tendancesAide": "Molai ya katikati, bobongwani, bilembo oyo ezongaka"
+  },
+  "jour": {
+    "estime": "Bosakoli, ezali ya solo te.",
+    "aucuneNote": "Eloko te ekomami mokolo wana.",
+    "futur": "Mokolo oyo ekoki naino te.",
+    "noter": "Koma mokolo oyo",
+    "modifier": "Kobongola",
+    "supprimer": "Kolongola makomi ya mokolo oyo",
+    "confirmerSuppression": "Iyo, longola mokolo oyo",
+    "humeur": "Motema : {{humeur}}",
+    "natures": {
+      "regles": "Sánzá ekomami",
+      "regles_estimees": "Sánzá oyo ezelami",
+      "fertile_estimee": "Ntango ya kozwa zemi oyo ekanisami",
+      "spotting": "Makila moke ekomami",
+      "autre": "Eloko te ekomami"
+    }
+  },
+  "tendances": {
+    "titre": "Bizaleli na ngai",
+    "videTitre": "Bizaleli ezali naino te",
+    "videMessage": "Esengeli ba cycle mibale mobimba ekomami. Kokoba kokoma mokolo ya liboso ya sánzá na yo.",
+    "resume": "Na ba cycle {{n}} mobimba",
+    "moyenne": "Molai ya katikati",
+    "mediane": "Molai ya kati",
+    "variabilite": "Bobongwani",
+    "variabiliteValeur": "banda mikolo {{min}} kino {{max}} (bokeseni {{ecart}})",
+    "symptomes": "Bilembo oyo ezongaka",
+    "symptomesAucun": "Elembo moko te ekomami na ndambo ya ba cycle.",
+    "symptomeCycles": "ba cycle {{n}} na {{total}}",
+    "cycles": "Ba cycle na ngai",
+    "cycle": "Banda {{debut}} kino {{fin}}",
+    "atypique": "Cycle ya momesano te : na nse ya mikolo 21 to koleka 45.",
+    "exclu": "Elongolami na matango.",
+    "exclure": "Kolongola na matango",
+    "reintegrer": "Kozongisa na matango",
+    "confirmerTitre": "Kolongola cycle oyo ?",
+    "confirmerTexte": "Cycle oyo ekotikala na lisolo na yo, kasi ekotangama lisusu te na bosakoli mpe na bizaleli. Okoki kozongisa yango.",
+    "confirmer": "Iyo, longola cycle oyo",
+    "dureeValeur": "mikolo {{n}}"
   }
 }

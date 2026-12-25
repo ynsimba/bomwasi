@@ -170,5 +170,11 @@
       "titre": "Clavier de démonstration",
       "explication": "Saisis six chiffres. Le code n'est ni enregistré ni envoyé."
     }
+  },
+  "notifications": {
+    "rappelHeure": "Bomwasi : ton rappel de {{heure}}",
+    "rappelHeureSansNom": "Ton rappel de {{heure}}",
+    "petitPoint": "Bomwasi : un petit point t’attend",
+    "petitPointSansNom": "Un petit point t’attend"
   }
 }

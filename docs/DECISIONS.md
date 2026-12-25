@@ -55,3 +55,27 @@ Les icônes du modèle Expo sont remplacées par un dessin original : un ruban s
 
 ### D16. Préférences d'affichage non persistées en phase 1
 Le thème et la langue choisis sur la page de démonstration valent pour la session. Ils seront enregistrés dans la table `reglages` de la base chiffrée en phase 2.
+
+### D17. Regroupement des jours de règles en épisodes
+Deux jours de règles séparés par au plus deux jours sans règles appartiennent au même épisode (écart ≤ 3 jours calendaires). Le spotting n'ouvre ni ne prolonge un épisode. Sans cette règle, un jour oublié au milieu des règles créerait un faux cycle de 2 jours.
+
+### D18. Aperçu web en mémoire
+Sur le web, le dépôt et le coffre sont en mémoire : rien n'est écrit dans le navigateur (ni `localStorage` ni IndexedDB), et tout disparaît au rechargement. Le web sert d'aperçu de développement ; l'application réelle est Android et iOS avec SQLCipher. Choix le plus protecteur : aucune donnée de santé en clair sur un ordinateur partagé.
+
+### D19. PBKDF2 en TypeScript pur
+`expo-crypto` ne propose ni HMAC ni PBKDF2. L'empreinte du PIN utilise PBKDF2-HMAC-SHA256 écrit en TypeScript (15 000 itérations, sel de 16 octets, empreinte de 32 octets), vérifié contre FIPS 180-2, RFC 4231, RFC 7914 et `node:crypto`. Un PIN à 6 chiffres reste faible face à une attaque hors ligne : la vraie protection est le coffre matériel (Keystore / trousseau, `WHEN_UNLOCKED_THIS_DEVICE_ONLY`) et le délai croissant après 5 erreurs. Le compteur d'erreurs est conservé dans le coffre pour survivre au redémarrage.
+
+### D20. Rapports non protégés enregistrés sans récit
+La date, l'heure et la raison facultative du rapport sont enregistrées dans la base chiffrée : elles sont nécessaires pour recalculer le temps écoulé à chaque ouverture et programmer la proposition de test à 21 jours. Le parcours « Ce rapport n'était pas voulu » n'enregistre rien. Les rappels d'urgence ont des heures absolues (table `rappels`), pour ne pas être recréés à chaque ouverture.
+
+### D21. Textes des notifications
+Deux textes seulement, tirés de la SPEC §9, avec une variante sans le nom « Bomwasi ». Les relances (30 min et 2 h) et toutes les autres notifications utilisent « un petit point t'attend ». Les rappels d'échéance et de test sont programmés à 9 h. Le plan est recalculé à chaque ouverture et après chaque prise confirmée (ce qui annule les relances du jour). Plafond : 60 notifications ; en cas de dépassement, les rappels d'urgence passent en premier. Les textes lingala sont des brouillons à faire relire (D7).
+
+### D22. Seuils d'oubli de pilule hors du code
+Les fonctions de `src/domain/pilule.ts` reçoivent les seuils (nombre de comprimés, heures de retard, jours de protection, semaine 3) en paramètres. Les valeurs viennent du fichier de contenu médical (phase 6), conformément à la SPEC §7.
+
+### D23. Dernières règles saisies au démarrage
+La date des dernières règles saisie au démarrage est enregistrée comme un jour du journal (flux « non précisé »). Elle démarre ainsi un épisode comme une saisie normale, sans champ particulier.
+
+### D24. Taille du texte dans l'application
+En plus de la taille système (jusqu'à 200 %), le profil propose trois tailles : normale, grande (×1,15) et très grande (×1,3). Le produit des deux reste plafonné par `maxFontSizeMultiplier`.

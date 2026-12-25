@@ -1,0 +1,53 @@
+import { z } from 'zod';
+
+export const schemaRappels = z.object({
+  quotidienActif: z.boolean(),
+  heure: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
+  relances: z.boolean(),
+  renouvellement: z.boolean(),
+  echeance: z.boolean(),
+});
+
+/** Chaque réglage a une valeur par défaut, la plus protectrice possible. */
+export const schemaReglages = z.object({
+  demarrageTermine: z.boolean().default(false),
+  langue: z.enum(['fr', 'ln']).nullable().default(null),
+  theme: z.enum(['system', 'light', 'dark']).default('system'),
+  /** null : « Je préfère ne pas répondre » ou non renseignée. */
+  anneeNaissance: z.number().int().min(1900).max(2100).nullable().default(null),
+  dureeCycle: z.number().int().min(15).max(90).nullable().default(null),
+  dureeRegles: z.number().int().min(1).max(15).nullable().default(null),
+  echelleTexte: z.union([z.literal(1), z.literal(1.15), z.literal(1.3)]).default(1),
+  biometrie: z.boolean().default(false),
+  delaiVerrouillage: z.union([z.literal(0), z.literal(60), z.literal(300)]).default(0),
+  bloquerCaptures: z.boolean().default(true),
+  masquerNom: z.boolean().default(false),
+  rappels: schemaRappels.default({
+    quotidienActif: false,
+    heure: '20:00',
+    relances: true,
+    renouvellement: true,
+    echeance: true,
+  }),
+});
+
+export type Reglages = z.infer<typeof schemaReglages>;
+export type CleReglage = keyof Reglages;
+
+export const clesReglages = Object.keys(schemaReglages.shape) as CleReglage[];
+
+export function reglagesParDefaut(): Reglages {
+  return schemaReglages.parse({});
+}
+
+/** Lit des valeurs brutes : toute valeur invalide est remplacée par sa valeur par défaut. */
+export function lireReglagesBruts(brut: Partial<Record<string, unknown>>): Reglages {
+  const defauts = reglagesParDefaut();
+  const resultat: Record<string, unknown> = { ...defauts };
+  for (const cle of clesReglages) {
+    if (!(cle in brut)) continue;
+    const essai = schemaReglages.shape[cle].safeParse(brut[cle]);
+    if (essai.success) resultat[cle] = essai.data;
+  }
+  return resultat as Reglages;
+}

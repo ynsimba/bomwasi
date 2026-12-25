@@ -170,5 +170,11 @@
       "titre": "Kode ya ndakisa",
       "explication": "Kotisa mitángo motóbá. Kode ebombamaka te mpe etindamaka te."
     }
+  },
+  "notifications": {
+    "rappelHeure": "Bomwasi : bokundoli na yo ya {{heure}}",
+    "rappelHeureSansNom": "Bokundoli na yo ya {{heure}}",
+    "petitPoint": "Bomwasi : likambo moke ezali kozela yo",
+    "petitPointSansNom": "Likambo moke ezali kozela yo"
   }
 }

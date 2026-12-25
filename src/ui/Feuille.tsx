@@ -1,0 +1,77 @@
+import type { ReactNode } from 'react';
+import { Modal, Pressable, ScrollView, View } from 'react-native';
+import Animated, { FadeIn, ReduceMotion, SlideInDown } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
+
+import { Icone } from './Icone';
+import { iconesInterface } from './icons';
+import { Texte } from './Texte';
+
+export interface PropsFeuille {
+  visible: boolean;
+  titre: string;
+  onFermer: () => void;
+  children: ReactNode;
+  testID?: string;
+}
+
+const DUREE_ENTREE = 260;
+
+/**
+ * Feuille montante : rayon 28 en haut, entrée en 260 ms (immédiate si le
+ * mouvement est réduit dans le système), fermeture par le voile, la croix ou
+ * le bouton retour d'Android.
+ */
+export function Feuille({ visible, titre, onFermer, children, testID }: PropsFeuille) {
+  const { t } = useTranslation();
+  const marges = useSafeAreaInsets();
+
+  return (
+    <Modal
+      visible={visible}
+      transparent
+      animationType="none"
+      statusBarTranslucent
+      navigationBarTranslucent
+      onRequestClose={onFermer}
+    >
+      <View className="flex-1 justify-end" testID={testID}>
+        <Animated.View
+          entering={FadeIn.duration(DUREE_ENTREE).reduceMotion(ReduceMotion.System)}
+          className="absolute inset-0 bg-voile/60"
+        >
+          <Pressable
+            className="flex-1"
+            accessibilityRole="button"
+            accessibilityLabel={t('commun.fermer')}
+            onPress={onFermer}
+          />
+        </Animated.View>
+        <Animated.View
+          entering={SlideInDown.duration(DUREE_ENTREE).reduceMotion(ReduceMotion.System)}
+          accessibilityViewIsModal
+          className="max-h-[92%] rounded-t-feuille border-t border-encre-douce/40 bg-surface"
+          style={{ paddingBottom: marges.bottom + 20 }}
+        >
+          <View className="flex-row items-center justify-between gap-2 pb-2 pl-5 pr-2 pt-3">
+            <View className="shrink">
+              <Texte variante="titre-3">{titre}</Texte>
+            </View>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t('commun.fermer')}
+              onPress={onFermer}
+              className="h-12 w-12 items-center justify-center rounded-bouton"
+            >
+              <Icone icone={iconesInterface.fermer} />
+            </Pressable>
+          </View>
+          <ScrollView className="grow-0" contentContainerClassName="px-5 pb-2 gap-4">
+            {children}
+          </ScrollView>
+        </Animated.View>
+      </View>
+    </Modal>
+  );
+}

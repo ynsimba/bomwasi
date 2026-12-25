@@ -1,0 +1,174 @@
+{
+  "app": {
+    "nom": "Bomwasi"
+  },
+  "commun": {
+    "fermer": "Fermer",
+    "valider": "Valider",
+    "aucune": "Aucune",
+    "chargement": "Chargement en cours"
+  },
+  "theme": {
+    "libelle": "Thème",
+    "systeme": "Comme le téléphone",
+    "clair": "Clair",
+    "sombre": "Sombre"
+  },
+  "langue": {
+    "libelle": "Langue",
+    "fr": "Français",
+    "ln": "Lingála"
+  },
+  "contenu": {
+    "nonValide": "Non validé",
+    "nonValideDetail": "Ce texte attend la relecture d'une personne qualifiée en santé. Il ne sera pas publié tel quel."
+  },
+  "champ": {
+    "erreur": "Erreur : {{message}}"
+  },
+  "pin": {
+    "titre": "Saisis ton code",
+    "progression": "{{n}} chiffres saisis sur {{total}}",
+    "effacer": "Effacer le dernier chiffre",
+    "effacerAide": "Appui long pour tout effacer",
+    "biometrie": "Utiliser l'empreinte ou le visage"
+  },
+  "date": {
+    "moisPrecedent": "Mois précédent",
+    "moisSuivant": "Mois suivant",
+    "aujourdhui": "aujourd'hui",
+    "indisponible": "indisponible",
+    "formatLong": "{{jour}} {{date}} {{mois}} {{annee}}",
+    "formatMois": "{{mois}} {{annee}}"
+  },
+  "dates": {
+    "mois": [
+      "janvier",
+      "février",
+      "mars",
+      "avril",
+      "mai",
+      "juin",
+      "juillet",
+      "août",
+      "septembre",
+      "octobre",
+      "novembre",
+      "décembre"
+    ],
+    "jours": [
+      "lundi",
+      "mardi",
+      "mercredi",
+      "jeudi",
+      "vendredi",
+      "samedi",
+      "dimanche"
+    ],
+    "joursCourts": [
+      "L",
+      "M",
+      "M",
+      "J",
+      "V",
+      "S",
+      "D"
+    ]
+  },
+  "couleurs": {
+    "fond": "Fond",
+    "surface": "Surface",
+    "encre": "Encre",
+    "encre-douce": "Encre douce",
+    "indigo": "Indigo",
+    "sur-indigo": "Sur indigo",
+    "terre": "Terre",
+    "ocre": "Ocre",
+    "ocre-texte": "Ocre texte",
+    "feuille": "Feuille",
+    "voile": "Voile"
+  },
+  "icones": {
+    "flux": "Flux",
+    "calendrier": "Calendrier",
+    "ajouter": "Ajouter",
+    "contraception": "Contraception",
+    "urgence": "Urgence",
+    "comprendre": "Comprendre",
+    "moi": "Moi",
+    "verrou": "Verrou",
+    "masquer": "Masquer",
+    "rappel": "Rappel",
+    "export": "Export",
+    "suppression": "Suppression",
+    "soin": "Soin"
+  },
+  "demo": {
+    "titre": "Bomwasi",
+    "sousTitre": "Démonstration des composants de base",
+    "sections": {
+      "preferences": "Affichage",
+      "typographie": "Typographie",
+      "couleurs": "Couleurs",
+      "boutons": "Boutons",
+      "champs": "Champs et puces",
+      "listes": "Listes",
+      "bandeaux": "Bandeaux",
+      "etatVide": "État vide",
+      "icones": "Icônes"
+    },
+    "typo": {
+      "titre1": "Le fleuve avance",
+      "titre2": "Ton cycle, à ton rythme",
+      "titre3": "Calme et en privé",
+      "corps": "Bomwasi t'aide à comprendre ton cycle et à gérer ta contraception, sans compte et sans réseau.",
+      "etiquette": "Étiquette",
+      "petit": "Texte secondaire : jamais sous 14.",
+      "lingalaTitre": "Rendu du lingala",
+      "lingalaEchantillon": "ɛ ɔ é è ê ǎ · ɛ́ ɔ́ ɛ̌ ɔ̌ · Mbɔ́tɛ ndeko, lɛlɔ́ ezali malámu."
+    },
+    "boutons": {
+      "date": "Choisir une date",
+      "pin": "Essayer le clavier PIN",
+      "chargement": "Montrer l'état de chargement",
+      "masquerBandeaux": "Masquer les bandeaux",
+      "afficherBandeaux": "Afficher les bandeaux"
+    },
+    "champ": {
+      "libelle": "Surnom (facultatif)",
+      "aide": "Visible seulement sur ce téléphone.",
+      "tropLong": "20 caractères au maximum.",
+      "placeholder": "Par exemple : Nsimba"
+    },
+    "puces": {
+      "titre": "Comment te sens-tu ?",
+      "calme": "Calme",
+      "fatiguee": "Fatiguée",
+      "energique": "Pleine d'énergie"
+    },
+    "liste": {
+      "date": "Date choisie",
+      "pin": "Essai du clavier",
+      "pinReussi": "Réussi",
+      "pinAttente": "Pas encore",
+      "version": "Version de l'application"
+    },
+    "bandeaux": {
+      "info": "Tes données restent sur ce téléphone.",
+      "succes": "Code saisi. Rien n'a été enregistré : c'est une démonstration.",
+      "attention": "Exemple d'avertissement : vérifie ta saisie avant de continuer."
+    },
+    "etatVide": {
+      "titre": "Rien à afficher pour l'instant",
+      "message": "Un écran vide explique toujours quoi faire ensuite.",
+      "action": "Choisir une date"
+    },
+    "feuilleDate": {
+      "titre": "Choisir une date"
+    },
+    "feuillePin": {
+      "titre": "Clavier de démonstration",
+      "explication": "Saisis six chiffres. Le code n'est ni enregistré ni envoyé."
+    }
+  }
+}

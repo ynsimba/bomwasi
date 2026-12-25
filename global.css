@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Jetons « Le fleuve » (SPEC §4). Valeurs RVB, miroir exact de src/ui/jetons.ts (vérifié par test). */
+:root {
+  --fond: 251 246 238;        /* #FBF6EE */
+  --surface: 255 255 255;     /* #FFFFFF */
+  --encre: 29 39 51;          /* #1D2733 */
+  --encre-douce: 90 99 112;   /* #5A6370 */
+  --indigo: 31 75 110;        /* #1F4B6E */
+  --sur-indigo: 255 255 255;  /* #FFFFFF */
+  --terre: 174 64 41;         /* #AE4029 */
+  --ocre: 224 163 58;         /* #E0A33A */
+  --ocre-texte: 128 86 11;    /* #80560B */
+  --feuille: 74 110 80;       /* #4A6E50 */
+  --voile: 29 39 51;          /* #1D2733 */
+}
+
+.dark:root {
+  --fond: 20 32 43;           /* #14202B */
+  --surface: 30 45 58;        /* #1E2D3A */
+  --encre: 244 236 224;       /* #F4ECE0 */
+  --encre-douce: 169 180 191; /* #A9B4BF */
+  --indigo: 143 187 221;      /* #8FBBDD */
+  --sur-indigo: 20 32 43;     /* #14202B */
+  --terre: 232 134 109;       /* #E8866D */
+  --ocre: 233 182 88;         /* #E9B658 */
+  --ocre-texte: 233 182 88;   /* #E9B658 */
+  --feuille: 147 189 153;     /* #93BD99 */
+  --voile: 20 32 43;          /* #14202B */
+}

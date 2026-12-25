@@ -1,0 +1,174 @@
+{
+  "app": {
+    "nom": "Bomwasi"
+  },
+  "commun": {
+    "fermer": "Kokanga",
+    "valider": "Kondima",
+    "aucune": "Ata moko te",
+    "chargement": "Ezali kobanda"
+  },
+  "theme": {
+    "libelle": "Ndenge ya kolakisa",
+    "systeme": "Lokola telefone",
+    "clair": "Mwinda",
+    "sombre": "Molili"
+  },
+  "langue": {
+    "libelle": "Lokóta",
+    "fr": "Français",
+    "ln": "Lingála"
+  },
+  "contenu": {
+    "nonValide": "Endimami naino te",
+    "nonValideDetail": "Monganga to moto ayebi makambo ya bokolɔngɔnɔ asengeli naino kotánga makomi oyo. Ekobima bongo te."
+  },
+  "champ": {
+    "erreur": "Libúnga : {{message}}"
+  },
+  "pin": {
+    "titre": "Kotisa kode na yo",
+    "progression": "Mitángo {{n}} kati na {{total}}",
+    "effacer": "Kolongola motángo ya nsuka",
+    "effacerAide": "Fina ntángo molaí mpo na kolongola nyonso",
+    "biometrie": "Kosalela elembo ya mosapi to elongi"
+  },
+  "date": {
+    "moisPrecedent": "Sánzá eleki",
+    "moisSuivant": "Sánzá ekoya",
+    "aujourdhui": "lɛlɔ́",
+    "indisponible": "ekoki te",
+    "formatLong": "{{jour}}, {{date}} {{mois}} {{annee}}",
+    "formatMois": "{{mois}} {{annee}}"
+  },
+  "dates": {
+    "mois": [
+      "sánzá ya yambo",
+      "sánzá ya míbalé",
+      "sánzá ya mísáto",
+      "sánzá ya mínei",
+      "sánzá ya mítáno",
+      "sánzá ya motóbá",
+      "sánzá ya nsambo",
+      "sánzá ya mwambe",
+      "sánzá ya libwa",
+      "sánzá ya zómi",
+      "sánzá ya zómi na mɔ̌kɔ́",
+      "sánzá ya zómi na míbalé"
+    ],
+    "jours": [
+      "mokɔlɔ mwa yambo",
+      "mokɔlɔ mwa míbalé",
+      "mokɔlɔ mwa mísáto",
+      "mokɔlɔ ya mínéi",
+      "mokɔlɔ ya mítáno",
+      "mpɔ́sɔ",
+      "eyenga"
+    ],
+    "joursCourts": [
+      "y",
+      "m",
+      "m",
+      "m",
+      "m",
+      "p",
+      "e"
+    ]
+  },
+  "couleurs": {
+    "fond": "Nsé",
+    "surface": "Likoló",
+    "encre": "Makomi",
+    "encre-douce": "Makomi ya pɛpɛlɛ",
+    "indigo": "Bulé ya molili",
+    "sur-indigo": "Likoló ya bulé",
+    "terre": "Mabelé",
+    "ocre": "Mosaka",
+    "ocre-texte": "Makomi ya mosaka",
+    "feuille": "Lokasa",
+    "voile": "Elili"
+  },
+  "icones": {
+    "flux": "Makilá",
+    "calendrier": "Manáka",
+    "ajouter": "Kobakisa",
+    "contraception": "Kopekisa zémi",
+    "urgence": "Likama",
+    "comprendre": "Koyeba",
+    "moi": "Ngai",
+    "verrou": "Fungola",
+    "masquer": "Kobomba",
+    "rappel": "Kokundwela",
+    "export": "Kobimisa",
+    "suppression": "Kolongola",
+    "soin": "Bobateli"
+  },
+  "demo": {
+    "titre": "Bomwasi",
+    "sousTitre": "Ndakisa ya biloko ya ebandeli",
+    "sections": {
+      "preferences": "Kolakisa",
+      "typographie": "Makomi",
+      "couleurs": "Balangi",
+      "boutons": "Bitúká",
+      "champs": "Bisika ya kokoma mpe maponi",
+      "listes": "Milɔ́ngɔ",
+      "bandeaux": "Bansango",
+      "etatVide": "Eloko ezali te",
+      "icones": "Bilembo"
+    },
+    "typo": {
+      "titre1": "Ebale ezali kokende",
+      "titre2": "Sánzá na yo, na ndenge na yo",
+      "titre3": "Na kimya mpe na nkuku",
+      "corps": "Bomwasi esalisaka yo koyeba sánzá na yo mpe kobatela yo, ezanga konta mpe ezanga réseau.",
+      "etiquette": "Elembo",
+      "petit": "Makomi ya mibale : moke te koleka 14.",
+      "lingalaTitre": "Ndenge lingála emonani",
+      "lingalaEchantillon": "ɛ ɔ é è ê ǎ · ɛ́ ɔ́ ɛ̌ ɔ̌ · Mbɔ́tɛ ndeko, lɛlɔ́ ezali malámu."
+    },
+    "boutons": {
+      "date": "Kopona mokɔlɔ",
+      "pin": "Komeka kode",
+      "chargement": "Kolakisa ntángo ya kozela",
+      "masquerBandeaux": "Kobomba bansango",
+      "afficherBandeaux": "Kolakisa bansango"
+    },
+    "champ": {
+      "libelle": "Nkómbó ya bolingo (soki olingi)",
+      "aide": "Emonanaka kaka na telefone oyo.",
+      "tropLong": "Bilembo 20 kaka.",
+      "placeholder": "Ndakisa : Nsimba"
+    },
+    "puces": {
+      "titre": "Ozali komiyoka ndenge nini ?",
+      "calme": "Na kimya",
+      "fatiguee": "Nalɛmbi",
+      "energique": "Na makási"
+    },
+    "liste": {
+      "date": "Mokɔlɔ oponi",
+      "pin": "Komeka kode",
+      "pinReussi": "Elongi",
+      "pinAttente": "Naino te",
+      "version": "Version ya application"
+    },
+    "bandeaux": {
+      "info": "Makambo na yo etikalaka na telefone oyo.",
+      "succes": "Kode ekɔti. Eloko moko ebombami te : ezali kaka ndakisa.",
+      "attention": "Ndakisa ya likebisi : talá malámu liboso ya kokoba."
+    },
+    "etatVide": {
+      "titre": "Eloko ya kolakisa ezali naino te",
+      "message": "Ekrán ya pamba elakisaka ntángo nyonso nini ya kosala sima.",
+      "action": "Kopona mokɔlɔ"
+    },
+    "feuilleDate": {
+      "titre": "Kopona mokɔlɔ"
+    },
+    "feuillePin": {
+      "titre": "Kode ya ndakisa",
+      "explication": "Kotisa mitángo motóbá. Kode ebombamaka te mpe etindamaka te."
+    }
+  }
+}

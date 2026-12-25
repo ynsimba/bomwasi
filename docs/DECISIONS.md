@@ -121,3 +121,12 @@ Chaque fichier de `content/medical/` est un tableau de contenus `texte` ou `vale
 ### D37. Parcours d'urgence
 Saisie limitée aux 60 derniers jours. L'écran « Ce rapport n'était pas voulu » ne propose pas le DIU : la fiche OMS déconseille la pose d'un DIU d'urgence après un rapport non consenti (risque d'IST). Il n'enregistre rien et ne demande aucun récit. La raison du rapport reste facultative et peut être désélectionnée.
 
+
+### D38. Export
+L'export JSON contient toutes les tables ; le CSV, seulement le journal (une ligne par jour, symptômes séparés par « ; »). Les cellules qui commencent par `= + - @` sont préfixées d'une apostrophe pour éviter l'injection de formules dans un tableur. Un avertissement « fichier non chiffré » précède chaque export. Le fichier est écrit dans le cache, partagé, puis supprimé ; les restes éventuels sont effacés avec « Tout effacer ».
+
+### D39. Taille du texte
+Trois tailles dans l'application (normale, grande ×1,15, très grande ×1,3), qui s'ajoutent à la taille système. `maxFontSizeMultiplier` vaut 2 / échelle pour que l'agrandissement total reste plafonné à 200 %.
+
+### D40. « Comprendre » et « Trouver de l'aide »
+Seuls les sujets dont la source a été vérifiée sont écrits (contraception d'urgence, oubli de pilule, injections), en brouillon. La recherche est locale et ignore accents et majuscules. L'annuaire `content/annuaire/structures.json` est vide : aucune adresse ni aucun numéro n'est inventé, l'écran oriente vers le centre de santé ou la pharmacie le plus proche jusqu'à ce qu'une liste vérifiée soit fournie.

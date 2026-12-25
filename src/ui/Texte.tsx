@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { Langue } from '@/i18n';
 
 import type { NomJeton } from './jetons';
+import { usePreferences } from './preferences';
 
 export type VarianteTexte =
   | 'titre-1'
@@ -58,6 +59,20 @@ const tons: Record<TonTexte, string> = {
   feuille: 'text-feuille',
 };
 
+/** Taille et interligne de base (px), identiques à tailwind.config.js. */
+const metriques: Record<VarianteTexte, readonly [number, number]> = {
+  'titre-1': [32, 38],
+  'titre-2': [24, 30],
+  'titre-3': [18, 26],
+  corps: [16, 24],
+  'corps-fort': [16, 24],
+  etiquette: [16, 24],
+  petit: [14, 20],
+};
+
+/** Agrandissement total (application × système) plafonné à 200 %. */
+export const AGRANDISSEMENT_MAX = 2;
+
 const titres: ReadonlySet<VarianteTexte> = new Set(['titre-1', 'titre-2', 'titre-3']);
 
 export function langueActive(code: string | undefined): Langue {
@@ -84,13 +99,18 @@ export function Texte({
   langue,
   className,
   accessibilityRole,
+  style,
   ...reste
 }: PropsTexte) {
   const { i18n } = useTranslation();
+  const echelle = usePreferences((s) => s.echelle);
   const l = langue ?? langueActive(i18n.language);
+  const [taille, interligne] = metriques[variante];
+  const agrandi = echelle === 1 ? null : { fontSize: taille * echelle, lineHeight: interligne * echelle };
   return (
     <Text
-      maxFontSizeMultiplier={2}
+      maxFontSizeMultiplier={AGRANDISSEMENT_MAX / echelle}
+      style={agrandi ? [agrandi, style] : style}
       accessibilityRole={accessibilityRole ?? (titres.has(variante) ? 'header' : undefined)}
       className={[classesTexte(variante, l), tons[ton], className].filter(Boolean).join(' ')}
       {...reste}

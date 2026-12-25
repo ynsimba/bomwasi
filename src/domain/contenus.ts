@@ -148,3 +148,51 @@ export function seuilsOubli(contenus: readonly Contenu[]): SeuilsResolus | null 
   const statut = combinee.statut === 'valide' && progestative.statut === 'valide' ? 'valide' : 'brouillon';
   return { parametres: { combinee: c.data, progestative: p.data }, statut };
 }
+
+// ---------- Annuaire « Trouver de l'aide » (SPEC §6 E.23) ----------
+
+export const typesStructure = ['centre_sante', 'pharmacie', 'hopital', 'soutien'] as const;
+
+export const schemaStructure = z
+  .strictObject({
+    id: z.string().min(1),
+    nom: z.string().min(1),
+    type: z.enum(typesStructure),
+    ville: z.string().min(1),
+    commune: z.string(),
+    adresse: z.string(),
+    telephone: z.string().nullable(),
+    horaires: z.string().nullable(),
+    source: z.string().min(1),
+    url_source: z.url({ protocol: /^https$/ }),
+    version: z.int().positive(),
+    statut: z.enum(statutsContenu),
+    valide_par: z.string(),
+    valide_le: z.string(),
+  })
+  .refine(validationCoherente, messageValidation);
+
+export type Structure = z.infer<typeof schemaStructure>;
+
+export interface ResultatAnnuaire {
+  structures: Structure[];
+  erreurs: string[];
+  brouillons: string[];
+}
+
+/** L'annuaire peut être vide : l'écran le dit et oriente vers le centre de santé le plus proche. */
+export function verifierAnnuaire(nom: string, donnees: unknown): ResultatAnnuaire {
+  const r = z.array(schemaStructure).safeParse(donnees);
+  if (!r.success) {
+    return {
+      structures: [],
+      erreurs: r.error.issues.map((i) => `${nom} : ${i.path.join('.') || '(racine)'} : ${i.message}`),
+      brouillons: [],
+    };
+  }
+  return {
+    structures: r.data,
+    erreurs: [],
+    brouillons: r.data.filter((s) => s.statut === 'brouillon').map((s) => `${s.id} (annuaire)`),
+  };
+}

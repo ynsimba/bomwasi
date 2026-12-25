@@ -5,6 +5,9 @@ import i18n, { langueAppareil, type Langue } from '@/i18n';
 
 export type ChoixTheme = 'systeme' | 'clair' | 'sombre';
 
+/** Taille du texte dans l'application (D24), en plus de la taille système. */
+export type EchelleTexte = 1 | 1.15 | 1.3;
+
 const versNativewind = {
   systeme: 'system',
   clair: 'light',
@@ -14,8 +17,10 @@ const versNativewind = {
 interface Preferences {
   theme: ChoixTheme;
   langue: Langue;
+  echelle: EchelleTexte;
   choisirTheme: (theme: ChoixTheme) => void;
   choisirLangue: (langue: Langue) => void;
+  choisirEchelle: (echelle: EchelleTexte) => void;
 }
 
 /**
@@ -25,6 +30,7 @@ interface Preferences {
 export const usePreferences = create<Preferences>()((set) => ({
   theme: 'systeme',
   langue: langueAppareil(),
+  echelle: 1,
   choisirTheme: (theme) => {
     colorScheme.set(versNativewind[theme]);
     set({ theme });
@@ -33,4 +39,5 @@ export const usePreferences = create<Preferences>()((set) => ({
     void i18n.changeLanguage(langue);
     set({ langue });
   },
+  choisirEchelle: (echelle) => set({ echelle }),
 }));

@@ -504,5 +504,115 @@
     "masquerNomAide": "Le texte des notifications ne contient plus le nom de l’application.",
     "apercu": "Aperçu",
     "apercuAide": "Voici exactement ce qui s’affichera sur ton téléphone."
+  },
+  "moi": {
+    "reglages": "Réglages",
+    "informations": "Informations",
+    "profilAide": "Durées, langue, thème, taille du texte",
+    "securiteActive": "Code actif",
+    "securiteInactive": "Aucun code : l’application s’ouvre sans protection",
+    "donneesAide": "Exporter ou tout effacer",
+    "comprendreAide": "Articles courts, lisibles hors ligne",
+    "aideAide": "Où trouver des soins",
+    "aProposAide": "Limites, sources, versions"
+  },
+  "profil": {
+    "titre": "Profil",
+    "durees": "Durées de référence",
+    "dureesAide": "Utilisées tant que tes notes ne suffisent pas à calculer les tiennes.",
+    "taille": "Taille du texte",
+    "tailleAide": "S’ajoute à la taille choisie dans les réglages du téléphone.",
+    "tailles": {
+      "normale": "Normale",
+      "grande": "Grande",
+      "tresGrande": "Très grande"
+    },
+    "apercu": "Aperçu : voici la taille du texte dans Bomwasi."
+  },
+  "securite": {
+    "titre": "Confidentialité",
+    "code": "Code d’accès",
+    "creerCode": "Créer un code",
+    "creerCodeAide": "Un code à 6 chiffres sera demandé à l’ouverture.",
+    "changerCode": "Changer le code",
+    "supprimerCode": "Supprimer le code",
+    "supprimerCodeAide": "L’application s’ouvrira sans protection.",
+    "parcours": {
+      "creer": "Créer un code",
+      "changer": "Changer le code",
+      "supprimer": "Supprimer le code"
+    },
+    "saisirActuel": "Saisis ton code actuel",
+    "codeIncorrect": "Code incorrect.",
+    "codeCree": "Code créé.",
+    "codeChange": "Code changé.",
+    "codeSupprime": "Code supprimé.",
+    "biometrie": "Déverrouiller avec l’empreinte ou le visage",
+    "biometrieAide": "Le code reste demandé si la reconnaissance échoue.",
+    "biometriePrompt": "Confirme pour activer le déverrouillage biométrique",
+    "oubliAvertissement": "Un code oublié ne peut pas être récupéré : il faudra tout effacer.",
+    "delai": "Verrouiller après",
+    "delais": {
+      "d0": "Dès que je quitte l’application",
+      "d60": "1 minute",
+      "d300": "5 minutes"
+    },
+    "captures": "Bloquer les captures d’écran",
+    "capturesAide": "Empêche aussi l’aperçu de l’application dans la liste des applications ouvertes."
+  },
+  "donnees": {
+    "titre": "Mes données",
+    "intro": "Tes données restent sur ce téléphone, chiffrées. Toi seule peux les exporter ou les effacer.",
+    "exporter": "Exporter",
+    "json": "Exporter tout (JSON)",
+    "jsonAide": "Journal, méthodes, plaquettes, rapports et réglages.",
+    "csv": "Exporter le journal (CSV)",
+    "csvAide_one": "{{count}} jour noté, lisible dans un tableur.",
+    "csvAide_other": "{{count}} jours notés, lisibles dans un tableur.",
+    "avertissementTitre": "Avant d’exporter",
+    "avertissement": "Le fichier exporté n’est pas chiffré. Toute personne qui y a accès pourra lire tes données de santé. Choisis avec soin où tu l’envoies.",
+    "confirmer": "Exporter quand même",
+    "reussi": "Export terminé. Le fichier temporaire a été supprimé du téléphone.",
+    "erreur": "L’export n’a pas abouti. Réessaie.",
+    "effacer": "Effacer",
+    "effacerTout": "Tout effacer",
+    "effacerAide": "Supprime toutes tes données, ton code et tes rappels.",
+    "effacerExplication": "Toutes tes notes, méthodes, rappels, ton code et la clé de chiffrement seront supprimés de ce téléphone. Rien ne pourra être récupéré."
+  },
+  "comprendre": {
+    "titre": "Comprendre",
+    "intro": "Articles courts, disponibles sans connexion.",
+    "rechercher": "Rechercher dans les articles",
+    "aucunTitre": "Aucun article trouvé",
+    "aucun": "Aucun article ne contient « {{requete}} ».",
+    "effacer": "Effacer la recherche",
+    "introuvableTitre": "Article introuvable",
+    "introuvable": "Cet article n’existe pas ou plus."
+  },
+  "aide": {
+    "titre": "Trouver de l’aide",
+    "videTitre": "Aucune adresse pour le moment",
+    "vide": "L’annuaire local de Bomwasi ne contient encore aucune adresse vérifiée.",
+    "urgence": "En cas de besoin, rends-toi au centre de santé ou à la pharmacie la plus proche de chez toi.",
+    "types": {
+      "centre_sante": "Centre de santé",
+      "pharmacie": "Pharmacie",
+      "hopital": "Hôpital",
+      "soutien": "Soutien"
+    }
+  },
+  "aPropos": {
+    "titre": "À propos",
+    "limites": "Ce que Bomwasi ne fait pas",
+    "limite1": "Bomwasi ne remplace pas un avis médical. En cas de doute ou de douleur, consulte un soignant.",
+    "limite2": "Les prévisions sont des estimations, toujours données sous forme de fourchette. Elles ne disent jamais qu’un jour est sans risque de grossesse.",
+    "limite3": "Bomwasi ne protège ni de la grossesse ni des infections : seule une méthode de contraception le fait, et seul le préservatif protège des infections sexuellement transmissibles.",
+    "limite4": "Tes données ne quittent jamais ce téléphone : pas de compte, pas de publicité, aucun outil de mesure.",
+    "versions": "Versions",
+    "versionApp": "Application",
+    "versionContenus": "Contenus médicaux, version {{version}}",
+    "etatContenus": "{{valides}} validés sur {{total}}. Les autres portent la mention « Non validé ».",
+    "sources": "Sources",
+    "sourcesAide": "Les contenus sont rédigés à partir de ces pages. Les ouvrir nécessite une connexion."
   }
 }

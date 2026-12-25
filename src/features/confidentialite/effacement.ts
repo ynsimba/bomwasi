@@ -1,6 +1,7 @@
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 
+import { useBrouillonDemarrage } from '@/features/session/demarrage';
 import { useSession } from '@/features/session/session';
 
 const nettoyages: (() => Promise<void>)[] = [];
@@ -26,5 +27,6 @@ export async function effacerToutesLesDonnees(): Promise<void> {
       // Un fichier déjà absent ne bloque pas l'effacement.
     }
   }
+  useBrouillonDemarrage.getState().reinitialiser();
   await useSession.getState().effacerTout();
 }

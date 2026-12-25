@@ -504,5 +504,115 @@
     "masquerNomAide": "Maloba ya bikundoli ekozala lisusu na nkombo ya application te.",
     "apercu": "Komona liboso",
     "apercuAide": "Talá oyo ekomonana na telefone na yo."
+  },
+  "moi": {
+    "reglages": "Mabongisi",
+    "informations": "Mayebisi",
+    "profilAide": "Ntango, lokota, langi, monene ya makomi",
+    "securiteActive": "Code ezali",
+    "securiteInactive": "Code te : application efungwamaka kozanga libateli",
+    "donneesAide": "Kobimisa to kolongola nyonso",
+    "comprendreAide": "Masolo ya mokuse, oyo ekoki kotangama kozanga internet",
+    "aideAide": "Esika ya kozwa lisalisi",
+    "aProposAide": "Ndelo, maziba, ba version"
+  },
+  "profil": {
+    "titre": "Profil",
+    "durees": "Ntango ya momesano",
+    "dureesAide": "Esalelamaka soki makomi na yo ekoki naino te mpo na koyeba oyo na yo.",
+    "taille": "Monene ya makomi",
+    "tailleAide": "Ebakisamaka na monene oyo oponaki na réglages ya telefone.",
+    "tailles": {
+      "normale": "Ya momesano",
+      "grande": "Monene",
+      "tresGrande": "Monene mingi"
+    },
+    "apercu": "Komona liboso : oyo ezali monene ya makomi na Bomwasi."
+  },
+  "securite": {
+    "titre": "Kobomba sekele",
+    "code": "Code ya kokota",
+    "creerCode": "Kosala code",
+    "creerCodeAide": "Code ya motángo 6 ekosengama ntango ya kofungola.",
+    "changerCode": "Kobongola code",
+    "supprimerCode": "Kolongola code",
+    "supprimerCodeAide": "Application ekofungwama kozanga libateli.",
+    "parcours": {
+      "creer": "Kosala code",
+      "changer": "Kobongola code",
+      "supprimer": "Kolongola code"
+    },
+    "saisirActuel": "Koma code na yo ya sikoyo",
+    "codeIncorrect": "Code ezali malamu te.",
+    "codeCree": "Code esalemi.",
+    "codeChange": "Code ebongwani.",
+    "codeSupprime": "Code elongolami.",
+    "biometrie": "Kofungola na elembo ya mosapi to elongi",
+    "biometrieAide": "Code ekosengama lisusu soki koyeba elongi to mosapi elongi te.",
+    "biometriePrompt": "Ndimisa mpo na kofungola na elembo",
+    "oubliAvertissement": "Code oyo obosani ekoki kozongisama te : esengeli kolongola nyonso.",
+    "delai": "Kokanga sima ya",
+    "delais": {
+      "d0": "Kaka ntango nabimi na application",
+      "d60": "Miniti 1",
+      "d300": "Miniti 5"
+    },
+    "captures": "Kopekisa kozwa foto ya ecran",
+    "capturesAide": "Epekisaka mpe komona application na liste ya ba application oyo efungwami."
+  },
+  "donnees": {
+    "titre": "Ba données na ngai",
+    "intro": "Ba données na yo etikalaka na telefone oyo, ebombami na sekele. Kaka yo nde okoki kobimisa to kolongola yango.",
+    "exporter": "Kobimisa",
+    "json": "Kobimisa nyonso (JSON)",
+    "jsonAide": "Makomi, mayele, plakɛti, kosangana mpe mabongisi.",
+    "csv": "Kobimisa makomi (CSV)",
+    "csvAide_one": "Mokolo {{count}} ekomami, ekoki kotangama na tableur.",
+    "csvAide_other": "Mikolo {{count}} ekomami, ekoki kotangama na tableur.",
+    "avertissementTitre": "Liboso ya kobimisa",
+    "avertissement": "Fisyé oyo ekobima ebombami na sekele te. Moto nyonso oyo akozwa yango akoki kotanga ba données na yo ya nzoto. Pona malamu epai okotinda yango.",
+    "confirmer": "Kobimisa ata bongo",
+    "reussi": "Kobimisa esili. Fisyé ya ntango moke elongolami na telefone.",
+    "erreur": "Kobimisa elongi te. Meka lisusu.",
+    "effacer": "Kolongola",
+    "effacerTout": "Kolongola nyonso",
+    "effacerAide": "Elongolaka ba données na yo nyonso, code na yo mpe bikundoli.",
+    "effacerExplication": "Makomi na yo nyonso, mayele, bikundoli, code na yo mpe fungola ya sekele ekolongolama na telefone oyo. Eloko moko te ekoki kozongisama."
+  },
+  "comprendre": {
+    "titre": "Kososola",
+    "intro": "Masolo ya mokuse, ezali ata kozanga internet.",
+    "rechercher": "Koluka na masolo",
+    "aucunTitre": "Lisolo moko te emonani",
+    "aucun": "Lisolo moko te ezali na « {{requete}} ».",
+    "effacer": "Kolongola boluki",
+    "introuvableTitre": "Lisolo emonani te",
+    "introuvable": "Lisolo oyo ezali te to ezali lisusu te."
+  },
+  "aide": {
+    "titre": "Kozwa lisalisi",
+    "videTitre": "Adresi moko te sikoyo",
+    "vide": "Buku ya ba adresi ya Bomwasi ezali naino na adresi moko te oyo etalelami.",
+    "urgence": "Soki osengeli, kende na centre de santé to na pharmacie oyo ezali pene na yo.",
+    "types": {
+      "centre_sante": "Centre de santé",
+      "pharmacie": "Pharmacie",
+      "hopital": "Lopitalo",
+      "soutien": "Lisungi"
+    }
+  },
+  "aPropos": {
+    "titre": "Mpo na Bomwasi",
+    "limites": "Oyo Bomwasi esalaka te",
+    "limite1": "Bomwasi ezwaka esika ya monganga te. Soki ozali na ntembe to pasi, kende epai ya monganga.",
+    "limite2": "Makanisi ezali kaka bokanisi, epesamaka ntango nyonso na ndelo. Elobaka ata mokolo moko te ete mokolo moko ezali na likama ya zemi te.",
+    "limite3": "Bomwasi ebatelaka te na zemi to na bokono : kaka lolenge ya contraception nde esalaka yango, mpe kaka kapoti nde ebatelaka na bokono ya kosangana.",
+    "limite4": "Ba données na yo ebimaka ata moke te na telefone oyo : compte te, publicité te, esaleli ya komeka te.",
+    "versions": "Ba version",
+    "versionApp": "Application",
+    "versionContenus": "Makomi ya monganga, version {{version}}",
+    "etatContenus": "{{valides}} endimami na {{total}}. Mosusu ezali na elembo « Endimami naino te ».",
+    "sources": "Maziba",
+    "sourcesAide": "Makomi ekomamaki na kolanda ba page oyo. Kofungola yango esengaka internet."
   }
 }

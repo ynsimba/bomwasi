@@ -2,13 +2,26 @@ import { useTranslation } from 'react-i18next';
 
 import oubliPilule from '../../../content/medical/oubli-pilule.json';
 import urgence from '../../../content/medical/urgence.json';
-import { seuilsOubli, texteContenu, verifierContenus, type LangueContenu, type TexteResolu } from '@/domain/contenus';
+import articles from '../../../content/medical/articles.json';
+import annuaire from '../../../content/annuaire/structures.json';
+import {
+  seuilsOubli,
+  texteContenu,
+  verifierAnnuaire,
+  verifierContenus,
+  type LangueContenu,
+  type TexteResolu,
+} from '@/domain/contenus';
 
 /** Fichiers embarqués dans l'application (tous vérifiés par scripts/verifier-contenus.ts). */
 export const fichiersContenus = [
   { nom: 'oubli-pilule.json', donnees: oubliPilule as unknown },
   { nom: 'urgence.json', donnees: urgence as unknown },
+  { nom: 'articles.json', donnees: articles as unknown },
 ];
+
+/** Annuaire local « Trouver de l'aide » : vide tant qu'aucune adresse vérifiée n'est disponible. */
+export const structuresAnnuaire = verifierAnnuaire('structures.json', annuaire as unknown).structures;
 
 const verification = verifierContenus(fichiersContenus);
 export const contenusMedicaux = verification.contenus;
@@ -33,10 +46,55 @@ export const idsTextesMedicaux = [
   'urgence.pep',
   'urgence.soignant',
   'urgence.pasVoulu',
+  'article.urgence.titre',
+  'article.urgence.corps',
+  'article.oubli.titre',
+  'article.oubli.corps',
+  'article.injection.titre',
+  'article.injection.corps',
 ] as const;
 export type IdTexteMedical = (typeof idsTextesMedicaux)[number];
 
 export const seuils = seuilsOubli(contenusMedicaux);
+
+/** Articles « Comprendre » : un titre et un corps par article (paragraphes séparés par une ligne vide). */
+export const idsArticles = ['urgence', 'oubli', 'injection'] as const;
+export type IdArticle = (typeof idsArticles)[number];
+
+export interface Article {
+  id: IdArticle;
+  titre: ParagrapheMedical;
+  corps: ParagrapheMedical;
+}
+
+export function articleMedical(id: IdArticle, langue: LangueContenu): Article {
+  return {
+    id,
+    titre: paragrapheMedical(`article.${id}.titre`, langue),
+    corps: paragrapheMedical(`article.${id}.corps`, langue),
+  };
+}
+
+/** Recherche locale insensible à la casse et aux accents. */
+export function normaliser(texte: string): string {
+  return texte.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+}
+
+export function rechercherArticles(articlesListe: readonly Article[], requete: string): Article[] {
+  const mots = normaliser(requete).split(/\s+/).filter(Boolean);
+  if (mots.length === 0) return [...articlesListe];
+  return articlesListe.filter((a) => {
+    const texte = normaliser(`${a.titre.texte} ${a.corps.texte}`);
+    return mots.every((m) => texte.includes(m));
+  });
+}
+
+/** Sources distinctes citées par les contenus (écran « À propos »). */
+export function sourcesContenus(): { source: string; url: string }[] {
+  const vues = new Map<string, string>();
+  for (const c of contenusMedicaux) if (!vues.has(c.url_source)) vues.set(c.url_source, c.source);
+  return [...vues].map(([url, source]) => ({ url, source }));
+}
 
 export function langueContenu(langue: string): LangueContenu {
   return langue === 'ln' ? 'ln' : 'fr';

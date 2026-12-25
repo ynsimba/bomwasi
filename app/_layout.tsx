@@ -13,6 +13,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { CacheApp, useProtectionCaptures, useVerrouillageAuto } from '@/features/confidentialite/protection-ecran';
 import { Verrou } from '@/features/confidentialite/Verrou';
 import { useSynchroRappels } from '@/features/contraception/synchro';
+// Inscrit le nettoyage des exports temporaires dans l'effacement total, dès le lancement.
+import '@/features/donnees/partage';
 import { EcranErreurBase } from '@/features/session/EcranErreurBase';
 import { useSession } from '@/features/session/session';
 import { useCouleurs, usePreferences, useSchema, type ChoixTheme } from '@/ui';
@@ -38,9 +40,13 @@ const themes: Record<'system' | 'light' | 'dark', ChoixTheme> = {
 function useAppliquerReglages() {
   const langue = useSession((s) => s.reglages.langue);
   const theme = useSession((s) => s.reglages.theme);
+  const echelle = useSession((s) => s.reglages.echelleTexte);
   useEffect(() => {
     if (langue) usePreferences.getState().choisirLangue(langue);
   }, [langue]);
+  useEffect(() => {
+    usePreferences.getState().choisirEchelle(echelle);
+  }, [echelle]);
   useEffect(() => {
     usePreferences.getState().choisirTheme(themes[theme]);
   }, [theme]);
@@ -99,6 +105,13 @@ function Contenu() {
             <Stack.Screen name="urgence/index" options={{ animation: 'slide_from_right' }} />
             <Stack.Screen name="urgence/[id]" options={{ animation: 'slide_from_right' }} />
             <Stack.Screen name="urgence/pas-voulu" options={{ animation: 'slide_from_right' }} />
+            <Stack.Screen name="profil" options={{ animation: 'slide_from_right' }} />
+            <Stack.Screen name="securite" options={{ animation: 'slide_from_right' }} />
+            <Stack.Screen name="donnees" options={{ animation: 'slide_from_right' }} />
+            <Stack.Screen name="comprendre" options={{ animation: 'slide_from_right' }} />
+            <Stack.Screen name="article/[id]" options={{ animation: 'slide_from_right' }} />
+            <Stack.Screen name="aide" options={{ animation: 'slide_from_right' }} />
+            <Stack.Screen name="a-propos" options={{ animation: 'slide_from_right' }} />
           </Stack.Protected>
         </Stack>
       </View>

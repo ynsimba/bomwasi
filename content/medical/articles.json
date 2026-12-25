@@ -1,0 +1,68 @@
+[
+  {
+    "id": "article.urgence.titre",
+    "langue": "fr",
+    "texte": "La contraception d’urgence",
+    "source": "OMS, aide-mémoire « Emergency contraception » (9 novembre 2021), sections « Key facts », « Methods », « Mode of action », « Who can use emergency contraception? », « Safety »",
+    "url_source": "https://www.who.int/news-room/fact-sheets/detail/emergency-contraception",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "article.urgence.corps",
+    "langue": "fr",
+    "texte": "La contraception d’urgence sert à éviter une grossesse après un rapport non protégé, un oubli de contraception ou un préservatif qui a glissé ou s’est déchiré. Elle est recommandée dans les 5 jours (120 heures) qui suivent le rapport ; plus elle est utilisée tôt, plus elle est efficace.\n\nIl existe deux possibilités : la pilule d’urgence, disponible en pharmacie ou au centre de santé, et le DIU au cuivre, posé par un soignant. Le DIU au cuivre est la méthode d’urgence la plus efficace (plus de 99 %).\n\nLa pilule d’urgence empêche ou retarde l’ovulation. Elle ne provoque pas d’avortement et ne nuit pas à une grossesse déjà commencée. Il n’existe pas de contre-indication médicale absolue à la pilule d’urgence, ni de limite d’âge.\n\nSi tu vomis dans les 2 heures après l’avoir prise, il faut reprendre une dose. L’écran « J’ai eu un rapport non protégé » te dit quoi faire selon le temps écoulé.",
+    "source": "OMS, aide-mémoire « Emergency contraception » (9 novembre 2021), sections « Key facts », « Methods », « Mode of action », « Who can use emergency contraception? », « Safety »",
+    "url_source": "https://www.who.int/news-room/fact-sheets/detail/emergency-contraception",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "article.oubli.titre",
+    "langue": "fr",
+    "texte": "Oublier une pilule",
+    "source": "OMS/JHU, Family Planning Handbook, « Managing Missed Pills » : contraceptifs oraux combinés (supporting-user-12) et pilules progestatives (supporting-user-11)",
+    "url_source": "https://fphandbook.org/supporting-user-12",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "article.oubli.corps",
+    "langue": "fr",
+    "texte": "Pilule combinée : si tu oublies 1 ou 2 comprimés actifs, ou si tu commences la plaquette avec 1 ou 2 jours de retard, prends un comprimé actif dès que possible et continue comme d’habitude. Tu peux prendre deux comprimés le même jour.\n\nÀ partir de 3 comprimés oubliés, prends un comprimé actif dès que possible et utilise des préservatifs ou évite les rapports pendant 7 jours. Si les oublis ont eu lieu pendant la troisième semaine, termine les comprimés actifs et commence la plaquette suivante sans pause. Pour les pilules à 20 µg d’estrogène ou moins, cette règle s’applique dès 2 comprimés oubliés. Un comprimé sans hormone oublié peut être jeté.\n\nPilule progestative : un comprimé pris avec 3 heures de retard ou plus (12 heures pour la pilule au désogestrel) compte comme oublié. Prends-le dès que possible, continue comme d’habitude et utilise des préservatifs ou évite les rapports pendant 2 jours.\n\nDans les deux cas, si tu as eu un rapport dans les 5 derniers jours, tu peux envisager la contraception d’urgence. L’écran « J’ai oublié une pilule » te guide pas à pas.",
+    "source": "OMS/JHU, Family Planning Handbook, « Managing Missed Pills » : contraceptifs oraux combinés (supporting-user-12) et pilules progestatives (supporting-user-11)",
+    "url_source": "https://fphandbook.org/supporting-user-12",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "article.injection.titre",
+    "langue": "fr",
+    "texte": "Les injections : quand revenir",
+    "source": "OMS/JHU, Family Planning Handbook, chapitre 4 « Progestin-Only Injectables », « Key Points for Providers and Clients »",
+    "url_source": "https://fphandbook.org/chapter-4-progestin-only-injectables",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "article.injection.corps",
+    "langue": "fr",
+    "texte": "L’injection progestative se refait tous les 3 mois (13 semaines) pour le DMPA, ou tous les 2 mois (8 semaines) pour le NET-EN.\n\nL’injection suivante peut encore être faite jusqu’à 4 semaines après la date prévue pour le DMPA, et jusqu’à 2 semaines pour le NET-EN. Même au-delà, il est parfois encore possible de la recevoir : parles-en au soignant.\n\nNote la date de ton injection et la durée donnée par le soignant dans « Ma méthode » : Bomwasi calcule la prochaine date et peut te la rappeler avec un message neutre.",
+    "source": "OMS/JHU, Family Planning Handbook, chapitre 4 « Progestin-Only Injectables », « Key Points for Providers and Clients »",
+    "url_source": "https://fphandbook.org/chapter-4-progestin-only-injectables",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  }
+]

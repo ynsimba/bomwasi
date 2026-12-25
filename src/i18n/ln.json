@@ -35,7 +35,8 @@
   },
   "contenu": {
     "nonValide": "Endimami naino te",
-    "nonValideDetail": "Monganga to moto ayebi makambo ya bokolɔngɔnɔ asengeli naino kotánga makomi oyo. Ekobima bongo te."
+    "nonValideDetail": "Monganga to moto ayebi makambo ya bokolɔngɔnɔ asengeli naino kotánga makomi oyo. Ekobima bongo te.",
+    "repliFrancais": "Maloba oyo ezali naino te na lingala : ezali na français."
   },
   "champ": {
     "erreur": "Libúnga : {{message}}"
@@ -95,11 +96,16 @@
     "rappelHeure": "Bomwasi : bokundoli na yo ya {{heure}}",
     "rappelHeureSansNom": "Bokundoli na yo ya {{heure}}",
     "petitPoint": "Bomwasi : likambo moke ezali kozela yo",
-    "petitPointSansNom": "Likambo moke ezali kozela yo"
+    "petitPointSansNom": "Likambo moke ezali kozela yo",
+    "canal": "Bikundoli"
   },
   "duree": {
     "secondes": "{{n}} s",
-    "minutes": "{{n}} min"
+    "minutes": "{{n}} min",
+    "mois_one": "sánzá {{count}}",
+    "mois_other": "sánzá {{count}}",
+    "annees_one": "mobu {{count}}",
+    "annees_other": "mibu {{count}}"
   },
   "methodes": {
     "aucune": "Ata moko te",
@@ -330,5 +336,173 @@
     "confirmerTexte": "Cycle oyo ekotikala na lisolo na yo, kasi ekotangama lisusu te na bosakoli mpe na bizaleli. Okoki kozongisa yango.",
     "confirmer": "Iyo, longola cycle oyo",
     "dureeValeur": "mikolo {{n}}"
+  },
+  "heure": {
+    "heures": "Ngonga",
+    "minutes": "Miniti",
+    "valeurHeures_one": "{{count}} h",
+    "valeurHeures_other": "{{count}} h",
+    "valeurMinutes_one": "{{count}} min",
+    "valeurMinutes_other": "{{count}} min"
+  },
+  "plaquette": {
+    "titre": "Plakɛti na ngai",
+    "comprime": "Pilile {{n}}",
+    "etats": {
+      "pris": "emelami",
+      "aujourdhui": "ya komela lɛlɔ́",
+      "manque": "endimami te",
+      "futur": "ekoya"
+    },
+    "sansHormone": "ezangi hormone",
+    "pause": "Plakɛti ya 21 : mikolo 7 ya kopema liboso ya plakɛti oyo elandi.",
+    "priseConfirmee": "Pilile {{n}} endimami.",
+    "priseAnnulee": "Bondimi ya pilile {{n}} elongolami.",
+    "nouvelle": "Kobanda plakɛti",
+    "formatProgestative": "Plakɛti ya pilile 28, ezali komelama mokolo na mokolo kozanga kopema.",
+    "format": "Lolenge ya plakɛti",
+    "formats": {
+      "21": "Pilile 21",
+      "24+4": "Pilile 24 + 4",
+      "28": "Pilile 28"
+    },
+    "debut": "Pilile ya liboso emelamaki mokolo",
+    "commencer": "Kobanda",
+    "periode": "Banda {{debut}} tii {{fin}}",
+    "renouvellement": "Plakɛti oyo ekosila na {{date}}. Kanisa kozwa oyo elandi.",
+    "suivante": "Kobanda plakɛti oyo elandi",
+    "terminee": "Plakɛti na yo ya nsuka esili.",
+    "aucune": "Plakɛti moko te ezali kotambola. Koma plakɛti na yo mpo na kolanda ndenge ozali komela."
+  },
+  "contraception": {
+    "maMethode": "Lolenge na ngai",
+    "aucuneMethode": "Lolenge moko te ekomami",
+    "aucuneAide": "Okoki kokoma lolenge ntango nyonso.",
+    "depuis": "Banda {{date}}",
+    "sousTypes": {
+      "classique": "Pilile ya progestatif ya momesano",
+      "desogestrel": "Pilile ya désogestrel"
+    },
+    "changer": "Kobongola lolenge",
+    "choisir": "Kokoma lolenge na ngai",
+    "echeanceInconnue": "Mokolo oyo elandi ekomami te",
+    "echeanceInconnueAide": "Koma ntango oyo monganga apesaki mpo na koyeba mokolo oyo elandi.",
+    "echeance": "Mokolo oyo elandi : {{date}}",
+    "echeanceDans_one": "Na mokolo {{count}}",
+    "echeanceDans_other": "Na mikolo {{count}}",
+    "echeancePassee": "Mokolo eleki",
+    "echeanceDepassee": "Mokolo oyo ebongisamaki eleki. Kende epai ya monganga to na centre de santé noki.",
+    "echeanceProche": "Mokolo oyo elandi ekomi pene. Bongisa rendez-vous na yo.",
+    "oubli": "Nabosani komela pilile",
+    "urgenceTitre": "Kosangana kozanga libateli",
+    "urgence": "Nasanganaki kozanga libateli",
+    "urgenceAide": "Oyo esengeli kosala, mpe na ntango nini",
+    "rapportDu": "Kosangana ya {{date}} na {{heure}}",
+    "rappelsTitre": "Bikundoli",
+    "rappels": "Bikundoli na ngai",
+    "rappelsAide": "Ngonga, kozongela, plakɛti ya sika, maloba oyo emonanaka",
+    "historique": "Mayele ya kala",
+    "periode": "Banda {{debut}} tii {{fin}}"
+  },
+  "methode": {
+    "titre": "Kobongola lolenge",
+    "titreModifier": "Lolenge na ngai",
+    "intro": "Lolenge ya sikoyo ekokende na lisolo ya kala.",
+    "type": "Lolenge",
+    "sousType": "Lolenge ya pilile ya progestatif",
+    "sousTypeAide": "Ekomami na sanduku to na mokanda. Soki oyebi te, Bomwasi ekozwa ntango ya mokuse koleka.",
+    "datePose": "Mokolo ya kotia to ya tonga",
+    "dateDebut": "Mokolo ya kobanda",
+    "duree": "Ntango ebongisami",
+    "dureeAide": "Koma ntango oyo monganga apesaki to oyo ekomami na kalati na yo.",
+    "dureeInconnue": "Nayebi ntango te"
+  },
+  "oubli": {
+    "titre": "Nabosani komela pilile",
+    "intro": "Mituna moke ya mokuse, sima oyo esengeli kosala.",
+    "oui": "Ɛɛ",
+    "non": "Te",
+    "sansPiluleTitre": "Pilile moko te ekomami",
+    "sansPilule": "Koma liboso pilile na yo na « Lolenge na ngai ».",
+    "combien": "Pilile boni obosanaki kolandana ?",
+    "comprimes_one": "pilile {{count}}",
+    "comprimes_other": "pilile {{count}}",
+    "position": "Motángo ya pilile ya liboso oyo obosanaki",
+    "positionAide": "Epesami na kolanda pilile oyo endimami te. Tala na plakɛti na yo.",
+    "dose": "Pilile na yo ezali na estrogène 20 µg to na se ?",
+    "doseAide": "Ekomami na sanduku to na mokanda (éthinylestradiol 0,02 mg to na se). Soki oyebi te, Bomwasi ekolanda mobeko ya bokebi koleka.",
+    "doses": {
+      "faible": "Ɛɛ, 20 µg to na se",
+      "normale": "Te, koleka 20 µg",
+      "nsp": "Nayebi te"
+    },
+    "retard": "Ngonga boni ya kozanga ntango na yo ya momesano ?",
+    "retardAide": "Mpo na pilile na yo, kozanga ngonga {{heures}} to koleka ezali kobosana.",
+    "heures_one": "ngonga {{count}}",
+    "heures_other": "ngonga {{count}}",
+    "rapport": "Osanganaki na mikolo {{jours}} oyo eleki ?",
+    "voir": "Kotala oyo esengeli kosala",
+    "conduite": "Oyo esengeli kosala",
+    "versUrgence": "Kofungola nzela ya likama",
+    "soignant": "Soki ozali na ntembe, tuna toli na pharmacie to na centre de santé."
+  },
+  "urgence": {
+    "titre": "Kosangana kozanga libateli",
+    "intro": "Yebisa ntango nini. Eloko mosusu esengami te.",
+    "voir": "Kotala oyo ya kosala sikoyo",
+    "date": "Mokolo ya kosangana",
+    "heure": "Ngonga pene",
+    "raison": "Ntina (soki olingi)",
+    "raisonAide": "Okoki koleka motuna oyo.",
+    "raisons": {
+      "oubli_methode": "Nabosanaki lolenge na ngai",
+      "preservatif": "Kapoti epasukaki to ekweaki",
+      "sans_methode": "Lolenge moko te",
+      "autre": "Mosusu"
+    },
+    "heureFuture": "Ngonga oyo ezali na mikolo ekoya. Tala lisusu mokolo mpe ngonga.",
+    "pasVoulu": "Nalingaki kosangana te",
+    "pasVouluAide": "Bosalisi mpe lisungi, kozanga kokoma eloko",
+    "introuvableTitre": "Kosangana emonani te",
+    "introuvable": "Kosangana oyo elongolami.",
+    "rapportDu": "Kosangana ya {{date}} na {{heure}}",
+    "ecouleMoinsUneHeure": "Eleki ngonga moko te.",
+    "ecoule_one": "Eleki ngonga {{count}}.",
+    "ecoule_other": "Eleki ngonga {{count}}.",
+    "restant_one": "Etikali pene ngonga {{count}} mpo na contraception ya likama.",
+    "restant_other": "Etikali pene ngonga {{count}} mpo na contraception ya likama.",
+    "sectionContraception": "Contraception ya likama",
+    "sectionSoignant": "Ntango eleki",
+    "sectionVih": "Kobatela na VIH",
+    "sectionSavoir": "Oyo esengeli koyeba",
+    "sectionTest": "Test ya zemi",
+    "test": "Okoki kosala test ya zemi banda {{date}}. Ekundoli moke ekozala mokolo yango soki bikundoli endimami.",
+    "supprimer": "Kolongola kosangana oyo",
+    "supprimerTexte": "Kosangana mpe bikundoli na yango ekolongolama.",
+    "supprimerConfirmer": "Ɛɛ, longola",
+    "pasVouluTitre": "Nalingaki kosangana te",
+    "rienEnregistre": "Eloko moko te ekomami na lokasa oyo."
+  },
+  "rappels": {
+    "titre": "Bikundoli na ngai",
+    "intro": "Bikundoli eyebisaka ntango nyonso te likambo nini.",
+    "refuse": "Bikundoli ya Bomwasi ekangami. Okoki kondima yango na réglages ya telefone.",
+    "ouvrirReglages": "Kofungola réglages ya telefone",
+    "indisponible": "Na lolenge oyo ya web, ekundoli moko te etindamaka. Kasi mabongisi ebombami.",
+    "heureApprochee": "Soki « alarmes exactes » endimami te, ngonga ya bikundoli ekoki kobongwana na miniti moke.",
+    "autoriserAlarmes": "Kondima alarmes exactes",
+    "quotidien": "Ekundoli ya mokolo na mokolo",
+    "quotidienAide": "Mokolo na mokolo na ngonga oyo oponi, longola na ntango ya kopema.",
+    "relances": "Kozongela",
+    "relancesAide": "Miniti 30 sima ngonga 2 sima, soki pilile endimami te.",
+    "heure": "Ngonga ya ekundoli",
+    "renouvellement": "Nsuka ya plakɛti",
+    "renouvellementAide": "Mikolo 7 liboso ya nsuka ya plakɛti.",
+    "echeance": "Mokolo oyo elandi",
+    "echeanceAide": "Mikolo 7 liboso mpe mokolo ya tonga to ya kobongola.",
+    "masquerNom": "Kobomba mpe nkombo Bomwasi",
+    "masquerNomAide": "Maloba ya bikundoli ekozala lisusu na nkombo ya application te.",
+    "apercu": "Komona liboso",
+    "apercuAide": "Talá oyo ekomonana na telefone na yo."
   }
 }

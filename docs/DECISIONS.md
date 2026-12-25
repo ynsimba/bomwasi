@@ -90,7 +90,34 @@ Les vues `Animated.View` de Reanimated ne reçoivent pas les classes NativeWind 
 Avec quatre onglets de largeur égale, « Contraception » en 14 px était tronqué sur un écran de 360 dp. La barre d'onglets est donc dessinée par l'application : chaque entrée prend la largeur de son libellé, sans jamais descendre sous 14 px ni tronquer.
 
 ### D28. Conseil du jour et causes de retard différés au contenu médical
-L'accueil prévoit « un conseil court lié à la situation » et l'accueil en retard « les causes fréquentes ». Ce sont des informations médicales : elles seront tirées des fichiers de contenu sourcés (phase 6) et porteront le bandeau « Non validé ». En phase 4, l'accueil en retard affiche un message calme, le bouton « Mes règles ont commencé » et la proposition de test (logique de la SPEC §7), sans texte médical inventé.
+L'accueil prévoit « un conseil court lié à la situation » et l'accueil en retard « les causes fréquentes ». Ce sont des informations médicales : elles seront tirées des fichiers de contenu sourcés et porteront le bandeau « Non validé ». Mise à jour phase 6 : la phase 6 n'a rédigé que les contenus de contraception (oubli, urgence) ; le conseil du jour et les causes de retard rejoignent les articles « Comprendre » de la phase 7, faute de source vérifiée à ce stade. En phase 4, l'accueil en retard affiche un message calme, le bouton « Mes règles ont commencé » et la proposition de test (logique de la SPEC §7), sans texte médical inventé.
 
 ### D29. Fin probable des règles en cours
 Pendant les règles, les jours à venir jusqu'à la durée habituelle des règles s'affichent en « règles estimées » (pointillés terre). Les jours passés non notés ne sont jamais présentés comme des règles.
+
+### D30. « Dernière semaine » d'une plaquette combinée
+Le guide (FP Handbook, « Managing Missed Pills ») parle de « third week » sans définir les numéros de comprimés. Bomwasi retient les 7 derniers comprimés actifs (paramètre `derniereSemaineComprimes` du contenu) : jours 15 à 21 pour les plaquettes de 21 et de 28, 18 à 24 pour la 24 + 4. C'est la lecture qui garantit 7 comprimés actifs consécutifs avant la pause ; elle est notée dans la source du contenu pour la validatrice.
+
+### D31. Comprimés actifs selon le type de pilule
+Pilule combinée : la plaquette de 28 contient 21 comprimés actifs et 7 sans hormone (FP Handbook) ; la 24 + 4, 24 actifs. Pilule progestative : tous les comprimés sont actifs, pris sans pause ; seule la plaquette de 28 est proposée.
+
+### D32. Oubli : choix les plus prudents quand l'information manque
+- Pilule combinée : le guide abaisse les seuils pour les pilules à 20 µg d'estrogène ou moins (un oubli léger, deux oublis importants). La question est posée ; « Je ne sais pas » applique ces seuils abaissés.
+- Pilule progestative en retard : le guide prévoit 2 jours de protection si les règles sont régulières et ne dit rien sinon. La protection est proposée dans tous les cas.
+- Le rapport récent (5 jours, valeur du contenu) déclenche la proposition de contraception d'urgence, comme dans le guide.
+
+### D33. Sous-type de pilule progestative inconnu
+Il est enregistré vide (« Je ne sais pas ») et l'oubli applique le seuil de la pilule classique (3 h), le plus court des deux.
+
+### D34. Notifications
+Canal Android « Rappels », visibilité « privée » sur l'écran verrouillé, livraison `bestEffort` (le mode `alarmClock` afficherait une icône d'alarme dans la barre d'état). La permission des notifications est demandée à l'activation d'un rappel ; celle des alarmes exactes (`SCHEDULE_EXACT_ALARM`) seulement par un bouton de l'écran Rappels, avec l'avertissement que l'heure peut varier. Tout est annulé puis reprogrammé à l'ouverture, au retour au premier plan et à chaque changement de données. L'aperçu web n'envoie rien et le dit.
+
+### D35. Échéance des méthodes de longue durée
+Aucune durée de produit n'est écrite dans le code : l'utilisatrice saisit celle donnée par le soignant, en mois pour l'injection, en années pour l'implant et le DIU, ou choisit « Je ne connais pas la durée ». Un bandeau d'information apparaît 14 jours avant la date ; une date passée oriente vers un soignant.
+
+### D36. Contenus médicaux
+Chaque fichier de `content/medical/` est un tableau de contenus `texte` ou `valeurs` (seuils), avec les champs de la SPEC §8. Les brouillons sont rédigés en français ; en lingala, le texte français s'affiche avec une mention. Le bandeau « Non validé » apparaît au-dessus de tout bloc contenant un brouillon. `app.config.js` lance `scripts/verifier-contenus.ts --production` quand `EAS_BUILD_PROFILE=production` ou `BOMWASI_PRODUCTION=1`, ce qui fait échouer le build tant qu'un contenu est en brouillon. La phrase « ne protège ni du VIH ni des IST » est exigée par la SPEC mais n'est pas écrite telle quelle dans la fiche OMS : la source le signale à la validatrice.
+
+### D37. Parcours d'urgence
+Saisie limitée aux 60 derniers jours. L'écran « Ce rapport n'était pas voulu » ne propose pas le DIU : la fiche OMS déconseille la pose d'un DIU d'urgence après un rapport non consenti (risque d'IST). Il n'enregistre rien et ne demande aucun récit. La raison du rapport reste facultative et peut être désélectionnée.
+

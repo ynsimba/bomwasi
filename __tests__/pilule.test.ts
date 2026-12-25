@@ -27,7 +27,10 @@ describe('plaquette', () => {
     expect(nombreComprimes('24+4')).toBe(28);
     expect(nombreActifs('21')).toBe(21);
     expect(nombreActifs('24+4')).toBe(24);
-    expect(nombreActifs('28')).toBe(28);
+    expect(nombreActifs('28')).toBe(21);
+    expect(nombreActifs('28', true)).toBe(28);
+    expect(estComprimeActif('28', 22)).toBe(false);
+    expect(estComprimeActif('28', 22, true)).toBe(true);
     expect(estComprimeActif('24+4', 24)).toBe(true);
     expect(estComprimeActif('24+4', 25)).toBe(false);
     expect(estComprimeActif('28', 0)).toBe(false);
@@ -97,7 +100,13 @@ describe('échéance des méthodes', () => {
 
 describe('conduite en cas d’oubli (seuils passés en paramètres)', () => {
   const params: ParametresOubli = {
-    combinee: { oubliLegerMaxComprimes: 2, protectionJours: 7, derniereSemaineDebutJour: 15, joursRapportUrgence: 5 },
+    combinee: {
+      oubliLegerMaxComprimes: 2,
+      oubliLegerMaxComprimesFaibleDose: 1,
+      protectionJours: 7,
+      derniereSemaineComprimes: 7,
+      joursRapportUrgence: 5,
+    },
     progestative: { retardHeuresClassique: 3, retardHeuresDesogestrel: 12, protectionJours: 2, joursRapportUrgence: 5 },
   };
 
@@ -106,6 +115,7 @@ describe('conduite en cas d’oubli (seuils passés en paramètres)', () => {
       comprimesOublies: 3,
       position: 26,
       format: '24+4',
+      faibleDose: false,
       rapportRecent: true,
     });
     expect(c).toEqual({ messages: ['oubli.combinee.inactif'], protectionJours: null, envisagerUrgence: false });
@@ -116,6 +126,7 @@ describe('conduite en cas d’oubli (seuils passés en paramètres)', () => {
       comprimesOublies: 2,
       position: 5,
       format: '21',
+      faibleDose: false,
       rapportRecent: true,
     });
     expect(c.messages).toEqual(['oubli.combinee.leger']);
@@ -127,9 +138,25 @@ describe('conduite en cas d’oubli (seuils passés en paramètres)', () => {
       comprimesOublies: 3,
       position: 5,
       format: '21',
+      faibleDose: false,
       rapportRecent: false,
     });
     expect(c).toEqual({ messages: ['oubli.combinee.important'], protectionJours: 7, envisagerUrgence: false });
+  });
+
+  it('combinée : faible dose, un seul oubli léger, deux oublis importants', () => {
+    const base = { position: 5, format: '21' as const, faibleDose: true, rapportRecent: false };
+    expect(conduiteCombinee(params.combinee, { ...base, comprimesOublies: 1 }).messages).toEqual(['oubli.combinee.leger']);
+    expect(conduiteCombinee(params.combinee, { ...base, comprimesOublies: 2 }).messages).toEqual(['oubli.combinee.important']);
+  });
+
+  it('combinée : la dernière semaine correspond aux 7 derniers comprimés actifs', () => {
+    const c = (position: number, format: '21' | '24+4' | '28') =>
+      conduiteCombinee(params.combinee, { comprimesOublies: 3, position, format, faibleDose: false, rapportRecent: false })
+        .messages.includes('oubli.combinee.derniereSemaine');
+    expect([c(14, '21'), c(15, '21'), c(21, '21')]).toEqual([false, true, true]);
+    expect([c(14, '28'), c(15, '28')]).toEqual([false, true]);
+    expect([c(17, '24+4'), c(18, '24+4'), c(24, '24+4')]).toEqual([false, true, true]);
   });
 
   it('combinée : oubli important en dernière semaine avec rapport récent', () => {
@@ -137,6 +164,7 @@ describe('conduite en cas d’oubli (seuils passés en paramètres)', () => {
       comprimesOublies: 3,
       position: 16,
       format: '28',
+      faibleDose: false,
       rapportRecent: true,
     });
     expect(c.messages).toEqual(['oubli.combinee.important', 'oubli.combinee.derniereSemaine', 'oubli.urgence']);

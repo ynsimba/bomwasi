@@ -63,7 +63,8 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "test": "jest",
-    "check": "tsc --noEmit && expo lint && jest"
+    "check": "tsc --noEmit && expo lint && jest",
+    "verifier-contenus": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/verifier-contenus.ts"
   },
   "private": true
 }

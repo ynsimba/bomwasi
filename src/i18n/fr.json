@@ -35,7 +35,8 @@
   },
   "contenu": {
     "nonValide": "Non validé",
-    "nonValideDetail": "Ce texte attend la relecture d'une personne qualifiée en santé. Il ne sera pas publié tel quel."
+    "nonValideDetail": "Ce texte attend la relecture d'une personne qualifiée en santé. Il ne sera pas publié tel quel.",
+    "repliFrancais": "Ce texte n’est pas encore disponible en lingala : il est affiché en français."
   },
   "champ": {
     "erreur": "Erreur : {{message}}"
@@ -95,11 +96,16 @@
     "rappelHeure": "Bomwasi : ton rappel de {{heure}}",
     "rappelHeureSansNom": "Ton rappel de {{heure}}",
     "petitPoint": "Bomwasi : un petit point t’attend",
-    "petitPointSansNom": "Un petit point t’attend"
+    "petitPointSansNom": "Un petit point t’attend",
+    "canal": "Rappels"
   },
   "duree": {
     "secondes": "{{n}} s",
-    "minutes": "{{n}} min"
+    "minutes": "{{n}} min",
+    "mois_one": "{{count}} mois",
+    "mois_other": "{{count}} mois",
+    "annees_one": "{{count}} an",
+    "annees_other": "{{count}} ans"
   },
   "methodes": {
     "aucune": "Aucune",
@@ -330,5 +336,173 @@
     "confirmerTexte": "Ce cycle restera dans ton historique, mais ne comptera plus dans les prévisions ni dans les tendances. Tu pourras le réintégrer.",
     "confirmer": "Oui, exclure ce cycle",
     "dureeValeur": "{{n}} jours"
+  },
+  "heure": {
+    "heures": "Heures",
+    "minutes": "Minutes",
+    "valeurHeures_one": "{{count}} h",
+    "valeurHeures_other": "{{count}} h",
+    "valeurMinutes_one": "{{count}} min",
+    "valeurMinutes_other": "{{count}} min"
+  },
+  "plaquette": {
+    "titre": "Ma plaquette",
+    "comprime": "Comprimé {{n}}",
+    "etats": {
+      "pris": "pris",
+      "aujourdhui": "à prendre aujourd’hui",
+      "manque": "non confirmé",
+      "futur": "à venir"
+    },
+    "sansHormone": "sans hormone",
+    "pause": "Plaquette de 21 : 7 jours de pause avant la plaquette suivante.",
+    "priseConfirmee": "Comprimé {{n}} confirmé.",
+    "priseAnnulee": "Confirmation du comprimé {{n}} annulée.",
+    "nouvelle": "Commencer une plaquette",
+    "formatProgestative": "Plaquette de 28 comprimés, pris tous les jours sans pause.",
+    "format": "Format de la plaquette",
+    "formats": {
+      "21": "21 comprimés",
+      "24+4": "24 + 4 comprimés",
+      "28": "28 comprimés"
+    },
+    "debut": "Premier comprimé pris le",
+    "commencer": "Commencer",
+    "periode": "Du {{debut}} au {{fin}}",
+    "renouvellement": "Cette plaquette se termine le {{date}}. Pense à avoir la suivante.",
+    "suivante": "Commencer la plaquette suivante",
+    "terminee": "Ta dernière plaquette est terminée.",
+    "aucune": "Aucune plaquette en cours. Note ta plaquette pour suivre tes prises."
+  },
+  "contraception": {
+    "maMethode": "Ma méthode",
+    "aucuneMethode": "Aucune méthode notée",
+    "aucuneAide": "Tu peux noter une méthode à tout moment.",
+    "depuis": "Depuis le {{date}}",
+    "sousTypes": {
+      "classique": "Pilule progestative classique",
+      "desogestrel": "Pilule au désogestrel"
+    },
+    "changer": "Changer de méthode",
+    "choisir": "Noter ma méthode",
+    "echeanceInconnue": "Prochaine date non renseignée",
+    "echeanceInconnueAide": "Indique la durée donnée par le soignant pour calculer la prochaine date.",
+    "echeance": "Prochaine date : {{date}}",
+    "echeanceDans_one": "Dans {{count}} jour",
+    "echeanceDans_other": "Dans {{count}} jours",
+    "echeancePassee": "Date passée",
+    "echeanceDepassee": "La date prévue est passée. Consulte un soignant ou un centre de santé dès que possible.",
+    "echeanceProche": "La prochaine date approche. Prévois ton rendez-vous.",
+    "oubli": "J’ai oublié une pilule",
+    "urgenceTitre": "Rapport non protégé",
+    "urgence": "J’ai eu un rapport non protégé",
+    "urgenceAide": "Ce qu’il faut faire, et dans quels délais",
+    "rapportDu": "Rapport du {{date}} à {{heure}}",
+    "rappelsTitre": "Rappels",
+    "rappels": "Mes rappels",
+    "rappelsAide": "Heure, relances, renouvellement, texte affiché",
+    "historique": "Méthodes précédentes",
+    "periode": "Du {{debut}} au {{fin}}"
+  },
+  "methode": {
+    "titre": "Changer de méthode",
+    "titreModifier": "Ma méthode",
+    "intro": "La méthode actuelle passera dans l’historique.",
+    "type": "Méthode",
+    "sousType": "Type de pilule progestative",
+    "sousTypeAide": "C’est écrit sur la boîte ou la notice. Si tu ne sais pas, Bomwasi applique le délai le plus court.",
+    "datePose": "Date de la pose ou de l’injection",
+    "dateDebut": "Date de début",
+    "duree": "Durée prévue",
+    "dureeAide": "Indique la durée donnée par le soignant ou notée sur ta carte.",
+    "dureeInconnue": "Je ne connais pas la durée"
+  },
+  "oubli": {
+    "titre": "J’ai oublié une pilule",
+    "intro": "Quelques questions courtes, puis ce qu’il faut faire.",
+    "oui": "Oui",
+    "non": "Non",
+    "sansPiluleTitre": "Aucune pilule notée",
+    "sansPilule": "Note d’abord ta pilule dans « Ma méthode ».",
+    "combien": "Combien de comprimés as-tu oubliés à la suite ?",
+    "comprimes_one": "{{count}} comprimé",
+    "comprimes_other": "{{count}} comprimés",
+    "position": "Numéro du premier comprimé oublié",
+    "positionAide": "Proposé d’après les prises non confirmées. Vérifie sur ta plaquette.",
+    "dose": "Ta pilule contient-elle 20 µg d’estrogène ou moins ?",
+    "doseAide": "C’est écrit sur la boîte ou la notice (éthinylestradiol 0,02 mg ou moins). Si tu ne sais pas, Bomwasi applique la règle la plus prudente.",
+    "doses": {
+      "faible": "Oui, 20 µg ou moins",
+      "normale": "Non, plus de 20 µg",
+      "nsp": "Je ne sais pas"
+    },
+    "retard": "Combien d’heures de retard sur ton heure habituelle ?",
+    "retardAide": "Pour ta pilule, un retard de {{heures}} h ou plus compte comme un oubli.",
+    "heures_one": "{{count}} heure",
+    "heures_other": "{{count}} heures",
+    "rapport": "As-tu eu un rapport dans les {{jours}} derniers jours ?",
+    "voir": "Voir ce qu’il faut faire",
+    "conduite": "Ce qu’il faut faire",
+    "versUrgence": "Ouvrir le parcours d’urgence",
+    "soignant": "En cas de doute, demande conseil en pharmacie ou au centre de santé."
+  },
+  "urgence": {
+    "titre": "Rapport non protégé",
+    "intro": "Indique quand c’était. Rien d’autre n’est demandé.",
+    "voir": "Voir quoi faire maintenant",
+    "date": "Date du rapport",
+    "heure": "Heure approximative",
+    "raison": "Raison (facultatif)",
+    "raisonAide": "Tu peux passer cette question.",
+    "raisons": {
+      "oubli_methode": "Oubli de ma méthode",
+      "preservatif": "Préservatif déchiré ou glissé",
+      "sans_methode": "Pas de méthode",
+      "autre": "Autre"
+    },
+    "heureFuture": "Cette heure est dans le futur. Vérifie la date et l’heure.",
+    "pasVoulu": "Ce rapport n’était pas voulu",
+    "pasVouluAide": "Soins et soutien, sans rien enregistrer",
+    "introuvableTitre": "Rapport introuvable",
+    "introuvable": "Ce rapport a été supprimé.",
+    "rapportDu": "Rapport du {{date}} à {{heure}}",
+    "ecouleMoinsUneHeure": "Il y a moins d’une heure.",
+    "ecoule_one": "Il y a {{count}} heure.",
+    "ecoule_other": "Il y a {{count}} heures.",
+    "restant_one": "Il reste environ {{count}} heure pour la contraception d’urgence.",
+    "restant_other": "Il reste environ {{count}} heures pour la contraception d’urgence.",
+    "sectionContraception": "Contraception d’urgence",
+    "sectionSoignant": "Délai dépassé",
+    "sectionVih": "Prévention du VIH",
+    "sectionSavoir": "À savoir",
+    "sectionTest": "Test de grossesse",
+    "test": "Tu pourras faire un test de grossesse à partir du {{date}}. Un petit rappel neutre est prévu ce jour-là si les rappels sont autorisés.",
+    "supprimer": "Supprimer ce rapport",
+    "supprimerTexte": "Le rapport et ses rappels seront supprimés.",
+    "supprimerConfirmer": "Oui, supprimer",
+    "pasVouluTitre": "Ce rapport n’était pas voulu",
+    "rienEnregistre": "Rien n’est enregistré sur cet écran."
+  },
+  "rappels": {
+    "titre": "Mes rappels",
+    "intro": "Les notifications ne disent jamais de quoi il s’agit.",
+    "refuse": "Les notifications de Bomwasi sont bloquées. Tu peux les autoriser dans les réglages du téléphone.",
+    "ouvrirReglages": "Ouvrir les réglages du téléphone",
+    "indisponible": "Dans cet aperçu web, aucun rappel n’est envoyé. Les réglages sont tout de même enregistrés.",
+    "heureApprochee": "Sans l’autorisation « alarmes exactes », l’heure des rappels peut varier de quelques minutes.",
+    "autoriserAlarmes": "Autoriser les alarmes exactes",
+    "quotidien": "Rappel quotidien",
+    "quotidienAide": "Chaque jour à l’heure choisie, sauf pendant la pause.",
+    "relances": "Relances",
+    "relancesAide": "30 min puis 2 h après, si la prise n’est pas confirmée.",
+    "heure": "Heure du rappel",
+    "renouvellement": "Fin de plaquette",
+    "renouvellementAide": "7 jours avant la fin de la plaquette.",
+    "echeance": "Prochaine date",
+    "echeanceAide": "7 jours avant et le jour de la prochaine injection ou du remplacement.",
+    "masquerNom": "Masquer aussi le nom Bomwasi",
+    "masquerNomAide": "Le texte des notifications ne contient plus le nom de l’application.",
+    "apercu": "Aperçu",
+    "apercuAide": "Voici exactement ce qui s’affichera sur ton téléphone."
   }
 }

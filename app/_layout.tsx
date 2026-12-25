@@ -12,6 +12,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { CacheApp, useProtectionCaptures, useVerrouillageAuto } from '@/features/confidentialite/protection-ecran';
 import { Verrou } from '@/features/confidentialite/Verrou';
+import { useSynchroRappels } from '@/features/contraception/synchro';
 import { EcranErreurBase } from '@/features/session/EcranErreurBase';
 import { useSession } from '@/features/session/session';
 import { useCouleurs, usePreferences, useSchema, type ChoixTheme } from '@/ui';
@@ -67,6 +68,7 @@ function Contenu() {
   useClasseSombreWeb();
   useProtectionCaptures();
   useVerrouillageAuto();
+  useSynchroRappels();
 
   if (phase === 'erreur') return <EcranErreurBase />;
 
@@ -91,6 +93,12 @@ function Contenu() {
           <Stack.Protected guard={phase === 'pret'}>
             <Stack.Screen name="(onglets)" />
             <Stack.Screen name="tendances" options={{ animation: 'slide_from_right' }} />
+            <Stack.Screen name="methode" options={{ animation: 'slide_from_right' }} />
+            <Stack.Screen name="oubli" options={{ animation: 'slide_from_right' }} />
+            <Stack.Screen name="rappels" options={{ animation: 'slide_from_right' }} />
+            <Stack.Screen name="urgence/index" options={{ animation: 'slide_from_right' }} />
+            <Stack.Screen name="urgence/[id]" options={{ animation: 'slide_from_right' }} />
+            <Stack.Screen name="urgence/pas-voulu" options={{ animation: 'slide_from_right' }} />
           </Stack.Protected>
         </Stack>
       </View>

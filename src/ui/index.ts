@@ -16,3 +16,5 @@ export { Texte, type TonTexte, type VarianteTexte } from './Texte';
 export { useCouleurs, useSchema } from './theme';
 export { Compteur } from './Compteur';
 export { Ecran } from './Ecran';
+export { ChoixHeure } from './ChoixHeure';
+export { Interrupteur } from './Interrupteur';

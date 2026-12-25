@@ -1,0 +1,134 @@
+[
+  {
+    "id": "seuils.oubli.combinee",
+    "langue": "fr",
+    "valeurs": {
+      "oubliLegerMaxComprimes": 2,
+      "oubliLegerMaxComprimesFaibleDose": 1,
+      "protectionJours": 7,
+      "derniereSemaineComprimes": 7,
+      "joursRapportUrgence": 5
+    },
+    "source": "OMS/JHU, Family Planning Handbook, Contraceptifs oraux combinés, section « Managing Missed Pills » (tableau « Making Up Missed Pills With 30–35 μg Estrogen » et note ‡). derniereSemaineComprimes : interprétation de « third week » (D30), à confirmer.",
+    "url_source": "https://fphandbook.org/supporting-user-12",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "seuils.oubli.progestative",
+    "langue": "fr",
+    "valeurs": {
+      "retardHeuresClassique": 3,
+      "retardHeuresDesogestrel": 12,
+      "protectionJours": 2,
+      "joursRapportUrgence": 5
+    },
+    "source": "OMS/JHU, Family Planning Handbook, Pilules progestatives, section « Managing Missed Pills » (« Making Up Missed Progestin-Only Pills »)",
+    "url_source": "https://fphandbook.org/supporting-user-11",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "oubli.combinee.inactif",
+    "langue": "fr",
+    "texte": "Le comprimé oublié ne contient pas d’hormones. Jette-le et continue ta plaquette comme d’habitude. Commence la plaquette suivante le jour prévu.",
+    "source": "OMS/JHU, Family Planning Handbook, Contraceptifs oraux combinés, section « Managing Missed Pills » (tableau « Making Up Missed Pills With 30–35 μg Estrogen » et note ‡)",
+    "url_source": "https://fphandbook.org/supporting-user-12",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "oubli.combinee.leger",
+    "langue": "fr",
+    "texte": "Prends un comprimé actif dès que possible, puis continue un comprimé par jour. Tu peux prendre deux comprimés le même jour. Le risque de grossesse est faible ou nul.",
+    "source": "OMS/JHU, Family Planning Handbook, Contraceptifs oraux combinés, section « Managing Missed Pills » (tableau « Making Up Missed Pills With 30–35 μg Estrogen » et note ‡)",
+    "url_source": "https://fphandbook.org/supporting-user-12",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "oubli.combinee.important",
+    "langue": "fr",
+    "texte": "Prends un comprimé actif dès que possible, puis continue un comprimé par jour. Tu peux prendre deux comprimés le même jour. Pendant les {{jours}} prochains jours, utilise des préservatifs ou évite les rapports.",
+    "source": "OMS/JHU, Family Planning Handbook, Contraceptifs oraux combinés, section « Managing Missed Pills » (tableau « Making Up Missed Pills With 30–35 μg Estrogen » et note ‡)",
+    "url_source": "https://fphandbook.org/supporting-user-12",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "oubli.combinee.derniereSemaine",
+    "langue": "fr",
+    "texte": "Les oublis ont eu lieu pendant la dernière semaine de comprimés actifs : termine les comprimés actifs, jette les comprimés sans hormones (ou ne fais pas la pause) et commence une nouvelle plaquette dès le lendemain.",
+    "source": "OMS/JHU, Family Planning Handbook, Contraceptifs oraux combinés, section « Managing Missed Pills » (tableau « Making Up Missed Pills With 30–35 μg Estrogen » et note ‡)",
+    "url_source": "https://fphandbook.org/supporting-user-12",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "oubli.combinee.vomissements",
+    "langue": "fr",
+    "texte": "Si tu vomis dans les 2 heures après un comprimé, prends un autre comprimé de la plaquette dès que possible, puis continue comme d’habitude. Si les vomissements ou la diarrhée durent plus de 2 jours, suis la conduite prévue pour 3 comprimés oubliés ou plus.",
+    "source": "OMS/JHU, Family Planning Handbook, Contraceptifs oraux combinés, section « Managing Missed Pills », ligne « Severe vomiting or diarrhea »",
+    "url_source": "https://fphandbook.org/supporting-user-12",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "oubli.progestative.dansDelai",
+    "langue": "fr",
+    "texte": "Ce retard ne compte pas comme un oubli. Prends ton comprimé maintenant et continue comme d’habitude.",
+    "source": "OMS/JHU, Family Planning Handbook, Pilules progestatives, section « Managing Missed Pills » (« Making Up Missed Progestin-Only Pills »)",
+    "url_source": "https://fphandbook.org/supporting-user-11",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "oubli.progestative.retard",
+    "langue": "fr",
+    "texte": "Prends le comprimé oublié dès que possible, puis continue un comprimé par jour. Tu peux prendre deux comprimés le même jour. Pendant les {{jours}} prochains jours, utilise des préservatifs ou évite les rapports.",
+    "source": "OMS/JHU, Family Planning Handbook, Pilules progestatives, section « Managing Missed Pills » (« Making Up Missed Progestin-Only Pills »). Le guide prévoit la protection si les règles sont régulières ; elle est proposée dans tous les cas (D32).",
+    "url_source": "https://fphandbook.org/supporting-user-11",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "oubli.progestative.vomissements",
+    "langue": "fr",
+    "texte": "Si tu vomis dans les 2 heures après un comprimé, prends un autre comprimé de la plaquette dès que possible, puis continue comme d’habitude.",
+    "source": "OMS/JHU, Family Planning Handbook, Pilules progestatives, section « Managing Missed Pills » (« Making Up Missed Progestin-Only Pills »)",
+    "url_source": "https://fphandbook.org/supporting-user-11",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "oubli.urgence",
+    "langue": "fr",
+    "texte": "Tu as eu un rapport dans les {{jours}} derniers jours : tu peux envisager la contraception d’urgence. Plus c’est tôt, plus c’est efficace.",
+    "source": "OMS/JHU, Family Planning Handbook, Contraceptifs oraux combinés, section « Managing Missed Pills » (tableau « Making Up Missed Pills With 30–35 μg Estrogen » et note ‡) ; OMS/JHU, Family Planning Handbook, Pilules progestatives, section « Managing Missed Pills » (« Making Up Missed Progestin-Only Pills »)",
+    "url_source": "https://fphandbook.org/supporting-user-12",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  }
+]

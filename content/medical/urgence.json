@@ -1,0 +1,101 @@
+[
+  {
+    "id": "urgence.agir",
+    "langue": "fr",
+    "texte": "Agis maintenant : plus c’est tôt, plus c’est efficace.",
+    "source": "OMS, aide-mémoire « Emergency contraception » (9 novembre 2021), section « What is emergency contraception? »",
+    "url_source": "https://www.who.int/news-room/fact-sheets/detail/emergency-contraception",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "urgence.pilule",
+    "langue": "fr",
+    "texte": "Pilule d’urgence : à prendre le plus tôt possible, au plus tard 5 jours (120 heures) après le rapport. Entre le 3e et le 5e jour, certaines pilules d’urgence sont plus efficaces que d’autres : demande conseil en pharmacie ou au centre de santé.",
+    "source": "OMS, aide-mémoire « Emergency contraception » (9 novembre 2021), sections « Methods of emergency contraception » et « Effectiveness »",
+    "url_source": "https://www.who.int/news-room/fact-sheets/detail/emergency-contraception",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "urgence.diu",
+    "langue": "fr",
+    "texte": "DIU au cuivre : posé par un soignant dans les 5 jours après le rapport, c’est la méthode d’urgence la plus efficace (plus de 99 %).",
+    "source": "OMS, aide-mémoire « Emergency contraception » (9 novembre 2021), sous-section « Copper-bearing intrauterine devices »",
+    "url_source": "https://www.who.int/news-room/fact-sheets/detail/emergency-contraception",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "urgence.pasAvortement",
+    "langue": "fr",
+    "texte": "La contraception d’urgence ne provoque pas d’avortement et ne peut pas interrompre une grossesse déjà commencée.",
+    "source": "OMS, aide-mémoire « Emergency contraception » (9 novembre 2021), section « Mode of action »",
+    "url_source": "https://www.who.int/news-room/fact-sheets/detail/emergency-contraception",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "urgence.vomissements",
+    "langue": "fr",
+    "texte": "Si tu vomis dans les 2 heures après la pilule d’urgence, il faut reprendre une dose.",
+    "source": "OMS, aide-mémoire « Emergency contraception » (9 novembre 2021), sous-section « Safety »",
+    "url_source": "https://www.who.int/news-room/fact-sheets/detail/emergency-contraception",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "urgence.ist",
+    "langue": "fr",
+    "texte": "La contraception d’urgence ne protège ni du VIH ni des autres infections sexuellement transmissibles.",
+    "source": "OMS, aide-mémoire « Emergency contraception » (9 novembre 2021). La fiche ne le dit pas explicitement : phrase exigée par le cahier des charges (SPEC §7.6), source à confirmer par la validatrice.",
+    "url_source": "https://www.who.int/news-room/fact-sheets/detail/emergency-contraception",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "urgence.pep",
+    "langue": "fr",
+    "texte": "Moins de 72 heures se sont écoulées : un centre de santé peut te proposer un traitement pour éviter l’infection par le VIH (traitement post-exposition). Vas-y dès maintenant, en même temps que la contraception d’urgence.",
+    "source": "OMS, « Guidelines for HIV post-exposure prophylaxis » (2024)",
+    "url_source": "https://www.who.int/publications/i/item/9789240095137",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "urgence.soignant",
+    "langue": "fr",
+    "texte": "Les 5 jours sont dépassés. Consulte un soignant ou un centre de santé : il pourra t’examiner et te conseiller.",
+    "source": "OMS, aide-mémoire « Emergency contraception » (9 novembre 2021), section « Key facts » (délai de 5 jours)",
+    "url_source": "https://www.who.int/news-room/fact-sheets/detail/emergency-contraception",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "urgence.pasVoulu",
+    "langue": "fr",
+    "texte": "Ce qui s’est passé n’est pas de ta faute. Un centre de santé peut te recevoir rapidement : soins, contraception d’urgence, traitement pour éviter le VIH, et orientation vers un soutien.",
+    "source": "OMS, aide-mémoire « Emergency contraception » (9 novembre 2021), sous-section « Medical eligibility criteria » (rapport non consenti) ; OMS, « Guidelines for HIV post-exposure prophylaxis » (2024)",
+    "url_source": "https://www.who.int/news-room/fact-sheets/detail/emergency-contraception",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  }
+]

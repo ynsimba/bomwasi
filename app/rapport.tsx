@@ -6,22 +6,20 @@ import { randomUUID } from 'expo-crypto';
 import { useTranslation } from 'react-i18next';
 
 import { ajouterJours, type DateCivile } from '@/domain/dates';
-import { heureArrondie, LONGUEUR_MAX_PARTENAIRE, nettoyerPartenaire } from '@/domain/rapports';
+import { heureArrondie, nettoyerPartenaire } from '@/domain/rapports';
 import type { Rapport } from '@/domain/types';
 import { etatUrgence, heuresEcoulees } from '@/domain/urgence';
+import { CartePartenaire, CarteQuand } from '@/features/contraception/SaisieRapport';
 import { useSession } from '@/features/session/session';
 import {
   Apparition,
   Bandeau,
   Bouton,
   CarteReglage,
-  Champ,
-  ChoixHeure,
   Ecran,
   Icone,
   iconesInterface,
   iconesMetier,
-  SelecteurDate,
   Texte,
 } from '@/ui';
 
@@ -113,63 +111,32 @@ export default function EcranRapport() {
 
   return (
     <Ecran testID="ecran-rapport" onRetour={() => router.back()} titre={t('rapport.titre')}>
-      <View className="gap-4 pt-2">
-        <CarteReglage
-          icone={iconesMetier.calendrier}
-          fond="bg-peche"
-          ton="terre"
-          titre={t('rapport.quandTitre')}
-          aide={t('rapport.quandAide')}
-          testID="carte-rapport-quand"
-        >
-          <View className="gap-5">
-            <SelecteurDate
-              testID="rapport-date"
-              valeur={date}
-              onChange={setDate}
-              min={ajouterJours(jour, -JOURS_MAX_SAISIE)}
-              max={jour}
-              aujourdhui={jour}
+      <View className="h-2" />
+      <CarteQuand
+        prefixe="rapport"
+        date={date}
+        onDate={setDate}
+        heure={heure}
+        onHeure={setHeure}
+        min={ajouterJours(jour, -JOURS_MAX_SAISIE)}
+        max={jour}
+        aujourdhui={jour}
+      />
+      <CartePartenaire testID="rapport-partenaire" valeur={partenaire} onChange={setPartenaire} />
+
+      <CarteReglage icone={iconesMetier.soin} fond="bg-lilas" ton="indigo" titre={t('rapport.question')} aide={t('rapport.questionAide')}>
+        <View className="gap-3">
+          {erreur ? (
+            <Bandeau
+              ton="attention"
+              testID="rapport-erreur"
+              message={t(erreur === 'futur' ? 'urgence.heureFuture' : 'commun.erreur')}
             />
-            <ChoixHeure testID="rapport-heure" libelle={t('rapport.heure')} valeur={heure} onChange={setHeure} marge={false} />
-          </View>
-        </CarteReglage>
-
-        <CarteReglage
-          icone={iconesInterface.partenaire}
-          fond="bg-rose-pale"
-          ton="indigo"
-          titre={t('rapport.partenaireTitre')}
-          aide={t('rapport.partenaireAide')}
-        >
-          <Champ
-            testID="rapport-partenaire"
-            libelle={t('rapport.partenaire')}
-            value={partenaire}
-            onChangeText={setPartenaire}
-            maxLength={LONGUEUR_MAX_PARTENAIRE}
-            autoCapitalize="words"
-            autoCorrect={false}
-            autoComplete="off"
-            importantForAutofill="no"
-            returnKeyType="done"
-          />
-        </CarteReglage>
-
-        <CarteReglage icone={iconesMetier.soin} fond="bg-lilas" ton="indigo" titre={t('rapport.question')} aide={t('rapport.questionAide')}>
-          <View className="gap-3">
-            {erreur ? (
-              <Bandeau
-                ton="attention"
-                testID="rapport-erreur"
-                message={t(erreur === 'futur' ? 'urgence.heureFuture' : 'commun.erreur')}
-              />
-            ) : null}
-            <Bouton testID="rapport-oui" libelle={t('rapport.oui')} onPress={() => void protegee()} />
-            <Bouton testID="rapport-non" variante="secondaire" libelle={t('rapport.non')} onPress={nonProtegee} />
-          </View>
-        </CarteReglage>
-      </View>
+          ) : null}
+          <Bouton testID="rapport-oui" libelle={t('rapport.oui')} onPress={() => void protegee()} />
+          <Bouton testID="rapport-non" variante="secondaire" libelle={t('rapport.non')} onPress={nonProtegee} />
+        </View>
+      </CarteReglage>
     </Ecran>
   );
 }

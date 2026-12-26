@@ -317,3 +317,10 @@ L'écran À propos reprend le langage de D58 à D68, sans nouvelle chaîne :
 - **Sources** : carte à pastille rose pâle (bibliothèque). L'aide « nécessite une connexion » passe sous le titre. Chaque source s'ouvre dans le navigateur ; son icône devient la flèche « ouvrir » au lieu de « info ».
 
 Les identifiants de test et les textes ne changent pas.
+
+### D70. Écrans d'urgence au design du Profil
+La saisie (« Rapport non protégé ») et la situation d'un rapport reprennent le langage de D58 à D69, sans nouvelle chaîne :
+- **Saisie** : mêmes cartes « Quand ? » (date et heure) et « Avec qui ? » que « Noter un rapport ». Elles sont extraites en `CarteQuand` et `CartePartenaire` (`src/features/contraception/SaisieRapport.tsx`) et partagées par les deux écrans. Le titre « Quand ? » nomme déjà l'heure : le libellé « Heure » est masqué (lu au lecteur d'écran), les compteurs gardent « Heures » et « Minutes ». La raison facultative passe dans une carte à pastille lilas (info), avec ses puces. Les libellés devenus inutiles (`urgence.date`, `urgence.heure`) sont retirés.
+- **Situation** : la carte en dégradé (temps écoulé et restant) reste le point fort. La carte de prise et le bloc « Contraception d'urgence » formaient deux cartes au même titre et à la même icône ; elles deviennent une seule carte, avec quoi faire puis, sous un filet, l'état de la prise et « C'est fait » / « Annuler ». `urgence.priseTitre` est retiré. « Délai dépassé » (soin, pêche), « Prévention du VIH » (bouclier, rose pâle), « À savoir » (info, lilas) et « Test de grossesse » (calendrier, pêche, texte en aide) deviennent des `CarteReglage`. `BlocMedical` accepte `marge={false}` pour se placer dans une carte.
+
+L'écran « Ce rapport n'était pas voulu » reste sobre et inchangé (SPEC §7, point 7). Les identifiants de test sont conservés (`section-contraception` est désormais le bloc médical dans la carte de prise).

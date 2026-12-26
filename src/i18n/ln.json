@@ -483,8 +483,6 @@
     "titre": "Kosangana kozanga libateli",
     "intro": "Yebisa ntango nini. Eloko mosusu esengami te.",
     "voir": "Kotala oyo ya kosala sikoyo",
-    "date": "Mokolo ya kosangana",
-    "heure": "Ngonga pene",
     "raison": "Ntina (soki olingi)",
     "raisonAide": "Okoki koleka motuna oyo.",
     "raisons": {
@@ -515,7 +513,6 @@
     "supprimerConfirmer": "Ɛɛ, longola",
     "pasVouluTitre": "Nalingaki kosangana te",
     "rienEnregistre": "Eloko moko te ekomami na lokasa oyo.",
-    "priseTitre": "Contraception ya likama",
     "priseAide": "Soki osili, koma yango awa : bikundoli ya ngonga 2 nyonso ekotelema.",
     "priseFaite": "Nasili",
     "priseNotee": "Ekomami {{date}} na {{heure}}. Bikundoli etelemi."

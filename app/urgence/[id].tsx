@@ -30,17 +30,6 @@ const heureDe = (d: Date) => `${deux(d.getHours())}:${deux(d.getMinutes())}`;
 /** Rafraîchit l'affichage ; le calcul repart toujours de l'heure enregistrée du rapport. */
 const RAFRAICHISSEMENT_MS = 60_000;
 
-function Section({ titre, children, testID }: { titre: string; children: React.ReactNode; testID?: string }) {
-  return (
-    <View className="gap-3" testID={testID}>
-      <View className="px-ecran">
-        <Texte variante="titre-2">{titre}</Texte>
-      </View>
-      {children}
-    </View>
-  );
-}
-
 export default function UrgenceSituation() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -102,10 +91,14 @@ export default function UrgenceSituation() {
       surtitre={t('urgence.rapportDu', { date: libelleDateLong(t, rapport.date), heure: libelleHeure(rapport.heure) })}
       titre={t('urgence.titre')}
     >
-      <View className="gap-8 pt-2">
-        {brouillon ? <Bandeau marge ton="non-valide" testID="bandeau-non-valide" message={t('contenu.nonValideDetail')} /> : null}
+      <View className="pt-2">
+        {brouillon ? (
+          <View className="mb-4">
+            <Bandeau marge ton="non-valide" testID="bandeau-non-valide" message={t('contenu.nonValideDetail')} />
+          </View>
+        ) : null}
 
-        <View className="mx-ecran gap-1 overflow-hidden rounded-carte px-5 py-5" accessibilityLiveRegion="polite">
+        <View className="mx-ecran mb-4 gap-1 overflow-hidden rounded-carte px-5 py-5" accessibilityLiveRegion="polite">
           <Degrade
             arrets={agir ? [{ couleur: 'rose', opacite: 0.75 }, { couleur: 'peche' }] : [{ couleur: 'surface' }]}
             sens="horizontal"
@@ -122,59 +115,69 @@ export default function UrgenceSituation() {
         </View>
 
         {agir || rapport.priseUrgence ? (
+          // Une seule carte « Contraception d'urgence » : quoi faire (tant qu'il est temps), puis noter la prise.
           <CarteReglage
             icone={iconesMetier.contraception}
             fond={rapport.priseUrgence ? 'bg-lilas' : 'bg-peche'}
             ton={rapport.priseUrgence ? 'indigo' : 'terre'}
-            titre={t('urgence.priseTitre')}
-            aide={
-              rapport.priseUrgence
-                ? t('urgence.priseNotee', {
-                    date: libelleDateLong(t, depuisDateLocale(new Date(rapport.priseUrgence))),
-                    heure: heureDe(new Date(rapport.priseUrgence)),
-                  })
-                : t('urgence.priseAide')
-            }
+            titre={t('urgence.sectionContraception')}
             testID="carte-prise"
           >
-            {rapport.priseUrgence ? (
-              <Bouton testID="prise-annuler" variante="discret" libelle={t('commun.annuler')} onPress={() => void noterPrise(null)} />
-            ) : (
-              <Bouton
-                testID="prise-faite"
-                icone={iconesInterface.valide}
-                libelle={t('urgence.priseFaite')}
-                onPress={() => void noterPrise(new Date())}
+            {agir ? (
+              <BlocMedical
+                testID="section-contraception"
+                bandeau={false}
+                marge={false}
+                paragraphes={p(['urgence.agir', 'urgence.pilule', 'urgence.diu', 'urgence.vomissements'])}
               />
-            )}
+            ) : null}
+            <View className={`gap-3 ${agir ? 'border-t border-encre/10 pt-4' : ''}`}>
+              <Texte variante="petit" ton="encre-douce" testID="prise-etat">
+                {rapport.priseUrgence
+                  ? t('urgence.priseNotee', {
+                      date: libelleDateLong(t, depuisDateLocale(new Date(rapport.priseUrgence))),
+                      heure: heureDe(new Date(rapport.priseUrgence)),
+                    })
+                  : t('urgence.priseAide')}
+              </Texte>
+              {rapport.priseUrgence ? (
+                <Bouton testID="prise-annuler" variante="discret" libelle={t('commun.annuler')} onPress={() => void noterPrise(null)} />
+              ) : (
+                <Bouton
+                  testID="prise-faite"
+                  icone={iconesInterface.valide}
+                  libelle={t('urgence.priseFaite')}
+                  onPress={() => void noterPrise(new Date())}
+                />
+              )}
+            </View>
           </CarteReglage>
         ) : null}
 
-        {agir ? (
-          <Section titre={t('urgence.sectionContraception')} testID="section-contraception">
-            <BlocMedical bandeau={false} paragraphes={p(['urgence.agir', 'urgence.pilule', 'urgence.diu', 'urgence.vomissements'])} />
-          </Section>
-        ) : (
-          <Section titre={t('urgence.sectionSoignant')} testID="section-soignant">
-            <BlocMedical bandeau={false} paragraphes={p(['urgence.soignant'])} />
-          </Section>
+        {agir ? null : (
+          <CarteReglage icone={iconesMetier.soin} fond="bg-peche" ton="terre" titre={t('urgence.sectionSoignant')} testID="section-soignant">
+            <BlocMedical bandeau={false} marge={false} paragraphes={p(['urgence.soignant'])} />
+          </CarteReglage>
         )}
 
         {etat === 'agir_et_pep' ? (
-          <Section titre={t('urgence.sectionVih')} testID="section-vih">
-            <BlocMedical bandeau={false} paragraphes={p(['urgence.pep'])} />
-          </Section>
+          <CarteReglage icone={iconesInterface.protege} fond="bg-rose-pale" ton="indigo" titre={t('urgence.sectionVih')} testID="section-vih">
+            <BlocMedical bandeau={false} marge={false} paragraphes={p(['urgence.pep'])} />
+          </CarteReglage>
         ) : null}
 
-        <Section titre={t('urgence.sectionSavoir')}>
-          <BlocMedical bandeau={false} paragraphes={p(['urgence.ist', 'urgence.pasAvortement'])} />
-        </Section>
+        <CarteReglage icone={iconesInterface.info} fond="bg-lilas" ton="indigo" titre={t('urgence.sectionSavoir')} testID="section-savoir">
+          <BlocMedical bandeau={false} marge={false} paragraphes={p(['urgence.ist', 'urgence.pasAvortement'])} />
+        </CarteReglage>
 
-        <Section titre={t('urgence.sectionTest')} testID="section-test">
-          <View className="px-ecran">
-            <Texte variante="corps">{t('urgence.test', { date: libelleDateLong(t, dateTestGrossesse(rapport)) })}</Texte>
-          </View>
-        </Section>
+        <CarteReglage
+          icone={iconesMetier.calendrier}
+          fond="bg-peche"
+          ton="terre"
+          titre={t('urgence.sectionTest')}
+          aide={t('urgence.test', { date: libelleDateLong(t, dateTestGrossesse(rapport)) })}
+          testID="section-test"
+        />
 
         <CarteListe>
           <LigneListe
@@ -186,7 +189,7 @@ export default function UrgenceSituation() {
           />
         </CarteListe>
 
-        <View className="gap-3 px-ecran">
+        <View className="gap-3 px-ecran pt-6">
           {confirmer ? (
             <>
               <Bandeau ton="attention" message={t('urgence.supprimerTexte')} />

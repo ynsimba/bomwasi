@@ -483,8 +483,6 @@
     "titre": "Rapport non protégé",
     "intro": "Indique quand c’était. Rien d’autre n’est demandé.",
     "voir": "Voir quoi faire maintenant",
-    "date": "Date du rapport",
-    "heure": "Heure approximative",
     "raison": "Raison (facultatif)",
     "raisonAide": "Tu peux passer cette question.",
     "raisons": {
@@ -515,7 +513,6 @@
     "supprimerConfirmer": "Oui, supprimer",
     "pasVouluTitre": "Ce rapport n’était pas voulu",
     "rienEnregistre": "Rien n’est enregistré sur cet écran.",
-    "priseTitre": "Contraception d’urgence",
     "priseAide": "Dès que c’est fait, note-le ici : les rappels toutes les 2 heures s’arrêtent.",
     "priseFaite": "C’est fait",
     "priseNotee": "Notée le {{date}} à {{heure}}. Les rappels sont arrêtés."

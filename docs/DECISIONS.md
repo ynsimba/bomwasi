@@ -249,3 +249,12 @@ L'écran Rappels reprend le langage de D58 et D59, sans nouvelle chaîne :
 - **Aperçu** : une `CarteReglage` (pastille pêche). Les notifications d'exemple ont l'allure d'une notification (pastille cloche indigo, ombre douce) et se rejouent en cascade quand leur texte change. L'interrupteur « Masquer aussi le nom Bomwasi », qui modifie justement ce texte, est dans la même carte.
 
 Mouvement réduit : rien ne glisse ni ne se rejoue ; le contenu est affiché directement.
+
+### D61. Écran Méthode au design du Profil
+L'écran Méthode (choisir ou modifier) reprend le langage de D58 à D60, sans nouvelle chaîne :
+- **Méthode** : `CarteReglage` à pastille lilas (comprimé). Les neuf méthodes passent de puces empilées à un `ChoixSegmente` vertical : la pastille indigo glisse d'une méthode à l'autre.
+- **Type de pilule progestative** : carte à pastille rose pâle, qui arrive en glissant quand on choisit la pilule progestative. Même choix vertical ; « Je ne sais pas » y est une option comme les autres (valeur interne `nsp`, enregistrée comme `null`).
+- **Date de début / de pose** : carte à pastille pêche (calendrier) avec le sélecteur de date.
+- **Durée** : carte à pastille rose pâle (horloge). Le compteur arrive en glissant quand la durée est connue ; la case « Je ne connais pas la durée » reste dessous.
+
+Les cartes qui dépendent du type choisi arrivent en glissant. Les identifiants de test et les libellés lus restent les mêmes. Le bouton « Enregistrer » reste fixé en pied d'écran.

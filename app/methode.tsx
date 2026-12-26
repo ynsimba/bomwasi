@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
+import Animated, { FadeInDown, ReduceMotion } from 'react-native-reanimated';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { randomUUID } from 'expo-crypto';
 import { useTranslation } from 'react-i18next';
@@ -14,27 +15,11 @@ import {
 } from '@/domain/types';
 import { methodeCourante } from '@/features/session/selecteurs';
 import { useSession } from '@/features/session/session';
-import { Bandeau, Bouton, Compteur, Ecran, Puce, SelecteurDate, Texte } from '@/ui';
+import { Bandeau, Bouton, CarteReglage, ChoixSegmente, Compteur, Ecran, iconesInterface, iconesMetier, Puce, SelecteurDate } from '@/ui';
 
 /** Injection : durée en mois ; implant et DIU : en années (stockée en mois). */
 function uniteDuree(type: TypeMethode): 'mois' | 'annees' {
   return type === 'injection' ? 'mois' : 'annees';
-}
-
-function Groupe({ titre, aide, children }: { titre: string; aide?: string; children: React.ReactNode }) {
-  return (
-    <View className="gap-3 px-ecran">
-      <View className="gap-1">
-        <Texte variante="corps-fort">{titre}</Texte>
-        {aide ? (
-          <Texte variante="petit" ton="encre-douce">
-            {aide}
-          </Texte>
-        ) : null}
-      </View>
-      {children}
-    </View>
-  );
 }
 
 export default function EcranMethode() {
@@ -96,77 +81,99 @@ export default function EcranMethode() {
       intro={enModification ? undefined : t('methode.intro')}
       pied={<Bouton testID="methode-enregistrer" libelle={t('commun.enregistrer')} onPress={() => void enregistrer()} />}
     >
-      <View className="gap-8 pt-4">
-        <Groupe titre={t('methode.type')}>
-          <View accessibilityRole="radiogroup" className="gap-2">
-            {typesMethode.map((m) => (
-              <Puce
-                key={m}
-                testID={`choix-${m}`}
-                mode="radio"
-                libelle={t(`methodes.${m}`)}
-                selectionnee={type === m}
-                onPress={() => choisirType(m)}
-              />
-            ))}
-          </View>
-        </Groupe>
+      <View className="h-2" />
 
-        {type === 'pilule_progestative' ? (
-          <Groupe titre={t('methode.sousType')} aide={t('methode.sousTypeAide')}>
-            <View accessibilityRole="radiogroup" className="gap-2">
-              {(['classique', 'desogestrel'] as const).map((s) => (
-                <Puce
-                  key={s}
-                  testID={`sous-type-${s}`}
-                  mode="radio"
-                  libelle={t(`contraception.sousTypes.${s}`)}
-                  selectionnee={sousType === s}
-                  onPress={() => setSousType(s)}
+      <CarteReglage icone={iconesMetier.contraception} fond="bg-lilas" ton="indigo" titre={t('methode.type')} testID="methode-section-type">
+        <ChoixSegmente
+          testID="methode-type"
+          sens="colonne"
+          libelle={t('methode.type')}
+          options={typesMethode.map((m) => ({ valeur: m, libelle: t(`methodes.${m}`), testID: `choix-${m}` }))}
+          valeur={type}
+          onChoisir={choisirType}
+        />
+      </CarteReglage>
+
+      {type === 'pilule_progestative' ? (
+        <Animated.View key="sous-type" entering={FadeInDown.duration(320).reduceMotion(ReduceMotion.System)}>
+          <CarteReglage
+            icone={iconesMetier.contraception}
+            fond="bg-rose-pale"
+            ton="terre"
+            titre={t('methode.sousType')}
+            aide={t('methode.sousTypeAide')}
+            testID="methode-section-sous-type"
+          >
+            <ChoixSegmente<SousTypeProgestative | 'nsp'>
+              testID="methode-sous-type"
+              sens="colonne"
+              libelle={t('methode.sousType')}
+              options={[
+                ...(['classique', 'desogestrel'] as const).map((st) => ({
+                  valeur: st,
+                  libelle: t(`contraception.sousTypes.${st}`),
+                  testID: `sous-type-${st}`,
+                })),
+                { valeur: 'nsp' as const, libelle: t('commun.nsp'), testID: 'sous-type-nsp' },
+              ]}
+              valeur={sousType ?? 'nsp'}
+              onChoisir={(v) => setSousType(v === 'nsp' ? null : v)}
+            />
+          </CarteReglage>
+        </Animated.View>
+      ) : null}
+
+      {type !== 'aucune' ? (
+        <Animated.View key="date" entering={FadeInDown.duration(320).reduceMotion(ReduceMotion.System)}>
+          <CarteReglage
+            icone={iconesMetier.calendrier}
+            fond="bg-peche"
+            ton="terre"
+            titre={t(aEcheance ? 'methode.datePose' : 'methode.dateDebut')}
+            testID="methode-section-date"
+          >
+            <SelecteurDate testID="methode-debut" valeur={debut} onChange={setDebut} min={min} max={jour} aujourdhui={jour} />
+          </CarteReglage>
+        </Animated.View>
+      ) : null}
+
+      {aEcheance ? (
+        <Animated.View key="duree" entering={FadeInDown.duration(320).reduceMotion(ReduceMotion.System)}>
+          <CarteReglage
+            icone={iconesInterface.heure}
+            fond="bg-rose-pale"
+            ton="terre"
+            titre={t('methode.duree')}
+            aide={t('methode.dureeAide')}
+            testID="methode-section-duree"
+          >
+            {dureeMois !== null ? (
+              <Animated.View entering={FadeInDown.duration(300).reduceMotion(ReduceMotion.System)}>
+                <Compteur
+                  testID="methode-duree"
+                  libelle={t('methode.duree')}
+                  valeur={Math.max(1, Math.round(dureeMois / pas))}
+                  min={1}
+                  max={12}
+                  format={(v) => t(unite === 'mois' ? 'duree.mois' : 'duree.annees', { count: v })}
+                  onChange={(v) => setDureeMois(v * pas)}
                 />
-              ))}
+              </Animated.View>
+            ) : null}
+            <View className="flex-row">
               <Puce
-                testID="sous-type-nsp"
-                mode="radio"
-                libelle={t('commun.nsp')}
-                selectionnee={sousType === null}
-                onPress={() => setSousType(null)}
+                testID="duree-inconnue"
+                mode="case"
+                libelle={t('methode.dureeInconnue')}
+                selectionnee={dureeMois === null}
+                onPress={() => setDureeMois(dureeMois === null ? pas : null)}
               />
             </View>
-          </Groupe>
-        ) : null}
+          </CarteReglage>
+        </Animated.View>
+      ) : null}
 
-        {type !== 'aucune' ? (
-          <Groupe titre={t(aEcheance ? 'methode.datePose' : 'methode.dateDebut')}>
-            <SelecteurDate testID="methode-debut" valeur={debut} onChange={setDebut} min={min} max={jour} aujourdhui={jour} />
-          </Groupe>
-        ) : null}
-
-        {aEcheance ? (
-          <Groupe titre={t('methode.duree')} aide={t('methode.dureeAide')}>
-            {dureeMois !== null ? (
-              <Compteur
-                testID="methode-duree"
-                libelle={t('methode.duree')}
-                valeur={Math.max(1, Math.round(dureeMois / pas))}
-                min={1}
-                max={12}
-                format={(v) => t(unite === 'mois' ? 'duree.mois' : 'duree.annees', { count: v })}
-                onChange={(v) => setDureeMois(v * pas)}
-              />
-            ) : null}
-            <Puce
-              testID="duree-inconnue"
-              mode="case"
-              libelle={t('methode.dureeInconnue')}
-              selectionnee={dureeMois === null}
-              onPress={() => setDureeMois(dureeMois === null ? pas : null)}
-            />
-          </Groupe>
-        ) : null}
-
-        {erreur ? <Bandeau marge ton="attention" message={t('commun.erreur')} /> : null}
-      </View>
+      {erreur ? <Bandeau marge ton="attention" message={t('commun.erreur')} /> : null}
     </Ecran>
   );
 }

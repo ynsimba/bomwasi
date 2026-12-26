@@ -621,6 +621,8 @@
     "titre": "Comprendre",
     "intro": "Articles courts, disponibles sans connexion.",
     "rechercher": "Rechercher dans les articles",
+    "articles_one": "{{count}} article",
+    "articles_other": "{{count}} articles",
     "aucunTitre": "Aucun article trouvé",
     "aucun": "Aucun article ne contient « {{requete}} ».",
     "effacer": "Effacer la recherche",

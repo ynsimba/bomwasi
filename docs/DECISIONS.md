@@ -294,3 +294,11 @@ L'écran Mes données reprend le langage de D58 à D63, sans nouvelle chaîne :
 - **Effacer** : `CarteReglage` à pastille pêche (corbeille), avec la ligne « Tout effacer ».
 
 L'avertissement avant export (feuille), l'effacement en deux temps, les identifiants de test et les libellés lus ne changent pas.
+
+### D67. Écran Comprendre au design du Profil
+L'écran Comprendre reprend le langage de D58 à D66 :
+- **Recherche** : `CarteReglage` à pastille pêche (loupe). Le titre de la carte nomme le champ, qui masque donc son libellé visible ; le libellé reste lu au lecteur d'écran. `Champ` accepte pour cela `afficherLibelle={false}`, comme `ChoixHeure`.
+- **Articles** : `CarteReglage` à pastille lilas (bibliothèque). Son titre donne le nombre d'articles trouvés (« 3 articles »), mis à jour pendant la recherche : c'est la seule nouvelle chaîne (`comprendre.articles`, brouillon lingala à relire, D7). Les articles sont des lignes pleine largeur avec l'icône livre ouvert.
+- Le bandeau « Non validé » reste entre les deux cartes. Sans résultat, l'état vide remplace la carte des articles.
+
+Les identifiants de test et la recherche locale ne changent pas. Le projet n'a pas de configuration Prettier : `app/rapports/index.tsx`, qu'un formatage par défaut avait passé en guillemets doubles, revient au style du projet (guillemets simples).

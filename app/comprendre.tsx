@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { articleMedical, idsArticles, langueContenu, rechercherArticles } from '@/features/contraception/contenus';
-import { Bandeau, CarteListe, Champ, Ecran, EtatVide, iconesInterface, iconesMetier, LigneListe } from '@/ui';
+import { Bandeau, CarteReglage, Champ, Ecran, EtatVide, iconesInterface, iconesMetier, LigneListe } from '@/ui';
 
 /** Articles courts disponibles hors ligne, avec recherche locale (aucune requête réseau). */
 export default function EcranComprendre() {
@@ -18,43 +18,60 @@ export default function EcranComprendre() {
 
   return (
     <Ecran testID="ecran-comprendre" onRetour={() => router.back()} titre={t('comprendre.titre')} intro={t('comprendre.intro')}>
-      <View className="gap-6 pt-4">
-        <View className="px-ecran">
-          <Champ
-            testID="comprendre-recherche"
-            libelle={t('comprendre.rechercher')}
-            value={requete}
-            onChangeText={setRequete}
-            autoCorrect={false}
-            returnKeyType="search"
-          />
-        </View>
-        {brouillon ? (
+      <View className="h-2" />
+      <CarteReglage icone={iconesInterface.recherche} fond="bg-peche" ton="terre" titre={t('comprendre.rechercher')}>
+        <Champ
+          testID="comprendre-recherche"
+          libelle={t('comprendre.rechercher')}
+          afficherLibelle={false}
+          value={requete}
+          onChangeText={setRequete}
+          autoCorrect={false}
+          returnKeyType="search"
+        />
+      </CarteReglage>
+
+      {brouillon ? (
+        <View className="mb-4">
           <Bandeau marge ton="non-valide" testID="bandeau-non-valide" message={t('contenu.nonValideDetail')} />
-        ) : null}
-        {resultats.length === 0 ? (
-          <EtatVide
-            icone={iconesInterface.recherche}
-            titre={t('comprendre.aucunTitre')}
-            message={t('comprendre.aucun', { requete })}
-            action={{ libelle: t('comprendre.effacer'), onPress: () => setRequete('') }}
-          />
-        ) : (
-          <View accessibilityLiveRegion="polite">
-            <CarteListe>
-            {resultats.map((a) => (
+        </View>
+      ) : null}
+
+      {resultats.length === 0 ? (
+        <EtatVide
+          icone={iconesInterface.recherche}
+          titre={t('comprendre.aucunTitre')}
+          message={t('comprendre.aucun', { requete })}
+          action={{
+            libelle: t('comprendre.effacer'),
+            onPress: () => setRequete(''),
+          }}
+        />
+      ) : (
+        <View accessibilityLiveRegion="polite">
+          <CarteReglage
+            icone={iconesInterface.informations}
+            fond="bg-lilas"
+            ton="indigo"
+            titre={t('comprendre.articles', { count: resultats.length })}
+            testID="carte-articles"
+            lignes={resultats.map((a) => (
               <LigneListe
                 key={a.id}
                 testID={`article-${a.id}`}
                 icone={iconesMetier.comprendre}
                 titre={a.titre.texte}
-                onPress={() => router.push({ pathname: '/article/[id]', params: { id: a.id } })}
+                onPress={() =>
+                  router.push({
+                    pathname: '/article/[id]',
+                    params: { id: a.id },
+                  })
+                }
               />
             ))}
-            </CarteListe>
-          </View>
-        )}
-      </View>
+          />
+        </View>
+      )}
     </Ecran>
   );
 }

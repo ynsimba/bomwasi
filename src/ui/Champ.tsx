@@ -12,10 +12,12 @@ export interface PropsChamp
   libelle: string;
   aide?: string;
   erreur?: string | null;
+  /** `false` quand le titre de la carte nomme déjà le champ ; le libellé reste lu au lecteur d'écran. */
+  afficherLibelle?: boolean;
 }
 
 /** Champ de saisie : rayon 24, ≥ 48 dp, erreur signalée par icône, texte et bordure. */
-export function Champ({ libelle, aide, erreur, onFocus, onBlur, ...reste }: PropsChamp) {
+export function Champ({ libelle, aide, erreur, afficherLibelle = true, onFocus, onBlur, ...reste }: PropsChamp) {
   const { t, i18n } = useTranslation();
   const couleurs = useCouleurs();
   const [actif, setActif] = useState(false);
@@ -29,12 +31,14 @@ export function Champ({ libelle, aide, erreur, onFocus, onBlur, ...reste }: Prop
 
   return (
     <View className="gap-1">
-      <Texte variante="etiquette" nativeID={idLibelle}>
-        {libelle}
-      </Texte>
+      {afficherLibelle ? (
+        <Texte variante="etiquette" nativeID={idLibelle}>
+          {libelle}
+        </Texte>
+      ) : null}
       <TextInput
         accessibilityLabel={libelle}
-        accessibilityLabelledBy={idLibelle}
+        accessibilityLabelledBy={afficherLibelle ? idLibelle : undefined}
         accessibilityHint={erreur ? t('champ.erreur', { message: erreur }) : aide}
         maxFontSizeMultiplier={2}
         placeholderTextColor={couleurs['encre-douce']}

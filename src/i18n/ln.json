@@ -621,6 +621,8 @@
     "titre": "Kososola",
     "intro": "Masolo ya mokuse, ezali ata kozanga internet.",
     "rechercher": "Koluka na masolo",
+    "articles_one": "Lisolo {{count}}",
+    "articles_other": "Masolo {{count}}",
     "aucunTitre": "Lisolo moko te emonani",
     "aucun": "Lisolo moko te ezali na « {{requete}} ».",
     "effacer": "Kolongola boluki",

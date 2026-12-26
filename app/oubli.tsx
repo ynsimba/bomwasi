@@ -16,24 +16,39 @@ import { BlocMedical } from '@/features/contraception/BlocMedical';
 import { seuils, useParagraphesMedicaux, type IdTexteMedical } from '@/features/contraception/contenus';
 import { methodeCourante, plaquetteEnCours } from '@/features/session/selecteurs';
 import { useSession } from '@/features/session/session';
-import { Bandeau, Bouton, Compteur, Ecran, EtatVide, iconesMetier, Puce, Texte } from '@/ui';
+import {
+  Apparition,
+  Bandeau,
+  Bouton,
+  CarteReglage,
+  Compteur,
+  Ecran,
+  EtatVide,
+  iconesInterface,
+  iconesMetier,
+  Puce,
+  type LucideIcon,
+  type NomJeton,
+} from '@/ui';
 
 type OuiNon = 'oui' | 'non' | null;
 type Dose = 'faible' | 'normale' | 'nsp' | null;
 
-function Question({ titre, aide, children }: { titre: string; aide?: string; children: React.ReactNode }) {
+interface PropsQuestion {
+  icone: LucideIcon;
+  fond: string;
+  ton: NomJeton;
+  titre: string;
+  aide?: string;
+  children: React.ReactNode;
+}
+
+/** Une question par carte, avec sa pastille d'icône (D71). */
+function Question({ icone, fond, ton, titre, aide, children }: PropsQuestion) {
   return (
-    <View className="gap-3 px-ecran">
-      <View className="gap-1">
-        <Texte variante="corps-fort">{titre}</Texte>
-        {aide ? (
-          <Texte variante="petit" ton="encre-douce">
-            {aide}
-          </Texte>
-        ) : null}
-      </View>
+    <CarteReglage icone={icone} fond={fond} ton={ton} titre={titre} aide={aide}>
       {children}
-    </View>
+    </CarteReglage>
   );
 }
 
@@ -128,12 +143,13 @@ export default function EcranOubli() {
       titre={t('oubli.titre')}
       intro={t('oubli.intro')}
     >
-      <View className="gap-8 pt-4">
+      <View className="pt-2">
         {combinee ? (
           <>
-            <Question titre={t('oubli.combien')}>
+            <Question icone={iconesMetier.contraception} fond="bg-lilas" ton="indigo" titre={t('oubli.combien')}>
               <Compteur
                 testID="oubli-nombre"
+                afficherLibelle={false}
                 libelle={t('oubli.combien')}
                 valeur={nombre}
                 min={1}
@@ -145,9 +161,10 @@ export default function EcranOubli() {
                 }}
               />
             </Question>
-            <Question titre={t('oubli.position')} aide={t('oubli.positionAide')}>
+            <Question icone={iconesMetier.calendrier} fond="bg-peche" ton="terre" titre={t('oubli.position')} aide={t('oubli.positionAide')}>
               <Compteur
                 testID="oubli-position"
+                afficherLibelle={false}
                 libelle={t('oubli.position')}
                 valeur={position}
                 min={1}
@@ -159,7 +176,7 @@ export default function EcranOubli() {
                 }}
               />
             </Question>
-            <Question titre={t('oubli.dose')} aide={t('oubli.doseAide')}>
+            <Question icone={iconesInterface.info} fond="bg-rose-pale" ton="indigo" titre={t('oubli.dose')} aide={t('oubli.doseAide')}>
               <View accessibilityRole="radiogroup" className="gap-2">
                 {(['faible', 'normale', 'nsp'] as const).map((d) => (
                   <Puce
@@ -179,11 +196,15 @@ export default function EcranOubli() {
           </>
         ) : (
           <Question
+            icone={iconesInterface.heure}
+            fond="bg-lilas"
+            ton="indigo"
             titre={t('oubli.retard')}
             aide={t('oubli.retardAide', { heures: seuilRetardProgestative(params.progestative, sousType) })}
           >
             <Compteur
               testID="oubli-heures"
+              afficherLibelle={false}
               libelle={t('oubli.retard')}
               valeur={heures}
               min={1}
@@ -197,7 +218,7 @@ export default function EcranOubli() {
           </Question>
         )}
 
-        <Question titre={t('oubli.rapport', { jours: joursRapport })}>
+        <Question icone={iconesInterface.partenaire} fond="bg-peche" ton="terre" titre={t('oubli.rapport', { jours: joursRapport })}>
           <ChoixOuiNon
             testID="oubli-rapport"
             valeur={rapport}
@@ -208,29 +229,28 @@ export default function EcranOubli() {
           />
         </Question>
 
-        <View className="px-ecran">
+        <View className="mb-4 px-ecran">
           <Bouton testID="oubli-calculer" libelle={t('oubli.voir')} desactive={!complet} onPress={calculer} />
         </View>
 
         {conduite ? (
-          <View className="gap-4" testID="oubli-conduite" accessibilityLiveRegion="polite">
-            <View className="px-ecran">
-              <Texte variante="titre-3">{t('oubli.conduite')}</Texte>
+          <Apparition>
+            <View testID="oubli-conduite" accessibilityLiveRegion="polite">
+              <CarteReglage icone={iconesInterface.valide} fond="bg-lilas" ton="indigo" titre={t('oubli.conduite')}>
+                <BlocMedical marge={false} paragraphes={idsResultat.map((id) => paragraphe(id, variables(id)))} />
+                {conduite.envisagerUrgence ? (
+                  <Bouton
+                    testID="oubli-vers-urgence"
+                    variante="secondaire"
+                    icone={iconesMetier.urgence}
+                    libelle={t('oubli.versUrgence')}
+                    onPress={() => router.push('/urgence')}
+                  />
+                ) : null}
+              </CarteReglage>
+              <Bandeau marge ton="info" message={t('oubli.soignant')} />
             </View>
-            <BlocMedical paragraphes={idsResultat.map((id) => paragraphe(id, variables(id)))} />
-            {conduite.envisagerUrgence ? (
-              <View className="px-ecran">
-                <Bouton
-                  testID="oubli-vers-urgence"
-                  variante="secondaire"
-                  icone={iconesMetier.urgence}
-                  libelle={t('oubli.versUrgence')}
-                  onPress={() => router.push('/urgence')}
-                />
-              </View>
-            ) : null}
-            <Bandeau marge ton="info" message={t('oubli.soignant')} />
-          </View>
+          </Apparition>
         ) : null}
       </View>
     </Ecran>

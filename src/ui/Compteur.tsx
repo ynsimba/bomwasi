@@ -17,11 +17,24 @@ export interface PropsCompteur {
   /** Texte affiché et lu pour la valeur. */
   format: (valeur: number) => string;
   desactive?: boolean;
+  /** `false` quand le titre de la carte pose déjà la question ; le libellé reste lu au lecteur d'écran. */
+  afficherLibelle?: boolean;
   testID?: string;
 }
 
 /** Valeur entière ajustable, utilisable au lecteur d'écran (gestes haut / bas). */
-export function Compteur({ libelle, aide, valeur, min, max, onChange, format, desactive = false, testID }: PropsCompteur) {
+export function Compteur({
+  libelle,
+  aide,
+  valeur,
+  min,
+  max,
+  onChange,
+  format,
+  desactive = false,
+  afficherLibelle = true,
+  testID,
+}: PropsCompteur) {
   const { t } = useTranslation();
   const changer = (v: number) => onChange(Math.min(max, Math.max(min, v)));
   // Sens du dernier changement : la valeur monte quand elle augmente, descend quand elle diminue.
@@ -30,7 +43,7 @@ export function Compteur({ libelle, aide, valeur, min, max, onChange, format, de
   const sens = suivi.valeur === valeur ? suivi.sens : 0;
   return (
     <View className="gap-2" testID={testID}>
-      <Texte variante="etiquette">{libelle}</Texte>
+      {afficherLibelle ? <Texte variante="etiquette">{libelle}</Texte> : null}
       {aide ? (
         <Texte variante="petit" ton="encre-douce">
           {aide}

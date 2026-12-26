@@ -324,3 +324,10 @@ La saisie (« Rapport non protégé ») et la situation d'un rapport reprennent 
 - **Situation** : la carte en dégradé (temps écoulé et restant) reste le point fort. La carte de prise et le bloc « Contraception d'urgence » formaient deux cartes au même titre et à la même icône ; elles deviennent une seule carte, avec quoi faire puis, sous un filet, l'état de la prise et « C'est fait » / « Annuler ». `urgence.priseTitre` est retiré. « Délai dépassé » (soin, pêche), « Prévention du VIH » (bouclier, rose pâle), « À savoir » (info, lilas) et « Test de grossesse » (calendrier, pêche, texte en aide) deviennent des `CarteReglage`. `BlocMedical` accepte `marge={false}` pour se placer dans une carte.
 
 L'écran « Ce rapport n'était pas voulu » reste sobre et inchangé (SPEC §7, point 7). Les identifiants de test sont conservés (`section-contraception` est désormais le bloc médical dans la carte de prise).
+
+### D71. Écran « J'ai oublié une pilule » au design du Profil
+L'écran Oubli reprend le langage de D58 à D70, sans nouvelle chaîne :
+- **Une question par carte** (`CarteReglage`) : nombre de comprimés oubliés (comprimé, lilas), numéro du premier oublié (calendrier, pêche), dosage d'estrogène (info, rose pâle), ou retard en heures pour la pilule progestative (horloge, lilas), puis rapport récent (partenaire, pêche). La question est le titre de la carte et son aide passe dessous. Les compteurs masquent leur libellé, qui répétait la question ; il reste lu au lecteur d'écran. `Compteur` accepte pour cela `afficherLibelle={false}`, comme `ChoixHeure` et `Champ`.
+- **Ce qu'il faut faire** : le résultat arrive en fondu dans une carte à pastille lilas (coche), avec le texte médical (`BlocMedical marge={false}`, bandeau « Non validé » compris) et, si besoin, le bouton vers le parcours d'urgence. Le conseil « demande en pharmacie » reste en bandeau sous la carte.
+
+Le calcul, les identifiants de test et l'état vide (« Aucune pilule notée ») ne changent pas.

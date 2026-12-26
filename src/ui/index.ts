@@ -29,3 +29,4 @@ export { usePression } from './Pression';
 export { aria, CoucheEtats, Decalage, focusClavier, useEtats, type Etats } from './Etats';
 export { Cloche } from './Cloche';
 export { BoutonIcone } from './BoutonIcone';
+export { ChoixSegmente, type OptionSegment } from './ChoixSegmente';

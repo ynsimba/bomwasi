@@ -7,6 +7,7 @@ import {
   Bandeau,
   Bouton,
   Champ,
+  ChoixSegmente,
   ClavierPin,
   EtatVide,
   Feuille,
@@ -150,6 +151,31 @@ describe('aria (web)', () => {
   it('sur iOS et Android, les attributs ARIA se fondent dans l’état accessible de la puce', async () => {
     await render(<Puce testID="p" libelle="Je ne sais pas" selectionnee onPress={() => undefined} />);
     expect(screen.getByTestId('p').props.accessibilityState).toMatchObject({ checked: true });
+  });
+});
+
+describe('ChoixSegmente', () => {
+  it('groupe radio : l’option choisie est cochée, un appui en choisit une autre', async () => {
+    const choisir = jest.fn();
+    await render(
+      <ChoixSegmente
+        testID="s"
+        libelle="Thème"
+        valeur="clair"
+        onChoisir={choisir}
+        options={[
+          { valeur: 'clair', libelle: 'Clair', icone: iconesMetier.calendrier, testID: 's-clair' },
+          { valeur: 'sombre', libelle: 'Sombre', visuel: () => <Texte>Aa</Texte>, testID: 's-sombre' },
+        ]}
+      />,
+    );
+    expect(screen.getByTestId('s').props.accessibilityRole).toBe('radiogroup');
+    expect(screen.getByRole('radio', { name: 'Clair' }).props.accessibilityState).toMatchObject({ checked: true });
+    expect(screen.getByRole('radio', { name: 'Sombre' }).props.accessibilityState).toMatchObject({ checked: false });
+    expect(screen.getByText('Aa')).toBeTruthy();
+    expect(screen.getByTestId('s-pastille')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('s-sombre'));
+    expect(choisir).toHaveBeenCalledWith('sombre');
   });
 });
 

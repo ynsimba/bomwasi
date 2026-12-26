@@ -220,3 +220,15 @@ Mouvement réduit : la pastille change de côté en 120 ms, sans ressort ni déf
 
 ### D57. État coché transmis au navigateur
 `react-native-web` ne traduit pas `accessibilityState` : sur le web, un lecteur d'écran ne savait pas qu'une puce, une option de liste, un comprimé ou un interrupteur était coché, ni qu'un comprimé futur était désactivé. Une fonction commune, `aria()` (`src/ui/Etats.tsx`), produit les attributs `aria-checked`, `aria-selected`, `aria-disabled` et `aria-expanded` à partir du même état. Elle est étalée sur le `Pressable` à côté d'`accessibilityState`, qui reste la source pour iOS et Android (React Native y fond les attributs ARIA dans l'état accessible). Elle est appliquée aux puces, aux options des listes déroulantes, aux comprimés et aux interrupteurs.
+
+### D58. Profil modernisé : cartes, choix segmentés, aperçu vivant
+L'écran Profil passe d'une liste de puces à des cartes de réglage, qui entrent en cascade avec l'écran. Chacune a une pastille d'icône colorée qui surgit avec un ressort, un titre et une aide.
+- **Durées de référence** : la carte compte deux blocs séparés par un filet. Quand la durée est connue, le compteur arrive en glissant ; « Je ne sais pas » le remplace par le seul libellé. Dans tout compteur, la valeur monte quand elle augmente et descend quand elle diminue.
+- **Langue, thème, taille du texte** : nouveau composant `ChoixSegmente`, un groupe radio en segments.
+  - Une pastille indigo glisse avec un ressort sous l'option choisie. Seule sa position est animée (transform) ; sa taille suit le segment.
+  - L'option choisie passe en texte clair et son icône rebondit.
+  - Chaque segment a les états communs (D50).
+  - Le thème montre téléphone / soleil / lune ; la taille montre « Aa » à trois tailles, pour voir l'écart avant de choisir.
+- **Aperçu de la taille** : la phrase est posée dans un encart et se rejoue en fondu à chaque changement.
+
+Mouvement réduit : la pastille saute, rien ne rebondit ni ne glisse. Les identifiants de test et les libellés lus restent les mêmes ; seule la clé `profil.exempleTaille` (« Aa ») est ajoutée.

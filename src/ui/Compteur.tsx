@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { Apparition } from './Apparition';
 import { BoutonIcone } from './BoutonIcone';
 import { iconesInterface } from './icons';
 import { Texte } from './Texte';
@@ -22,6 +24,10 @@ export interface PropsCompteur {
 export function Compteur({ libelle, aide, valeur, min, max, onChange, format, desactive = false, testID }: PropsCompteur) {
   const { t } = useTranslation();
   const changer = (v: number) => onChange(Math.min(max, Math.max(min, v)));
+  // Sens du dernier changement : la valeur monte quand elle augmente, descend quand elle diminue.
+  const [suivi, setSuivi] = useState({ valeur, sens: 0 });
+  if (suivi.valeur !== valeur) setSuivi({ valeur, sens: valeur > suivi.valeur ? 1 : -1 });
+  const sens = suivi.valeur === valeur ? suivi.sens : 0;
   return (
     <View className="gap-2" testID={testID}>
       <Texte variante="etiquette">{libelle}</Texte>
@@ -54,7 +60,9 @@ export function Compteur({ libelle, aide, valeur, min, max, onChange, format, de
           }}
           className="min-w-28 items-center"
         >
-          <Texte variante="titre-3">{format(valeur)}</Texte>
+          <Apparition key={valeur} depuis={{ y: 10 * sens }} duree={220}>
+            <Texte variante="titre-3">{format(valeur)}</Texte>
+          </Apparition>
         </View>
         <BoutonIcone
           testID={testID ? `${testID}-plus` : undefined}

@@ -3,6 +3,7 @@
  * L'existence de chaque nom dans la version installée est vérifiée par test.
  */
 import {
+  ALargeSmall,
   ArrowLeft,
   ArrowUpRight,
   Bell,
@@ -21,12 +22,17 @@ import {
   Fingerprint,
   HeartHandshake,
   Info,
+  Languages,
   Lock,
   Minus,
+  Moon,
   Pencil,
   Pill,
   Plus,
   Search,
+  Smartphone,
+  Sun,
+  SunMoon,
   Sunrise,
   Clock,
   Timer,
@@ -77,4 +83,10 @@ export const iconesInterface = {
   deroulant: ChevronDown,
   humeur: FaceSlightlySmiling,
   tendances: Sunrise,
+  langue: Languages,
+  theme: SunMoon,
+  themeTelephone: Smartphone,
+  themeClair: Sun,
+  themeSombre: Moon,
+  tailleTexte: ALargeSmall,
 } as const satisfies Record<string, LucideIcon>;

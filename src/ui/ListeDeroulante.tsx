@@ -15,7 +15,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Icone } from './Icone';
 import { iconesInterface } from './icons';
-import { CoucheEtats, Decalage, useEtats } from './Etats';
+import { aria, CoucheEtats, Decalage, useEtats } from './Etats';
 import { Texte } from './Texte';
 
 export interface OptionListe {
@@ -49,6 +49,7 @@ function LigneOption({ option, choisie, multiple, onPress }: { option: OptionLis
         accessibilityRole={multiple ? 'checkbox' : 'radio'}
         accessibilityLabel={option.libelle}
         accessibilityState={{ checked: choisie }}
+        {...aria({ checked: choisie })}
         onPress={onPress}
         {...etats.gestes}
         className="min-h-12 flex-row items-center gap-3 px-5 py-3"

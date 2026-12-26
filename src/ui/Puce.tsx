@@ -3,7 +3,7 @@ import Animated, { ReduceMotion, ZoomIn } from 'react-native-reanimated';
 
 import { Icone } from './Icone';
 import { iconesInterface } from './icons';
-import { CoucheEtats, useEtats } from './Etats';
+import { aria, CoucheEtats, useEtats } from './Etats';
 import { Texte } from './Texte';
 
 export interface PropsPuce {
@@ -29,6 +29,7 @@ export function Puce({ libelle, selectionnee, onPress, mode = 'case', testID }: 
       accessibilityRole={mode === 'radio' ? 'radio' : 'checkbox'}
       accessibilityLabel={libelle}
       accessibilityState={{ checked: selectionnee }}
+      {...aria({ checked: selectionnee })}
       onPress={onPress}
       className={`min-h-12 flex-row items-center gap-2 rounded-bouton border px-4 py-2 ${
         selectionnee ? 'border-indigo bg-indigo' : 'border-encre/15 bg-surface'

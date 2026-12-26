@@ -217,3 +217,6 @@ L'interrupteur natif (`Switch`) est remplacé par un interrupteur dessiné. Le n
 - En basculant, la pastille glisse avec un ressort et le fond indigo apparaît en fondu par-dessus la piste grise. La position de la pastille porte l'état, pas la seule couleur.
 
 Mouvement réduit : la pastille change de côté en 120 ms, sans ressort ni déformation. Les tests basculent maintenant par un appui sur la ligne.
+
+### D57. État coché transmis au navigateur
+`react-native-web` ne traduit pas `accessibilityState` : sur le web, un lecteur d'écran ne savait pas qu'une puce, une option de liste, un comprimé ou un interrupteur était coché, ni qu'un comprimé futur était désactivé. Une fonction commune, `aria()` (`src/ui/Etats.tsx`), produit les attributs `aria-checked`, `aria-selected`, `aria-disabled` et `aria-expanded` à partir du même état. Elle est étalée sur le `Pressable` à côté d'`accessibilityState`, qui reste la source pour iOS et Android (React Native y fond les attributs ARIA dans l'état accessible). Elle est appliquée aux puces, aux options des listes déroulantes, aux comprimés et aux interrupteurs.

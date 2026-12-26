@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Pressable, View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 
-import { CoucheEtats, useEtats } from './Etats';
+import { aria, CoucheEtats, useEtats } from './Etats';
 import { ombres } from './jetons';
 import { Texte } from './Texte';
 import { useCouleurs } from './theme';
@@ -63,9 +63,7 @@ export function Interrupteur({ libelle, aide, valeur, onChange, desactive = fals
         accessibilityLabel={libelle}
         accessibilityHint={aide}
         accessibilityState={{ checked: valeur, disabled: desactive }}
-        // react-native-web ne traduit pas accessibilityState : état lu au lecteur d'écran du navigateur.
-        aria-checked={valeur}
-        aria-disabled={desactive}
+        {...aria({ checked: valeur, disabled: desactive })}
         disabled={desactive}
         onPress={() => onChange(!valeur)}
         {...(desactive ? {} : etats.gestes)}

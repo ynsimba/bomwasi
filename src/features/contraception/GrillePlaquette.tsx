@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { ajouterJours, type DateCivile } from '@/domain/dates';
 import { estComprimeActif, estPris, nombreComprimes, positionDuJour } from '@/domain/pilule';
 import type { Plaquette, Prise } from '@/domain/types';
-import { Bouton, CoucheEtats, Decalage, Icone, iconesInterface, libelleJourSemaine, Texte, useEtats } from '@/ui';
+import { aria, Bouton, CoucheEtats, Decalage, Icone, iconesInterface, libelleJourSemaine, Texte, useEtats } from '@/ui';
 
 export interface PropsGrillePlaquette {
   plaquette: Plaquette;
@@ -71,6 +71,7 @@ function Comprime({ position, etat, actif, libelle, onPress }: PropsComprime) {
         accessibilityRole="checkbox"
         accessibilityLabel={libelle}
         accessibilityState={{ checked: pris, disabled: futur }}
+        {...aria({ checked: pris, disabled: futur })}
         disabled={futur}
         onPress={onPress}
         {...(futur ? {} : etats.gestes)}

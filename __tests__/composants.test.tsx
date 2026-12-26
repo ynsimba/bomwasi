@@ -3,6 +3,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import i18n from '@/i18n';
 import {
+  aria,
   Bandeau,
   Bouton,
   Champ,
@@ -136,6 +137,19 @@ describe('ClavierPin', () => {
   it('en erreur, les points vides passent en terre', async () => {
     await render(<ClavierPin onComplet={jest.fn()} erreur="Code incorrect." />);
     expect(screen.getByTestId('pin-point-3')).toHaveStyle({ borderColor: jetons.clair.terre });
+  });
+});
+
+describe('aria (web)', () => {
+  it('traduit l’état accessible en attributs ARIA, sans clé superflue', () => {
+    expect(aria({ checked: true, disabled: false })).toEqual({ 'aria-checked': true, 'aria-disabled': false });
+    expect(aria({ selected: true, expanded: false })).toEqual({ 'aria-selected': true, 'aria-expanded': false });
+    expect(aria({})).toEqual({});
+  });
+
+  it('sur iOS et Android, les attributs ARIA se fondent dans l’état accessible de la puce', async () => {
+    await render(<Puce testID="p" libelle="Je ne sais pas" selectionnee onPress={() => undefined} />);
+    expect(screen.getByTestId('p').props.accessibilityState).toMatchObject({ checked: true });
   });
 });
 

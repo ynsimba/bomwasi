@@ -25,6 +25,28 @@ export function focusClavier(e: NativeSyntheticEvent<TargetedEvent>): boolean {
   return cible.matches?.(':focus-visible') ?? true;
 }
 
+export interface EtatAccessible {
+  checked?: boolean;
+  selected?: boolean;
+  disabled?: boolean;
+  expanded?: boolean;
+}
+
+/**
+ * Attributs ARIA équivalents à `accessibilityState` (D57) : react-native-web
+ * ne traduit pas `accessibilityState`, un lecteur d'écran du navigateur ne
+ * saurait donc pas qu'une puce est cochée. À étaler sur le `Pressable`, à
+ * côté d'`accessibilityState` qui reste la source pour iOS et Android.
+ */
+export function aria(etat: EtatAccessible) {
+  return {
+    ...(etat.checked !== undefined ? { 'aria-checked': etat.checked } : null),
+    ...(etat.selected !== undefined ? { 'aria-selected': etat.selected } : null),
+    ...(etat.disabled !== undefined ? { 'aria-disabled': etat.disabled } : null),
+    ...(etat.expanded !== undefined ? { 'aria-expanded': etat.expanded } : null),
+  };
+}
+
 export interface OptionsEtats {
   /** Échelle à l'appui. */
   echelle?: number;

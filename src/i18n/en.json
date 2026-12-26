@@ -57,7 +57,7 @@
     "progression": "{{n}} of {{total}} digits entered",
     "effacer": "Delete the last digit",
     "effacerAide": "Long press to delete everything",
-    "biometrie": "Use fingerprint or face"
+    "biometrie": "Use {{nom}}"
   },
   "date": {
     "moisPrecedent": "Previous month",
@@ -205,7 +205,7 @@
       "confirmer": "Enter it once more",
       "different": "The two codes don’t match. Start again.",
       "avertissement": "Remember this code: if you forget it, the only solution is to delete everything.",
-      "biometrieTitre": "Also unlock with fingerprint or face?",
+      "biometrieTitre": "Also unlock with {{nom}}?",
       "biometrieAide": "Your code will always work too.",
       "activer": "Turn on",
       "plusTard": "Not now",
@@ -625,7 +625,7 @@
     "codeIncorrect": "Incorrect code.",
     "codeCree": "Code created.",
     "codeChange": "Code changed.",
-    "biometrie": "Unlock with fingerprint or face",
+    "biometrie": "Unlock with {{nom}}",
     "biometrieAide": "The code is still asked for if recognition fails.",
     "biometriePrompt": "Confirm to turn on biometric unlock",
     "oubliAvertissement": "A forgotten code cannot be recovered: you will have to delete everything.",
@@ -774,5 +774,12 @@
     "supprimerTexte": "This measurement will be deleted from the history.",
     "supprimerConfirmer": "Yes, delete",
     "enregistree": "Measurement saved."
+  },
+  "biometrie": {
+    "faceId": "Face ID",
+    "touchId": "Touch ID",
+    "empreinte": "your fingerprint",
+    "visage": "face recognition",
+    "autre": "fingerprint or face"
   }
 }

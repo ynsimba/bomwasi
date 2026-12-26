@@ -25,6 +25,10 @@ export interface PropsClavierPin {
   erreur?: string | null;
   /** Affiche la touche biométrie si fourni. */
   onBiometrie?: () => void;
+  /** Nom lu par le lecteur d'écran (« Utiliser Face ID »…). */
+  libelleBiometrie?: string;
+  /** Icône de visage (Face ID, reconnaissance faciale) au lieu de l'empreinte. */
+  visageBiometrie?: boolean;
   desactive?: boolean;
 }
 
@@ -119,7 +123,16 @@ function Point({ index, etat, erreur }: { index: number; etat: EtatPoint; erreur
  * Clavier numérique pour un code à 6 chiffres. Les chiffres ne sont gardés
  * qu'en mémoire le temps de la saisie, jamais journalisés.
  */
-export function ClavierPin({ onComplet, longueur = 6, titre, erreur, onBiometrie, desactive = false }: PropsClavierPin) {
+export function ClavierPin({
+  onComplet,
+  longueur = 6,
+  titre,
+  erreur,
+  onBiometrie,
+  libelleBiometrie,
+  visageBiometrie = false,
+  desactive = false,
+}: PropsClavierPin) {
   const { t } = useTranslation();
   const chiffres = useRef('');
   const [compte, setCompte] = useState(0);
@@ -208,8 +221,13 @@ export function ClavierPin({ onComplet, longueur = 6, titre, erreur, onBiometrie
         ))}
         <View className="flex-row gap-4">
           {onBiometrie ? (
-            <Touche libelle={t('pin.biometrie')} desactive={desactive} onPress={onBiometrie}>
-              <Icone icone={iconesInterface.biometrie} ton="indigo" />
+            <Touche
+              testID="pin-biometrie"
+              libelle={libelleBiometrie ?? t('pin.biometrie', { nom: t('biometrie.autre') })}
+              desactive={desactive}
+              onPress={onBiometrie}
+            >
+              <Icone icone={visageBiometrie ? iconesInterface.biometrieVisage : iconesInterface.biometrie} ton="indigo" />
             </Touche>
           ) : (
             <View className="h-16 w-20" />

@@ -57,7 +57,7 @@
     "progression": "{{n}} chiffres saisis sur {{total}}",
     "effacer": "Effacer le dernier chiffre",
     "effacerAide": "Appui long pour tout effacer",
-    "biometrie": "Utiliser l'empreinte ou le visage"
+    "biometrie": "Utiliser {{nom}}"
   },
   "date": {
     "moisPrecedent": "Mois précédent",
@@ -205,7 +205,7 @@
       "confirmer": "Saisis-le encore une fois",
       "different": "Les deux codes ne correspondent pas. Recommence.",
       "avertissement": "Retiens bien ce code : s’il est oublié, la seule solution est de tout effacer.",
-      "biometrieTitre": "Déverrouiller aussi avec l’empreinte ou le visage ?",
+      "biometrieTitre": "Déverrouiller aussi avec {{nom}} ?",
       "biometrieAide": "Ton code restera toujours utilisable.",
       "activer": "Activer",
       "plusTard": "Pas maintenant",
@@ -625,7 +625,7 @@
     "codeIncorrect": "Code incorrect.",
     "codeCree": "Code créé.",
     "codeChange": "Code changé.",
-    "biometrie": "Déverrouiller avec l’empreinte ou le visage",
+    "biometrie": "Déverrouiller avec {{nom}}",
     "biometrieAide": "Le code reste demandé si la reconnaissance échoue.",
     "biometriePrompt": "Confirme pour activer le déverrouillage biométrique",
     "oubliAvertissement": "Un code oublié ne peut pas être récupéré : il faudra tout effacer.",
@@ -774,5 +774,12 @@
     "supprimerTexte": "Cette mesure sera supprimée de l’historique.",
     "supprimerConfirmer": "Oui, supprimer",
     "enregistree": "Mesure enregistrée."
+  },
+  "biometrie": {
+    "faceId": "Face ID",
+    "touchId": "Touch ID",
+    "empreinte": "l’empreinte digitale",
+    "visage": "la reconnaissance du visage",
+    "autre": "l’empreinte ou le visage"
   }
 }

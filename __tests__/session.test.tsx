@@ -1,11 +1,13 @@
 import { randomBytes } from 'node:crypto';
 import { act, fireEvent, screen } from '@testing-library/react-native';
+import { AppState, type AppStateStatus } from 'react-native';
 
 import { ErreurBaseIllisible, type Base } from '@/data/base';
 import { creerCoffreMemoire } from '@/data/coffre-type';
 import { DepotMemoire } from '@/data/depot-memoire';
 import { ErreurVersionBase } from '@/data/migrations';
 import { ouvrirBase } from '@/data/ouvrir';
+import { authentifier, typeBiometrie } from '@/features/confidentialite/biometrie';
 import { definirPin } from '@/features/confidentialite/pin';
 import { libelleAttente, Verrou } from '@/features/confidentialite/Verrou';
 import { bornesAnnee, brouillonInitial, nettoyerPseudo, terminerDemarrage } from '@/features/session/demarrage';
@@ -19,6 +21,8 @@ import { rendre } from './outils/rendu';
 jest.mock('@/data/ouvrir', () => ({ ouvrirBase: jest.fn(), effacerBase: jest.fn() }));
 jest.mock('@/features/confidentialite/biometrie', () => ({
   biometrieDisponible: jest.fn(async () => false),
+  typeBiometrie: jest.fn(async () => null),
+  estVisage: (t: string | null) => t === 'faceId' || t === 'visage',
   authentifier: jest.fn(async () => false),
 }));
 
@@ -236,6 +240,108 @@ describe('écran de verrouillage', () => {
     expect(screen.getByText('Code oublié')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('effacement-etape1'));
     expect(screen.getByText('Effacer toutes les données ?')).toBeTruthy();
+  });
+
+  describe('biométrie (D79)', () => {
+    const auth = authentifier as jest.Mock;
+    const type = typeBiometrie as jest.Mock;
+    let ecouteurs: ((e: AppStateStatus) => void)[] = [];
+
+    beforeEach(() => {
+      ecouteurs = [];
+      jest.spyOn(AppState, 'addEventListener').mockImplementation((_e, f) => {
+        ecouteurs.push(f as (e: AppStateStatus) => void);
+        return { remove: () => (ecouteurs = ecouteurs.filter((g) => g !== f)) };
+      });
+      auth.mockReset();
+      type.mockReset();
+    });
+    afterEach(() => jest.restoreAllMocks());
+
+    const changer = async (etat: AppStateStatus) => {
+      await act(async () => {
+        ecouteurs.forEach((f) => f(etat));
+        await new Promise((r) => setTimeout(r, 10));
+      });
+    };
+
+    it('Face ID demandé à l’affichage ; touche nommée pour le lecteur d’écran', async () => {
+      type.mockResolvedValue('faceId');
+      auth.mockResolvedValue(true);
+      const base = await preparer();
+      await base.depot.modifierReglages({ biometrie: true });
+      await useSession.getState().recharger();
+      useSession.getState().verrouiller();
+      await rendre(<Verrou />);
+      await changer('active');
+      expect(auth).toHaveBeenCalledTimes(1);
+      expect(auth).toHaveBeenCalledWith('Déverrouiller Bomwasi', 'Annuler');
+      expect(useSession.getState().verrouille).toBe(false);
+    });
+
+    it('annulée puis retour dans l’application : redemandée ; la fenêtre Face ID (« inactive ») ne relance rien', async () => {
+      type.mockResolvedValue('touchId');
+      auth.mockResolvedValue(false);
+      const base = await preparer();
+      await base.depot.modifierReglages({ biometrie: true });
+      await useSession.getState().recharger();
+      useSession.getState().verrouiller();
+      await rendre(<Verrou />);
+      await changer('inactive');
+      expect(auth).toHaveBeenCalledTimes(1);
+      expect(screen.getByLabelText('Utiliser Touch ID')).toBeTruthy();
+      await changer('active');
+      expect(auth).toHaveBeenCalledTimes(1);
+      await changer('background');
+      auth.mockResolvedValue(true);
+      await changer('active');
+      expect(auth).toHaveBeenCalledTimes(2);
+      expect(useSession.getState().verrouille).toBe(false);
+    });
+
+    it('la touche relance la demande ; le code reste utilisable', async () => {
+      type.mockResolvedValue('empreinte');
+      auth.mockResolvedValue(false);
+      const base = await preparer();
+      await base.depot.modifierReglages({ biometrie: true });
+      await useSession.getState().recharger();
+      useSession.getState().verrouiller();
+      await rendre(<Verrou />);
+      await changer('active');
+      await fireEvent.press(screen.getByLabelText('Utiliser l’empreinte digitale'));
+      expect(auth).toHaveBeenCalledTimes(2);
+      await saisir('135790');
+      await act(async () => {
+        await new Promise((r) => setTimeout(r, 50));
+      });
+      expect(useSession.getState().verrouille).toBe(false);
+    });
+
+    it('désactivée ou absente de l’appareil : ni demande ni touche', async () => {
+      type.mockResolvedValue(null);
+      const base = await preparer();
+      await base.depot.modifierReglages({ biometrie: true });
+      await useSession.getState().recharger();
+      useSession.getState().verrouiller();
+      await rendre(<Verrou />);
+      await changer('active');
+      expect(auth).not.toHaveBeenCalled();
+      expect(screen.queryByTestId('pin-biometrie')).toBeNull();
+    });
+  });
+
+  it('nom de la biométrie selon l’appareil', () => {
+    const reel = jest.requireActual<typeof import('@/features/confidentialite/biometrie')>('@/features/confidentialite/biometrie');
+    const [EMPREINTE, VISAGE, IRIS] = [1, 2, 3] as const;
+    expect(reel.choisirTypeBiometrie('ios', [VISAGE])).toBe('faceId');
+    expect(reel.choisirTypeBiometrie('ios', [EMPREINTE])).toBe('touchId');
+    expect(reel.choisirTypeBiometrie('ios', [])).toBe('autre');
+    expect(reel.choisirTypeBiometrie('android', [EMPREINTE])).toBe('empreinte');
+    expect(reel.choisirTypeBiometrie('android', [VISAGE])).toBe('visage');
+    expect(reel.choisirTypeBiometrie('android', [EMPREINTE, VISAGE])).toBe('autre');
+    expect(reel.choisirTypeBiometrie('android', [IRIS])).toBe('autre');
+    expect(reel.estVisage('faceId')).toBe(true);
+    expect(reel.estVisage('empreinte')).toBe(false);
   });
 
   it('durée d’attente lisible', () => {

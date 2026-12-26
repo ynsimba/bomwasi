@@ -42,6 +42,8 @@ jest.mock('@/features/donnees/partage', () => ({
 }));
 jest.mock('@/features/confidentialite/biometrie', () => ({
   biometrieDisponible: jest.fn(async () => true),
+  typeBiometrie: jest.fn(async () => 'empreinte'),
+  estVisage: () => false,
   authentifier: jest.fn(async () => true),
 }));
 jest.mock('expo-notifications', () => ({

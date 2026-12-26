@@ -52,6 +52,8 @@ jest.mock('@/features/contraception/notifications', () => ({
 }));
 jest.mock('@/features/confidentialite/biometrie', () => ({
   biometrieDisponible: jest.fn(async () => false),
+  typeBiometrie: jest.fn(async () => null),
+  estVisage: () => false,
   authentifierBiometrie: jest.fn(async () => false),
 }));
 

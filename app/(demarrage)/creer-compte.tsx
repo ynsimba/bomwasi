@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import { getRandomBytes } from 'expo-crypto';
 import { useTranslation } from 'react-i18next';
 
-import { authentifier, biometrieDisponible } from '@/features/confidentialite/biometrie';
+import { authentifier, typeBiometrie, type TypeBiometrie } from '@/features/confidentialite/biometrie';
 import { definirPin } from '@/features/confidentialite/pin';
 import { useBrouillonDemarrage } from '@/features/session/demarrage';
 import { useSession } from '@/features/session/session';
@@ -24,6 +24,7 @@ export default function CreerCompte() {
   const [premier, setPremier] = useState('');
   const [erreur, setErreur] = useState<string | null>(null);
   const [occupe, setOccupe] = useState(false);
+  const [typeBio, setTypeBio] = useState<TypeBiometrie>('autre');
 
   const surtitre = t('demarrage.compte.creer');
 
@@ -59,8 +60,11 @@ export default function CreerCompte() {
       await definirPin(base.coffre, pin, getRandomBytes);
       await base.depot.modifierReglages({ langue: useBrouillonDemarrage.getState().langue });
       setOccupe(false);
-      if (await biometrieDisponible()) setEtape('biometrie');
-      else await entrer(false);
+      const type = await typeBiometrie();
+      if (type) {
+        setTypeBio(type);
+        setEtape('biometrie');
+      } else await entrer(false);
     } catch {
       setErreur(t('commun.erreur'));
       setOccupe(false);
@@ -101,7 +105,7 @@ export default function CreerCompte() {
     <Ecran
       testID="ecran-biometrie"
       surtitre={surtitre}
-      titre={t('demarrage.protection.biometrieTitre')}
+      titre={t('demarrage.protection.biometrieTitre', { nom: t(`biometrie.${typeBio}`) })}
       intro={t('demarrage.protection.biometrieAide')}
       pied={
         <>

@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { getRandomBytes } from 'expo-crypto';
 import { useTranslation } from 'react-i18next';
 
 import { delaisVerrouillage } from '@/domain/verrou';
-import { authentifier, biometrieDisponible } from '@/features/confidentialite/biometrie';
+import { authentifier, estVisage } from '@/features/confidentialite/biometrie';
+import { useTypeBiometrie } from '@/features/confidentialite/useTypeBiometrie';
 import { definirPin, verifierPin } from '@/features/confidentialite/pin';
 import { libelleAttente } from '@/features/confidentialite/Verrou';
 import { useSession } from '@/features/session/session';
@@ -36,17 +37,7 @@ export default function EcranSecurite() {
   const [erreurPin, setErreurPin] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [erreur, setErreur] = useState(false);
-  const [bioDispo, setBioDispo] = useState(false);
-
-  useEffect(() => {
-    let actif = true;
-    void biometrieDisponible().then((d) => {
-      if (actif) setBioDispo(d);
-    });
-    return () => {
-      actif = false;
-    };
-  }, []);
+  const typeBio = useTypeBiometrie();
 
   const commencer = (p: Parcours) => {
     setParcours(p);
@@ -153,11 +144,11 @@ export default function EcranSecurite() {
                 onPress={() => commencer('creer')}
               />
             )}
-            {pinActif && bioDispo ? (
+            {pinActif && typeBio ? (
               <Interrupteur
                 testID="securite-biometrie"
-                icone={iconesInterface.biometrie}
-                libelle={t('securite.biometrie')}
+                icone={estVisage(typeBio) ? iconesInterface.biometrieVisage : iconesInterface.biometrie}
+                libelle={t('securite.biometrie', { nom: t(`biometrie.${typeBio}`) })}
                 aide={t('securite.biometrieAide')}
                 valeur={reglages.biometrie}
                 onChange={(v) => void basculerBiometrie(v)}

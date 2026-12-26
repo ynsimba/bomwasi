@@ -57,7 +57,7 @@
     "progression": "Mitángo {{n}} kati na {{total}}",
     "effacer": "Kolongola motángo ya nsuka",
     "effacerAide": "Fina ntángo molaí mpo na kolongola nyonso",
-    "biometrie": "Kosalela elembo ya mosapi to elongi"
+    "biometrie": "Kosalela {{nom}}"
   },
   "date": {
     "moisPrecedent": "Sánzá eleki",
@@ -205,7 +205,7 @@
       "confirmer": "Koma yango lisusu",
       "different": "Ba code mibale ekokani te. Banda lisusu.",
       "avertissement": "Kobosana code oyo te : soki obosani yango, nzela kaka moko ezali : kolongola nyonso.",
-      "biometrieTitre": "Kofungola mpe na elembo ya mosapi to na elongi ?",
+      "biometrieTitre": "Kofungola mpe na {{nom}} ?",
       "biometrieAide": "Code na yo ekosalaka ntango nyonso.",
       "activer": "Kopelisa",
       "plusTard": "Sikoyo te",
@@ -625,7 +625,7 @@
     "codeIncorrect": "Code ezali malamu te.",
     "codeCree": "Code esalemi.",
     "codeChange": "Code ebongwani.",
-    "biometrie": "Kofungola na elembo ya mosapi to elongi",
+    "biometrie": "Kofungola na {{nom}}",
     "biometrieAide": "Code ekosengama lisusu soki koyeba elongi to mosapi elongi te.",
     "biometriePrompt": "Ndimisa mpo na kofungola na elembo",
     "oubliAvertissement": "Code oyo obosani ekoki kozongisama te : esengeli kolongola nyonso.",
@@ -774,5 +774,12 @@
     "supprimerTexte": "Mesure oyo ekolongwa na lisolo.",
     "supprimerConfirmer": "Iyo, longola",
     "enregistree": "Mesure ebombami."
+  },
+  "biometrie": {
+    "faceId": "Face ID",
+    "touchId": "Touch ID",
+    "empreinte": "elembo ya mosapi",
+    "visage": "elongi",
+    "autre": "elembo ya mosapi to elongi"
   }
 }

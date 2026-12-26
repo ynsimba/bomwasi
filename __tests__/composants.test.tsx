@@ -118,7 +118,7 @@ describe('ClavierPin', () => {
     expect(screen.getByText('Code incorrect.')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('pin-1'));
     expect(screen.getByTestId('pin-progression').props.accessibilityLabel).toBe('0 chiffres saisis sur 6');
-    expect(screen.getByRole('button', { name: "Utiliser l'empreinte ou le visage" })).toBeTruthy();
+    expect(screen.getByRole('button', { name: "Utiliser l’empreinte ou le visage" })).toBeTruthy();
   });
 
   it('les points suivent la saisie : remplis, point courant, vides', async () => {

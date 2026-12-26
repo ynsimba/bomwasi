@@ -14,7 +14,7 @@ import { clesCoffre, creerCoffreMemoire, type Coffre } from '@/data/coffre-type'
 import type { Base } from '@/data/base';
 import { DepotMemoire } from '@/data/depot-memoire';
 import { ouvrirBase } from '@/data/ouvrir';
-import { biometrieDisponible } from '@/features/confidentialite/biometrie';
+import { typeBiometrie } from '@/features/confidentialite/biometrie';
 import { definirPin } from '@/features/confidentialite/pin';
 import { formaterSaisieDate, lireDateRegles, useBrouillonDemarrage } from '@/features/session/demarrage';
 import { useSession } from '@/features/session/session';
@@ -24,7 +24,7 @@ import { rendre } from './outils/rendu';
 
 jest.mock('@/data/ouvrir', () => ({ ouvrirBase: jest.fn(), effacerBase: jest.fn() }));
 jest.mock('@/features/confidentialite/biometrie', () => ({
-  biometrieDisponible: jest.fn(async () => false),
+  typeBiometrie: jest.fn(async () => null),
   authentifier: jest.fn(async () => true),
 }));
 
@@ -62,7 +62,7 @@ async function patienter() {
 beforeEach(async () => {
   Object.values(mockRouteur).forEach((f) => f.mockClear());
   mockRedirections.length = 0;
-  (biometrieDisponible as jest.Mock).mockResolvedValue(false);
+  (typeBiometrie as jest.Mock).mockResolvedValue(null);
   depot = new DepotMemoire();
   coffre = creerCoffreMemoire();
   const base: Base = { depot, coffre, persistante: false, effacerTout: jest.fn(async () => undefined) };
@@ -161,11 +161,12 @@ describe('créer un compte', () => {
   });
 
   it('propose la biométrie quand le téléphone la permet', async () => {
-    (biometrieDisponible as jest.Mock).mockResolvedValue(true);
+    (typeBiometrie as jest.Mock).mockResolvedValue('faceId');
     await rendre(<CreerCompte />);
     await taper('135790');
     await taper('135790');
     await patienter();
+    expect(screen.getByText('Déverrouiller aussi avec Face ID ?')).toBeTruthy();
     expect(screen.getByText('Ton code est enregistré.')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('biometrie-activer'));
     await patienter();

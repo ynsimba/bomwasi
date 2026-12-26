@@ -1,5 +1,27 @@
 [
   {
+    "id": "article.cycle.titre",
+    "langue": "fr",
+    "texte": "Calculer son cycle et ses prochaines règles",
+    "source": "NHS, « Periods and fertility in the menstrual cycle » (page révisée le 5 janvier 2023), sections sur la durée du cycle, l’ovulation et la période fertile. À vérifier par la validatrice : la révision prévue de cette page (janvier 2026) est dépassée.",
+    "url_source": "https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
+    "id": "article.cycle.corps",
+    "langue": "fr",
+    "texte": "Ton cycle commence le premier jour de tes règles : c’est le jour 1. Il se termine la veille du premier jour des règles suivantes.\n\nPour connaître la durée de ton cycle, compte les jours entre le premier jour de tes règles et le premier jour des règles suivantes. Exemple : tes règles commencent le 3 mars, puis les suivantes le 31 mars. Du 3 au 30 mars, il y a 28 jours : ton cycle dure 28 jours.\n\nPour estimer la date de tes prochaines règles, ajoute la durée habituelle de ton cycle au premier jour de tes dernières règles. Exemple : avec un cycle de 28 jours et des règles commencées le 31 mars, les suivantes sont attendues vers le 28 avril.\n\nEn moyenne, les règles reviennent environ tous les 28 jours. Des cycles réguliers de 21 à 35 jours sont normaux. Les règles durent en général de 2 à 7 jours.\n\nL’ovulation, c’est le moment où un ovule est libéré. Chez la plupart des femmes, elle a lieu environ 10 à 16 jours avant les règles suivantes. Après un rapport, les spermatozoïdes peuvent survivre jusqu’à 7 jours dans le corps : une grossesse est donc possible après un rapport qui a lieu quelques jours avant l’ovulation.\n\nCes calculs donnent des probabilités, pas des certitudes. Le jour de l’ovulation n’est pas le même pour toutes les femmes. Une grossesse est possible, même si c’est peu probable, juste après la fin des règles si l’ovulation arrive tôt ou si le cycle est court. Compter les jours ne suffit donc pas pour éviter une grossesse : pour cela, parle d’une méthode de contraception avec un soignant.\n\nDans Bomwasi, plus tu notes tes règles, plus les estimations s’appuient sur ton propre cycle. Elles sont toujours données sous forme de fourchette, avec un niveau de confiance.",
+    "source": "NHS, « Periods and fertility in the menstrual cycle » (page révisée le 5 janvier 2023), sections sur la durée du cycle, l’ovulation et la période fertile. À vérifier par la validatrice : la révision prévue de cette page (janvier 2026) est dépassée.",
+    "url_source": "https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/",
+    "version": 1,
+    "statut": "brouillon",
+    "valide_par": "",
+    "valide_le": ""
+  },
+  {
     "id": "article.urgence.titre",
     "langue": "fr",
     "texte": "La contraception d’urgence",

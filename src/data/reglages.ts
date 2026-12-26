@@ -1,11 +1,21 @@
 import { z } from 'zod';
 
+import { electrophoreses, groupesSanguins, serologies } from '@/domain/sante';
+
 export const schemaRappels = z.object({
   quotidienActif: z.boolean(),
   heure: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
   relances: z.boolean(),
   renouvellement: z.boolean(),
   echeance: z.boolean(),
+});
+
+/** Dossier santé (D77) : chaque valeur est facultative. */
+export const schemaSante = z.object({
+  electrophorese: z.enum(electrophoreses).nullable(),
+  groupeSanguin: z.enum(groupesSanguins).nullable(),
+  serologieVih: z.enum(serologies).nullable(),
+  depistageVihLe: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
 });
 
 /** Chaque réglage a une valeur par défaut, la plus protectrice possible. */
@@ -24,6 +34,7 @@ export const schemaReglages = z.object({
   delaiVerrouillage: z.union([z.literal(0), z.literal(60), z.literal(300)]).default(0),
   bloquerCaptures: z.boolean().default(true),
   masquerNom: z.boolean().default(false),
+  sante: schemaSante.default({ electrophorese: null, groupeSanguin: null, serologieVih: null, depistageVihLe: null }),
   rappels: schemaRappels.default({
     quotidienActif: false,
     heure: '20:00',

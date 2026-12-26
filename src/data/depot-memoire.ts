@@ -1,5 +1,6 @@
 import type { DateCivile } from '@/domain/dates';
 import type { RappelPonctuel } from '@/domain/rappels';
+import { trierConstantes, type Constante } from '@/domain/sante';
 import type { JourJournal, Methode, Plaquette, Prise, Rapport } from '@/domain/types';
 
 import { jourEstVide, normaliserJour, type Depot, type DonneesExport } from './depot';
@@ -24,6 +25,7 @@ export class DepotMemoire implements Depot {
   private prises = new Map<string, Prise>();
   private rapports = new Map<string, Rapport>();
   private rappels = new Map<string, RappelPonctuel & { rapportId: string }>();
+  private constantes = new Map<string, Constante>();
 
   async lireReglages(): Promise<Reglages> {
     return copie(this.reglages);
@@ -117,6 +119,18 @@ export class DepotMemoire implements Depot {
       .map(({ id, quand, type }) => ({ id, quand: new Date(quand), type }));
   }
 
+  async lireConstantes(): Promise<Constante[]> {
+    return trierConstantes([...this.constantes.values()]).map((c) => ({ ...c }));
+  }
+
+  async enregistrerConstante(c: Constante): Promise<void> {
+    this.constantes.set(c.id, { ...c });
+  }
+
+  async supprimerConstante(id: string): Promise<void> {
+    this.constantes.delete(id);
+  }
+
   async exporter(): Promise<DonneesExport> {
     return {
       format: 'bomwasi-export',
@@ -129,6 +143,7 @@ export class DepotMemoire implements Depot {
       plaquettes: await this.lirePlaquettes(),
       prises: await this.lirePrises(),
       rapports: await this.lireRapports(),
+      constantes: await this.lireConstantes(),
     };
   }
 
@@ -141,5 +156,6 @@ export class DepotMemoire implements Depot {
     this.prises.clear();
     this.rapports.clear();
     this.rappels.clear();
+    this.constantes.clear();
   }
 }

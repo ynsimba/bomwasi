@@ -1,5 +1,6 @@
 import type { DateCivile } from '@/domain/dates';
 import type { RappelPonctuel } from '@/domain/rappels';
+import type { Constante } from '@/domain/sante';
 import type {
   Douleur,
   Flux,
@@ -38,6 +39,7 @@ interface LigneMethode {
 }
 
 const TABLES = [
+  'constantes',
   'rappels',
   'rapports',
   'prises',
@@ -271,6 +273,26 @@ export class DepotSql implements Depot {
     return lignes.map((l) => ({ id: l.id, quand: new Date(l.quand), type: l.type as RappelPonctuel['type'] }));
   }
 
+  async lireConstantes(): Promise<Constante[]> {
+    return this.ex.tous<Constante>(
+      `SELECT id, date, heure, systolique, diastolique, temperature, saturation FROM constantes
+       ORDER BY date DESC, heure DESC, id DESC`,
+    );
+  }
+
+  async enregistrerConstante(c: Constante): Promise<void> {
+    await this.ex.lancer(
+      `INSERT INTO constantes (id, date, heure, systolique, diastolique, temperature, saturation) VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(id) DO UPDATE SET date = excluded.date, heure = excluded.heure, systolique = excluded.systolique,
+         diastolique = excluded.diastolique, temperature = excluded.temperature, saturation = excluded.saturation`,
+      [c.id, c.date, c.heure, c.systolique, c.diastolique, c.temperature, c.saturation],
+    );
+  }
+
+  async supprimerConstante(id: string): Promise<void> {
+    await this.ex.lancer('DELETE FROM constantes WHERE id = ?', [id]);
+  }
+
   async exporter(): Promise<DonneesExport> {
     return {
       format: 'bomwasi-export',
@@ -283,6 +305,7 @@ export class DepotSql implements Depot {
       plaquettes: await this.lirePlaquettes(),
       prises: await this.lirePrises(),
       rapports: await this.lireRapports(),
+      constantes: await this.lireConstantes(),
     };
   }
 

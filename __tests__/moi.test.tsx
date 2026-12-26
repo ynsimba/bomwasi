@@ -96,6 +96,7 @@ describe('onglet Moi', () => {
     for (const [id, route] of [
       ['moi-profil', '/profil'],
       ['moi-securite', '/securite'],
+      ['moi-sante', '/sante'],
       ['moi-donnees', '/donnees'],
       ['moi-comprendre', '/comprendre'],
       ['moi-aide', '/aide'],
@@ -360,7 +361,7 @@ describe('Trouver de l’aide et À propos', () => {
     await rendre(<EcranAPropos />);
     expect(screen.getByText(/ne remplace pas un avis médical/)).toBeTruthy();
     expect(screen.getByText('Contenus médicaux, version 1')).toBeTruthy();
-    expect(screen.getByText(/0 validés sur 26/)).toBeTruthy();
+    expect(screen.getByText(/0 validés sur 28/)).toBeTruthy();
     expect(screen.getByText('https://www.who.int/news-room/fact-sheets/detail/emergency-contraception')).toBeTruthy();
   });
 });

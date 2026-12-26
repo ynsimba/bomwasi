@@ -111,6 +111,7 @@ function Contenu() {
             <Stack.Screen name="profil" options={{ animation: 'slide_from_right' }} />
             <Stack.Screen name="securite" options={{ animation: 'slide_from_right' }} />
             <Stack.Screen name="donnees" options={{ animation: 'slide_from_right' }} />
+            <Stack.Screen name="sante" options={{ animation: 'slide_from_right' }} />
             <Stack.Screen name="comprendre" options={{ animation: 'slide_from_right' }} />
             <Stack.Screen name="article/[id]" options={{ animation: 'slide_from_right' }} />
             <Stack.Screen name="aide" options={{ animation: 'slide_from_right' }} />

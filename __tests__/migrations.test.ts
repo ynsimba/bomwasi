@@ -10,10 +10,11 @@ const tables = (ex: ReturnType<typeof executeurNode>) =>
   );
 
 describe('migrations', () => {
-  it('crée toutes les tables de la SPEC §9', async () => {
+  it('crée toutes les tables de la SPEC §9 et celle des constantes (D77)', async () => {
     const ex = executeurNode();
     expect(await migrer(ex)).toBe(migrations.length);
     expect(tables(ex)).toEqual([
+      'constantes',
       'cycles',
       'journal_jour',
       'methodes',

@@ -25,6 +25,7 @@ import Rappels from '../app/rappels';
 import Rapport from '../app/rapport';
 import DetailRapport from '../app/rapports/[id]';
 import HistoriqueRapports from '../app/rapports/index';
+import Sante from '../app/sante';
 import Securite from '../app/securite';
 import Tendances from '../app/tendances';
 import UrgenceSituation from '../app/urgence/[id]';
@@ -138,6 +139,8 @@ beforeAll(async () => {
       await d.enregistrerJour({ date, flux: 'moyen', douleur: null, humeur: null, symptomes: [], note: null });
     }
     await d.enregistrerRapport({ id: 'r1', date: JOUR, heure: '08:00', raison: null, priseUrgence: null, protege: false, partenaire: 'Jean' }, []);
+    await d.enregistrerConstante({ id: 'c1', date: JOUR, heure: '08:00', systolique: 118, diastolique: 76, temperature: 36.8, saturation: 98 });
+    await d.modifierReglages({ sante: { electrophorese: 'AS', groupeSanguin: 'O+', serologieVih: 'negatif', depistageVihLe: '2026-06-01' } });
     await d.enregistrerRapport({ id: 'r2', date: '2026-12-10', heure: '22:00', raison: null, priseUrgence: null, protege: true, partenaire: null }, []);
   });
 });
@@ -158,6 +161,7 @@ const ecrans: [string, ComponentType, Record<string, string>][] = [
   ['tendances', Tendances, {}],
   ['profil', Profil, {}],
   ['sécurité', Securite, {}],
+  ['ma santé', Sante, {}],
   ['rappels', Rappels, {}],
   ['méthode', Methode, {}],
   ['oubli', Oubli, {}],

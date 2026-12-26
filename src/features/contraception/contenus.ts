@@ -46,6 +46,8 @@ export const idsTextesMedicaux = [
   'urgence.pep',
   'urgence.soignant',
   'urgence.pasVoulu',
+  'article.cycle.titre',
+  'article.cycle.corps',
   'article.urgence.titre',
   'article.urgence.corps',
   'article.oubli.titre',
@@ -58,7 +60,7 @@ export type IdTexteMedical = (typeof idsTextesMedicaux)[number];
 export const seuils = seuilsOubli(contenusMedicaux);
 
 /** Articles « Comprendre » : un titre et un corps par article (paragraphes séparés par une ligne vide). */
-export const idsArticles = ['urgence', 'oubli', 'injection'] as const;
+export const idsArticles = ['cycle', 'urgence', 'oubli', 'injection'] as const;
 export type IdArticle = (typeof idsArticles)[number];
 
 export interface Article {

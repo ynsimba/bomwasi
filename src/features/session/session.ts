@@ -7,6 +7,7 @@ import { effacerBase, ouvrirBase } from '@/data/ouvrir';
 import { reglagesParDefaut, type Reglages } from '@/data/reglages';
 import { aujourdhui, type DateCivile } from '@/domain/dates';
 import type { RappelPonctuel } from '@/domain/rappels';
+import type { Constante } from '@/domain/sante';
 import type { JourJournal, Methode, Plaquette, Prise, Rapport } from '@/domain/types';
 import { pinDefini } from '@/features/confidentialite/pin';
 
@@ -21,6 +22,7 @@ export interface Donnees {
   plaquettes: Plaquette[];
   prises: Prise[];
   rapports: Rapport[];
+  constantes: Constante[];
   ponctuels: RappelPonctuel[];
 }
 
@@ -54,10 +56,11 @@ const donneesVides = (): Donnees => ({
   prises: [],
   rapports: [],
   ponctuels: [],
+  constantes: [],
 });
 
 async function lireDonnees(depot: Depot): Promise<Donnees> {
-  const [reglages, journal, exclusions, methodes, plaquettes, prises, rapports, ponctuels] = await Promise.all([
+  const [reglages, journal, exclusions, methodes, plaquettes, prises, rapports, ponctuels, constantes] = await Promise.all([
     depot.lireReglages(),
     depot.lireJournal(),
     depot.lireExclusions(),
@@ -66,8 +69,9 @@ async function lireDonnees(depot: Depot): Promise<Donnees> {
     depot.lirePrises(),
     depot.lireRapports(),
     depot.lireRappelsPonctuels(),
+    depot.lireConstantes(),
   ]);
-  return { reglages, journal, exclusions, methodes, plaquettes, prises, rapports, ponctuels };
+  return { reglages, journal, exclusions, methodes, plaquettes, prises, rapports, ponctuels, constantes };
 }
 
 function classerErreur(e: unknown): ErreurOuverture {

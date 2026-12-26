@@ -125,6 +125,25 @@ describe.each([
     expect(await depot.lireRappelsPonctuels()).toEqual([]);
   });
 
+  it('constantes : enregistrement, mise à jour, ordre et suppression (D77)', async () => {
+    const base = { systolique: null, diastolique: null, temperature: null, saturation: null };
+    await depot.enregistrerConstante({ ...base, id: 'a', date: '2026-12-01', heure: '08:00', temperature: 37.2 });
+    await depot.enregistrerConstante({ ...base, id: 'b', date: '2026-12-03', heure: '07:30', systolique: 120, diastolique: 80 });
+    await depot.enregistrerConstante({ ...base, id: 'a', date: '2026-12-01', heure: '08:00', temperature: 38.1, saturation: 97 });
+    expect(await depot.lireConstantes()).toEqual([
+      { ...base, id: 'b', date: '2026-12-03', heure: '07:30', systolique: 120, diastolique: 80 },
+      { ...base, id: 'a', date: '2026-12-01', heure: '08:00', temperature: 38.1, saturation: 97 },
+    ]);
+    await depot.supprimerConstante('b');
+    expect((await depot.lireConstantes()).map((c) => c.id)).toEqual(['a']);
+  });
+
+  it('dossier santé dans les réglages, vide par défaut', async () => {
+    expect((await depot.lireReglages()).sante).toEqual({ electrophorese: null, groupeSanguin: null, serologieVih: null, depistageVihLe: null });
+    await depot.modifierReglages({ sante: { electrophorese: 'AA', groupeSanguin: 'AB-', serologieVih: 'positif', depistageVihLe: '2026-10-02' } });
+    expect((await depot.lireReglages()).sante).toEqual({ electrophorese: 'AA', groupeSanguin: 'AB-', serologieVih: 'positif', depistageVihLe: '2026-10-02' });
+  });
+
   it('export complet puis effacement total', async () => {
     await depot.modifierReglages({ anneeNaissance: 2001 });
     await depot.enregistrerJour(jour('2026-12-01', { flux: 'moyen' }));
@@ -133,16 +152,17 @@ describe.each([
     await depot.enregistrerPlaquette(plaquette);
     await depot.enregistrerPrise({ plaquetteId: 'p1', jour: 1, prisLe: '2026-12-01T20:00' });
     await depot.enregistrerRapport({ id: 'r1', date: '2026-12-01', heure: '22:00', raison: null, priseUrgence: null, protege: false, partenaire: null }, []);
+    await depot.enregistrerConstante({ id: 'c1', date: '2026-12-01', heure: '08:00', systolique: null, diastolique: null, temperature: 37, saturation: null });
 
     const e = await depot.exporter();
     expect(e).toMatchObject({ format: 'bomwasi-export', version: 1, cyclesExclus: ['2026-09-01'] });
     expect(e.reglages.anneeNaissance).toBe(2001);
-    expect([e.journal, e.methodes, e.plaquettes, e.prises, e.rapports].map((l) => l.length)).toEqual([1, 1, 1, 1, 1]);
+    expect([e.journal, e.methodes, e.plaquettes, e.prises, e.rapports, e.constantes].map((l) => l.length)).toEqual([1, 1, 1, 1, 1, 1]);
 
     await depot.toutEffacer();
     const vide = await depot.exporter();
     expect(vide.reglages).toEqual(reglagesParDefaut());
-    expect([vide.journal, vide.methodes, vide.plaquettes, vide.prises, vide.rapports, vide.cyclesExclus].flat()).toEqual(
+    expect([vide.journal, vide.methodes, vide.plaquettes, vide.prises, vide.rapports, vide.constantes, vide.cyclesExclus].flat()).toEqual(
       [],
     );
   });

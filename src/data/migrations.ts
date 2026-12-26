@@ -79,6 +79,21 @@ export const migrations: readonly Migration[] = [
       'ALTER TABLE rapports ADD COLUMN partenaire TEXT',
     ],
   },
+  {
+    version: 4,
+    nom: 'constantes',
+    instructions: [
+      `CREATE TABLE constantes (
+        id TEXT PRIMARY KEY NOT NULL,
+        date TEXT NOT NULL,
+        heure TEXT NOT NULL,
+        systolique INTEGER,
+        diastolique INTEGER,
+        temperature REAL,
+        saturation INTEGER
+      )`,
+    ],
+  },
 ];
 
 export class ErreurVersionBase extends Error {

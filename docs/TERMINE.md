@@ -10,7 +10,7 @@
 | Aucun mot sensible dans les notifications, par un test | ✅ | `__tests__/rappels.test.ts` |
 | Aucun appel réseau contenant une donnée de santé | ✅ | `__tests__/definition-termine.test.ts` : recherche dans le code, espions pendant un parcours et un export, dépendances. |
 | Clés identiques dans `fr.json` et `ln.json`, par un test | ✅ | `__tests__/i18n.test.ts`. **Reste : relecture du lingala par une personne locutrice** (voir plus bas). |
-| Build de production bloqué si un contenu est en `brouillon` | ✅ | `BOMWASI_PRODUCTION=1 npx expo config` échoue : 26 contenus non validés. `__tests__/contenus.test.ts`. |
+| Build de production bloqué si un contenu est en `brouillon` | ✅ | `BOMWASI_PRODUCTION=1 npx expo config` échoue : 28 contenus non validés. `__tests__/contenus.test.ts`. |
 | Années bissextiles, changement de fuseau, cycles irréguliers, données vides | ✅ | `__tests__/dates.test.ts`, `__tests__/fuseau.test.ts` (`npm run test:fuseaux`), `__tests__/definition-termine.test.ts`. |
 
 ## Défauts trouvés sur l'APK et corrigés
@@ -20,7 +20,7 @@
 
 ## Ce qui reste à faire (hors de portée du code)
 
-1. **Validation médicale** des 26 contenus de `content/medical/`, par une personne qualifiée en santé. Elle passe chaque contenu à `valide` et remplit `valide_par` et `valide_le`. Le build de production restera bloqué jusque-là.
+1. **Validation médicale** des 28 contenus de `content/medical/`, par une personne qualifiée en santé. Elle passe chaque contenu à `valide` et remplit `valide_par` et `valide_le`. Le build de production restera bloqué jusque-là.
 2. **Notes de relecture visibles dans « À propos »** : deux sources contiennent des remarques destinées à la validatrice. Elles sont à retirer après validation :
    - `oubli-pilule.json` : « … interprétation de « third week » (D30), à confirmer » ;
    - `urgence.json` : « … source à confirmer par la validatrice ».

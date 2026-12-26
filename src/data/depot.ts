@@ -1,5 +1,6 @@
 import type { DateCivile } from '@/domain/dates';
 import type { RappelPonctuel } from '@/domain/rappels';
+import type { Constante } from '@/domain/sante';
 import type { JourJournal, Methode, Plaquette, Prise, Rapport } from '@/domain/types';
 
 import type { Reglages } from './reglages';
@@ -15,6 +16,7 @@ export interface DonneesExport {
   plaquettes: Plaquette[];
   prises: Prise[];
   rapports: Rapport[];
+  constantes: Constante[];
 }
 
 /** Accès aux données de l'application. Aucune autre couche ne parle SQL. */
@@ -48,6 +50,11 @@ export interface Depot {
   enregistrerRapport(rapport: Rapport, rappels: readonly RappelPonctuel[]): Promise<void>;
   supprimerRapport(id: string): Promise<void>;
   lireRappelsPonctuels(): Promise<RappelPonctuel[]>;
+
+  /** Constantes de la plus récente à la plus ancienne (D77). */
+  lireConstantes(): Promise<Constante[]>;
+  enregistrerConstante(constante: Constante): Promise<void>;
+  supprimerConstante(id: string): Promise<void>;
 
   exporter(): Promise<DonneesExport>;
   /** Vide toutes les tables. */

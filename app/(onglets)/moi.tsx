@@ -38,6 +38,15 @@ export default function OngletMoi() {
       ],
     },
     {
+      titre: t('moi.sante'),
+      icone: iconesInterface.sante,
+      fond: 'bg-rose-pale',
+      ton: 'terre',
+      entrees: [
+        { testID: 'moi-sante', icone: iconesInterface.constantes, titre: t('sante.titre'), sousTitre: t('moi.santeAide'), route: '/sante' },
+      ],
+    },
+    {
       titre: t('moi.informations'),
       icone: iconesInterface.informations,
       fond: 'bg-peche',

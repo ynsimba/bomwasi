@@ -2,6 +2,7 @@ import { screen } from '@testing-library/react-native';
 
 import { predire } from '@/domain/cycle';
 import { AnneauCycle } from '@/features/accueil/AnneauCycle';
+import { AnneauTendances } from '@/features/tendances/AnneauTendances';
 import i18n from '@/i18n';
 
 import { rendre } from './outils/rendu';
@@ -32,4 +33,12 @@ it('mouvement réduit : sans données, pas de balayage, le point de départ est 
   await rendre(<AnneauCycle prediction={null} jour="2026-12-05" hormonale={false} />);
   expect(screen.queryByTestId('anneau-balayage')).toBeNull();
   expect(screen.getByTestId('anneau-depart')).toBeTruthy();
+});
+
+it('mouvement réduit : l’anneau des tendances est complet d’emblée', async () => {
+  await i18n.changeLanguage('fr');
+  await rendre(<AnneauTendances valeurs={{ cycle: 28, regles: 5, variation: 2, nbCycles: 3 }} />);
+  expect(screen.getByTestId('part-regles')).toBeTruthy();
+  expect(screen.getByTestId('bulle-cycle')).toHaveTextContent('28jours');
+  expect(screen.getByText('Durée du cycle')).toBeTruthy();
 });

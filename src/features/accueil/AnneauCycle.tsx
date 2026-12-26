@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { View, type LayoutChangeEvent } from 'react-native';
 import Animated, {
   cancelAnimation,
@@ -19,7 +19,7 @@ import { useTranslation } from 'react-i18next';
 import type { Prediction } from '@/domain/cycle';
 import type { DateCivile } from '@/domain/dates';
 import { resumeFleuve } from '@/features/fleuve/resume';
-import { ombres, Texte, useCouleurs } from '@/ui';
+import { Apparition, ombres, Texte, useCouleurs } from '@/ui';
 
 import { anglesPlage, angleDuJour, centreAnneau, cheminArc, pointSurCercle, segmentsAnneau, type PlageJours } from './anneau';
 
@@ -168,16 +168,6 @@ function Halo({ x, y, taille, couleur, actif, reduit }: PropsHalo) {
       style={[{ position: 'absolute', left: 0, top: 0, width: taille, height: taille, borderRadius: taille / 2, backgroundColor: couleur }, style]}
     />
   );
-}
-
-/** Le contenu apparaît en fondu léger ; changer sa clé le refait apparaître. */
-function Apparition({ reduit, delai, children }: { reduit: boolean; delai: number; children: ReactNode }) {
-  const v = useSharedValue(reduit ? 1 : 0);
-  useEffect(() => {
-    if (!reduit) v.set(withDelay(delai, withTiming(1, { duration: 420, easing: SORTIE })));
-  }, [reduit, delai, v]);
-  const style = useAnimatedStyle(() => ({ opacity: v.get(), transform: [{ translateY: (1 - v.get()) * 10 }] }));
-  return <Animated.View style={[{ alignItems: 'center' }, style]}>{children}</Animated.View>;
 }
 
 function Centre({ prediction, jour }: { prediction: Prediction | null; jour: DateCivile }) {
@@ -409,7 +399,7 @@ export function AnneauCycle({ prediction, jour, hormonale, passage = 0, actif = 
           className="absolute items-center justify-center"
           style={{ left: EPAISSEUR_PISTE + 24, right: EPAISSEUR_PISTE + 24, top: EPAISSEUR_PISTE + 24, bottom: EPAISSEUR_PISTE + 24 }}
         >
-          <Apparition key={cleCentre} reduit={reduit} delai={vide ? 0 : 200}>
+          <Apparition key={cleCentre} delai={vide ? 0 : 200} style={{ alignItems: 'center' }}>
             <Centre prediction={prediction} jour={jour} />
           </Apparition>
         </View>

@@ -1,14 +1,35 @@
-import { useId } from 'react';
+import { useEffect, useId } from 'react';
 import { View } from 'react-native';
+import Animated, {
+  Easing,
+  useAnimatedProps,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withTiming,
+  type SharedValue,
+} from 'react-native-reanimated';
 import Svg, { Circle, Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 
 import { cheminArc, pointSurCercle } from '@/features/accueil/anneau';
-import { ombres, Texte, useCouleurs, type NomJeton } from '@/ui';
+import { Apparition, ombres, Texte, useCouleurs, type NomJeton } from '@/ui';
 
 const TAILLE = 280;
-const EPAISSEUR = 56;
-const TAILLE_BULLE = 72;
+const EPAISSEUR = 60;
+/** Plus petite que l'épaisseur : la bulle tient dans la piste sans masquer les petites parts. */
+const TAILLE_BULLE = 56;
+const RAYON = TAILLE / 2 - EPAISSEUR / 2 - 8;
+/** Demi-écart entre deux parts, en degrés. */
+const ECART = 1.5;
+/** Tour complet du tracé à l'arrivée sur l'écran. */
+const DUREE_TRACE = 1100;
+const DUREE_TRANSITION = 550;
+const TRANSITION = Easing.inOut(Easing.cubic);
+const REBOND = Easing.out(Easing.back(2));
+
+const PathAnime = Animated.createAnimatedComponent(Path);
 
 export interface ValeursTendances {
   /** Durée médiane du cycle, en jours. */
@@ -65,14 +86,115 @@ const pastilleLegende: Record<PartAnneau['cle'], string> = {
   regles: 'bg-terre',
 };
 
-/** Anneau des tendances (D41) : bulles de valeurs, résumé au centre. */
+/** Bornes affichées d'une part : un léger écart la sépare de ses voisines. */
+function bornes(p: PartAnneau, seule: boolean): [number, number] {
+  return seule ? [p.debut, p.fin] : [p.debut + ECART, p.fin - ECART];
+}
+
+/** Bornes qui glissent vers leurs nouvelles valeurs quand les données changent. */
+function useBornesAnimees([debut, fin]: [number, number], reduit: boolean): [SharedValue<number>, SharedValue<number>] {
+  const a = useSharedValue(debut);
+  const b = useSharedValue(fin);
+  useEffect(() => {
+    if (reduit) {
+      a.set(debut);
+      b.set(fin);
+      return;
+    }
+    a.set(withTiming(debut, { duration: DUREE_TRANSITION, easing: TRANSITION }));
+    b.set(withTiming(fin, { duration: DUREE_TRANSITION, easing: TRANSITION }));
+  }, [debut, fin, reduit, a, b]);
+  return [a, b];
+}
+
+interface PropsPart {
+  part: PartAnneau;
+  seule: boolean;
+  trace: SharedValue<number>;
+  reduit: boolean;
+  stroke: string;
+}
+
+/** Part de l'anneau, découverte par le tracé (sens horaire depuis midi). */
+function PartAnimee({ part, seule, trace, reduit, stroke }: PropsPart) {
+  const [a, b] = useBornesAnimees(bornes(part, seule), reduit);
+  const proprietes = useAnimatedProps(() => {
+    const fin = Math.max(a.get(), Math.min(b.get(), trace.get()));
+    return { d: cheminArc(TAILLE / 2, RAYON, a.get(), fin), strokeOpacity: trace.get() > a.get() ? 1 : 0 };
+  });
+  return <PathAnime testID={`part-${part.cle}`} animatedProps={proprietes} stroke={stroke} strokeWidth={EPAISSEUR} fill="none" />;
+}
+
+/**
+ * Bulle centrée sur la piste, au milieu de sa part. Elle surgit quand le tracé
+ * atteint ce milieu et glisse si la part change.
+ */
+function BulleAnimee({ part, seule, reduit }: { part: PartAnneau; seule: boolean; reduit: boolean }) {
+  const { t } = useTranslation();
+  const couleurs = useCouleurs();
+  const [debut, fin] = bornes(part, seule);
+  const milieu = (debut + fin) / 2;
+  const angle = useSharedValue(milieu);
+  const surgit = useSharedValue(reduit ? 1 : 0);
+  useEffect(() => {
+    if (reduit) surgit.set(1);
+    else surgit.set(withDelay((milieu / 360) * DUREE_TRACE, withTiming(1, { duration: 360, easing: REBOND })));
+    // Une seule fois, à l'arrivée : ensuite la bulle suit sa part sans resurgir.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduit, surgit]);
+  useEffect(() => {
+    angle.set(reduit ? milieu : withTiming(milieu, { duration: DUREE_TRANSITION, easing: TRANSITION }));
+  }, [milieu, reduit, angle]);
+  const style = useAnimatedStyle(() => {
+    const p = pointSurCercle(TAILLE / 2, RAYON, angle.get());
+    return {
+      opacity: Math.min(1, surgit.get()),
+      transform: [{ translateX: p.x - TAILLE_BULLE / 2 }, { translateY: p.y - TAILLE_BULLE / 2 }, { scale: surgit.get() }],
+    };
+  });
+  return (
+    <Animated.View
+      testID={`bulle-${part.cle}`}
+      style={[
+        {
+          position: 'absolute',
+          left: 0,
+          top: 0,
+          width: TAILLE_BULLE,
+          height: TAILLE_BULLE,
+          borderRadius: TAILLE_BULLE / 2,
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: couleurs.fond,
+          boxShadow: ombres.pastille,
+        },
+        style,
+      ]}
+    >
+      <Texte variante="corps-fort" className="text-center" maxFontSizeMultiplier={1}>
+        {part.jours}
+      </Texte>
+      <Texte variante="petit" className="-mt-0.5 text-center" maxFontSizeMultiplier={1}>
+        {t('accueil.anneau.jours', { count: part.jours })}
+      </Texte>
+    </Animated.View>
+  );
+}
+
+/**
+ * Anneau des tendances (D41, D45) : parts séparées par un léger écart, bulles
+ * centrées sur la piste au milieu de chaque part, résumé au centre.
+ * À l'arrivée, l'anneau se trace depuis midi et chaque bulle surgit quand le
+ * tracé l'atteint ; quand les valeurs changent, parts et bulles glissent.
+ */
 export function AnneauTendances({ valeurs }: { valeurs: ValeursTendances }) {
   const { t } = useTranslation();
   const couleurs = useCouleurs();
+  const reduit = useReducedMotion();
   const ids = useId().replace(/[^a-zA-Z0-9]/g, '');
   const centre = TAILLE / 2;
-  const rayon = centre - EPAISSEUR / 2 - 8;
   const parts = partsTendances(valeurs);
+  const seule = parts.length === 1;
   const jours = (n: number) => `${n} ${t('accueil.anneau.jours', { count: n })}`;
   const libelle = t('tendances.anneauResume', {
     cycle: jours(valeurs.cycle),
@@ -81,8 +203,17 @@ export function AnneauTendances({ valeurs }: { valeurs: ValeursTendances }) {
     cycles: t('tendances.surCycles', { count: valeurs.nbCycles }),
   });
 
+  const trace = useSharedValue(reduit ? 360 : 0);
+  useEffect(() => {
+    if (reduit) trace.set(360);
+    else trace.set(withTiming(360, { duration: DUREE_TRACE, easing: TRANSITION }));
+  }, [reduit, trace]);
+
+  // Le centre tient dans le trou de l'anneau, bulles comprises.
+  const trou = RAYON - EPAISSEUR / 2 - 6;
+
   return (
-    <View className="items-center gap-5">
+    <View className="items-center gap-6">
       <View testID="anneau-tendances" accessible accessibilityRole="summary" accessibilityLabel={libelle} style={{ width: TAILLE, height: TAILLE }}>
         <Svg width={TAILLE} height={TAILLE}>
           <Defs>
@@ -93,67 +224,48 @@ export function AnneauTendances({ valeurs }: { valeurs: ValeursTendances }) {
               </LinearGradient>
             ))}
           </Defs>
-          <Circle cx={centre} cy={centre} r={rayon} stroke={couleurs.surface} strokeWidth={EPAISSEUR} fill="none" />
+          <Circle cx={centre} cy={centre} r={RAYON} stroke={couleurs.surface} strokeWidth={EPAISSEUR} fill="none" />
           {parts.map((p) => (
-            <Path
-              key={p.cle}
-              testID={`part-${p.cle}`}
-              d={cheminArc(centre, rayon, p.debut, p.fin)}
-              stroke={`url(#${p.cle}${ids})`}
-              strokeWidth={EPAISSEUR}
-              fill="none"
-            />
+            <PartAnimee key={p.cle} part={p} seule={seule} trace={trace} reduit={reduit} stroke={`url(#${p.cle}${ids})`} />
           ))}
         </Svg>
 
-        <View className="absolute items-center justify-center gap-1" style={{ left: 72, right: 72, top: 72, bottom: 72 }}>
-          <Texte variante="titre-3" className="text-center">
-            {t('tendances.dureeCycle')}
-          </Texte>
-          <View className="flex-row items-center gap-1.5">
-            <View className="h-2.5 w-2.5 rounded-full bg-feuille" />
-            <Texte variante="petit" ton="encre-douce">
-              {t('tendances.surCycles', { count: valeurs.nbCycles })}
+        <View
+          className="absolute items-center justify-center"
+          style={{ left: centre - trou, top: centre - trou, width: trou * 2, height: trou * 2 }}
+        >
+          <Apparition delai={300} style={{ alignItems: 'center', gap: 4 }}>
+            <Texte variante="titre-3" className="text-center">
+              {t('tendances.dureeCycle')}
             </Texte>
-          </View>
-        </View>
-
-        {parts.map((p) => {
-          const pos = pointSurCercle(centre, rayon + EPAISSEUR / 2 - 4, (p.debut + p.fin) / 2);
-          return (
-            <View
-              key={p.cle}
-              testID={`bulle-${p.cle}`}
-              className="absolute items-center justify-center rounded-full bg-fond"
-              style={{
-                left: Math.min(Math.max(pos.x - TAILLE_BULLE / 2, 0), TAILLE - TAILLE_BULLE),
-                top: Math.min(Math.max(pos.y - TAILLE_BULLE / 2, 0), TAILLE - TAILLE_BULLE),
-                width: TAILLE_BULLE,
-                height: TAILLE_BULLE,
-                boxShadow: ombres.pastille,
-              }}
-            >
-              <Texte variante="corps-fort" maxFontSizeMultiplier={1}>
-                {p.jours}
-              </Texte>
-              <Texte variante="petit" maxFontSizeMultiplier={1}>
-                {t('accueil.anneau.jours', { count: p.jours })}
+            <View className="flex-row items-center justify-center gap-1.5">
+              <View className="h-2.5 w-2.5 rounded-full bg-feuille" />
+              <Texte variante="petit" ton="encre-douce" className="text-center">
+                {t('tendances.surCycles', { count: valeurs.nbCycles })}
               </Texte>
             </View>
-          );
-        })}
+          </Apparition>
+        </View>
+
+        {parts.map((p) => (
+          <BulleAnimee key={p.cle} part={p} seule={seule} reduit={reduit} />
+        ))}
       </View>
 
       <View
-        className="flex-row flex-wrap justify-center gap-x-5 gap-y-2 px-ecran"
+        className="w-full flex-row px-ecran"
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >
-        {parts.map(({ cle }) => (
-          <View key={cle} className="flex-row items-center gap-2">
-            <View className={`h-3 w-3 rounded-full ${pastilleLegende[cle]}`} />
-            <Texte variante="petit">{t(`tendances.legende.${cle}`)}</Texte>
-          </View>
+        {parts.map(({ cle }, i) => (
+          <Apparition key={cle} delai={DUREE_TRACE * 0.6 + i * 90} style={{ flex: 1 }}>
+            <View className="items-center gap-1.5 px-1">
+              <View className={`h-3 w-3 rounded-full ${pastilleLegende[cle]}`} />
+              <Texte variante="petit" className="text-center">
+                {t(`tendances.legende.${cle}`)}
+              </Texte>
+            </View>
+          </Apparition>
         ))}
       </View>
     </View>

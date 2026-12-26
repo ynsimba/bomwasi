@@ -320,7 +320,7 @@ describe('parcours d’urgence', () => {
 describe('écran Rappels', () => {
   it('permission refusée : le rappel reste désactivé et la marche à suivre s’affiche', async () => {
     await rendre(<EcranRappels />);
-    await fireEvent(screen.getByTestId('rappel-quotidien'), 'valueChange', true);
+    await fireEvent.press(screen.getByTestId('rappel-quotidien'));
     expect(notifications.demanderPermission).toHaveBeenCalled();
     expect(useSession.getState().reglages.rappels.quotidienActif).toBe(false);
     expect(screen.getByTestId('rappels-refuses')).toBeTruthy();
@@ -331,14 +331,14 @@ describe('écran Rappels', () => {
     (notifications.demanderPermission as jest.Mock).mockResolvedValueOnce('accordee');
     (notifications.alarmesExactesAccordees as jest.Mock).mockResolvedValue(false);
     await rendre(<EcranRappels />);
-    await fireEvent(screen.getByTestId('rappel-quotidien'), 'valueChange', true);
+    await fireEvent.press(screen.getByTestId('rappel-quotidien'));
     expect(useSession.getState().reglages.rappels.quotidienActif).toBe(true);
     expect(screen.getByTestId('rappels-alarmes-exactes')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('rappel-heure-heures-moins'));
     expect(useSession.getState().reglages.rappels.heure).toBe('19:00');
     expect(screen.getByText('Bomwasi : ton rappel de 19 h')).toBeTruthy();
     expect(screen.getByText('Bomwasi : un petit point t’attend')).toBeTruthy();
-    await fireEvent(screen.getByTestId('masquer-nom'), 'valueChange', true);
+    await fireEvent.press(screen.getByTestId('masquer-nom'));
     expect(screen.getByText('Ton rappel de 19 h')).toBeTruthy();
     (notifications.alarmesExactesAccordees as jest.Mock).mockResolvedValue(true);
   });

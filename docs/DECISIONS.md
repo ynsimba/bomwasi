@@ -208,3 +208,12 @@ Les points de progression du code secret ne sont pas touchables : le survol et l
 - après : anneau `encre-douce`.
 
 Quand une erreur arrive (code refusé, codes différents), la rangée tremble et les anneaux vides passent en `terre`. Le message d'erreur reste affiché : la couleur ne porte jamais seule l'information. Le libellé lu (« 2 chiffres saisis sur 6 ») ne change pas. Mouvement réduit : ni ressort, ni agrandissement, ni secousse ; les couleurs et le remplissage restent.
+
+### D56. Interrupteurs des réglages avec les états communs
+L'interrupteur natif (`Switch`) est remplacé par un interrupteur dessiné. Le natif ne permettait ni voile, ni survol, ni focus maîtrisé, et son pouce changeait de couleur selon la plateforme.
+- Toute la ligne est désormais la vraie cible : rôle « switch », état coché lu au lecteur d'écran, `aria-checked` sur le web.
+- La ligne reçoit les états de D50 : voile, appui qui la rétrécit à peine, focus clavier.
+- Au survol, la pastille grossit de 10 % ; à l'appui, elle s'étire en largeur.
+- En basculant, la pastille glisse avec un ressort et le fond indigo apparaît en fondu par-dessus la piste grise. La position de la pastille porte l'état, pas la seule couleur.
+
+Mouvement réduit : la pastille change de côté en 120 ms, sans ressort ni déformation. Les tests basculent maintenant par un appui sur la ligne.

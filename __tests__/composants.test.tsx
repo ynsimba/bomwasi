@@ -10,6 +10,7 @@ import {
   EtatVide,
   Feuille,
   iconesMetier,
+  Interrupteur,
   LigneListe,
   Puce,
   SelecteurDate,
@@ -135,6 +136,23 @@ describe('ClavierPin', () => {
   it('en erreur, les points vides passent en terre', async () => {
     await render(<ClavierPin onComplet={jest.fn()} erreur="Code incorrect." />);
     expect(screen.getByTestId('pin-point-3')).toHaveStyle({ borderColor: jetons.clair.terre });
+  });
+});
+
+describe('Interrupteur', () => {
+  it('toute la ligne est un switch qui bascule ; désactivé, rien ne se passe', async () => {
+    const change = jest.fn();
+    const { rerender } = await render(<Interrupteur testID="i" libelle="Rappel" aide="Chaque jour" valeur={false} onChange={change} />);
+    const ligne = screen.getByRole('switch', { name: 'Rappel' });
+    expect(ligne.props.accessibilityState).toMatchObject({ checked: false });
+    expect(screen.getByText('Chaque jour')).toBeTruthy();
+    await fireEvent.press(ligne);
+    expect(change).toHaveBeenCalledWith(true);
+    await rerender(<Interrupteur testID="i" libelle="Rappel" valeur onChange={change} desactive />);
+    expect(screen.getByTestId('i').props.accessibilityState).toMatchObject({ checked: true, disabled: true });
+    await fireEvent.press(screen.getByTestId('i'));
+    expect(change).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('i-pastille')).toBeTruthy();
   });
 });
 

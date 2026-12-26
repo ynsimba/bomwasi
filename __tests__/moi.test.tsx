@@ -149,11 +149,11 @@ describe('Confidentialité', () => {
       await useSession.getState().actualiserPin();
     });
     await rendre(<EcranSecurite />);
-    await fireEvent(screen.getByTestId('securite-biometrie'), 'valueChange', true);
+    await fireEvent.press(screen.getByTestId('securite-biometrie'));
     expect(useSession.getState().reglages.biometrie).toBe(true);
     await fireEvent.press(screen.getByTestId('delai-300'));
     expect(useSession.getState().reglages.delaiVerrouillage).toBe(300);
-    await fireEvent(screen.getByTestId('securite-captures'), 'valueChange', false);
+    await fireEvent.press(screen.getByTestId('securite-captures'));
     expect(useSession.getState().reglages.bloquerCaptures).toBe(false);
 
     await fireEvent.press(screen.getByTestId('supprimer-code'));

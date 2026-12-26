@@ -4,7 +4,15 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { contenusMedicaux, sourcesContenus } from '@/features/contraception/contenus';
-import { CarteListe, Ecran, iconesInterface, LigneListe, Texte } from '@/ui';
+import { CarteReglage, Ecran, iconesInterface, iconesMetier, LigneListe, type LucideIcon } from '@/ui';
+
+/** Chaque limite a son icône : soignant, prévisions, protection, confidentialité. */
+const limites: readonly { cle: 'limite1' | 'limite2' | 'limite3' | 'limite4'; icone: LucideIcon }[] = [
+  { cle: 'limite1', icone: iconesMetier.soin },
+  { cle: 'limite2', icone: iconesMetier.calendrier },
+  { cle: 'limite3', icone: iconesInterface.protege },
+  { cle: 'limite4', icone: iconesMetier.verrou },
+];
 
 export default function EcranAPropos() {
   const { t } = useTranslation();
@@ -16,50 +24,54 @@ export default function EcranAPropos() {
 
   return (
     <Ecran testID="ecran-a-propos" onRetour={() => router.back()} titre={t('aPropos.titre')}>
-      <View className="gap-8 pt-4">
-        <View className="gap-3 px-ecran">
-          <Texte variante="titre-3">{t('aPropos.limites')}</Texte>
-          {(['limite1', 'limite2', 'limite3', 'limite4'] as const).map((cle) => (
-            <Texte key={cle} variante="corps">
-              {t(`aPropos.${cle}`)}
-            </Texte>
-          ))}
-        </View>
+      <View className="h-2" />
+      <CarteReglage
+        icone={iconesInterface.alerte}
+        fond="bg-peche"
+        ton="terre"
+        titre={t('aPropos.limites')}
+        testID="carte-limites"
+        lignes={limites.map(({ cle, icone }) => (
+          <LigneListe key={cle} testID={`a-propos-${cle}`} icone={icone} titre={t(`aPropos.${cle}`)} />
+        ))}
+      />
 
-        <View className="gap-2">
-          <View className="px-ecran">
-            <Texte variante="titre-3">{t('aPropos.versions')}</Texte>
-          </View>
-          <CarteListe>
-            <LigneListe testID="version-app" titre={t('aPropos.versionApp')} valeur={version} />
+      <CarteReglage
+        icone={iconesInterface.info}
+        fond="bg-lilas"
+        ton="indigo"
+        titre={t('aPropos.versions')}
+        testID="carte-versions"
+        lignes={
+          <>
+            <LigneListe testID="version-app" icone={iconesInterface.themeTelephone} titre={t('aPropos.versionApp')} valeur={version} />
             <LigneListe
               testID="version-contenus"
+              icone={iconesMetier.comprendre}
               titre={t('aPropos.versionContenus', { version: versionContenus })}
               sousTitre={t('aPropos.etatContenus', { valides: nbValides, total: contenusMedicaux.length })}
             />
-          </CarteListe>
-        </View>
+          </>
+        }
+      />
 
-        <View className="gap-2">
-          <View className="gap-1 px-ecran">
-            <Texte variante="titre-3">{t('aPropos.sources')}</Texte>
-            <Texte variante="petit" ton="encre-douce">
-              {t('aPropos.sourcesAide')}
-            </Texte>
-          </View>
-          <CarteListe>
-            {sources.map((s) => (
-              <LigneListe
-                key={s.url}
-                icone={iconesInterface.info}
-                titre={s.source}
-                sousTitre={s.url}
-                onPress={() => void Linking.openURL(s.url)}
-              />
-            ))}
-          </CarteListe>
-        </View>
-      </View>
+      <CarteReglage
+        icone={iconesInterface.informations}
+        fond="bg-rose-pale"
+        ton="indigo"
+        titre={t('aPropos.sources')}
+        aide={t('aPropos.sourcesAide')}
+        testID="carte-sources"
+        lignes={sources.map((s) => (
+          <LigneListe
+            key={s.url}
+            icone={iconesInterface.ouvrir}
+            titre={s.source}
+            sousTitre={s.url}
+            onPress={() => void Linking.openURL(s.url)}
+          />
+        ))}
+      />
     </Ecran>
   );
 }

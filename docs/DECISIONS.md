@@ -309,3 +309,11 @@ L'écran Aide reprend le langage de D58 à D67, sans nouvelle chaîne :
 - **Annuaire rempli** : une carte par type de structure (centre de santé, pharmacie, hôpital, soutien), dans cet ordre, sans carte pour un type absent. La pharmacie a le comprimé sur fond pêche ; les autres types ont le soin sur fond lilas ou rose pâle. Chaque structure est une ligne : nom, puis adresse, numéro et horaires tels que fournis par l'annuaire. Le type n'y est plus répété, puisque la carte le nomme. Le bandeau « Non validé » reste au-dessus.
 
 Rien n'est inventé : le test du cas rempli utilise une structure fictive, déclarée dans le test seulement.
+
+### D69. Écran À propos au design du Profil
+L'écran À propos reprend le langage de D58 à D68, sans nouvelle chaîne :
+- **Ce que Bomwasi ne fait pas** : `CarteReglage` à pastille pêche (alerte). Les quatre limites deviennent des lignes informatives, chacune avec son icône : soin (avis médical), calendrier (prévisions), bouclier (protection), verrou (données).
+- **Versions** : carte à pastille lilas (info). Ligne de l'application (téléphone, numéro de version à droite) et ligne des contenus médicaux (livre ouvert) avec leur état de validation.
+- **Sources** : carte à pastille rose pâle (bibliothèque). L'aide « nécessite une connexion » passe sous le titre. Chaque source s'ouvre dans le navigateur ; son icône devient la flèche « ouvrir » au lieu de « info ».
+
+Les identifiants de test et les textes ne changent pas.

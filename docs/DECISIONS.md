@@ -164,3 +164,12 @@ Sur demande, les tirets de l'anneau sont retirés. La SPEC (§126) prévoit une 
 La bande montre le cycle : sous chaque jour, un repère aux couleurs de l'anneau (trait plein pour les règles notées, trait pâle pour les règles estimées, trait bleu pour la période fertile estimée, point pour des traces), annoncé aussi au lecteur d'écran (« règles notées », « période fertile estimée »…). Un jour noté a son chiffre dans un disque plein, qui remplace la coche : celle-ci masquait le chiffre sur les cases étroites. Les jours à venir ont un chiffre atténué.
 Mouvement : à chaque arrivée sur l'onglet, les jours apparaissent en onde depuis aujourd'hui, dont la pastille surgit avec un léger ressort ; les repères s'étirent, le disque d'un jour noté surgit à l'enregistrement, chaque jour rétrécit à l'appui. Mouvement réduit : affichage direct.
 Aujourd'hui (révisé sur demande) : la pastille jaune large, bordée, avec le mot « Aujourd'hui », est remplacée par une capsule verticale de la même largeur que les autres jours, en dégradé rose pâle vers lilas avec une ombre douce ; elle porte l'initiale du jour comme ses voisins. « Aujourd'hui » reste annoncé au lecteur d'écran (état sélectionné et libellé).
+
+### D49. Barre d'onglets animée, avec ses états
+La barre sort de `app/(onglets)/_layout.tsx` vers `src/features/navigation/BarreOnglets.tsx` (testable). React Native n'a ni pseudo-éléments ni `:hover` ; les équivalents demandés sont des vues et des événements :
+- avant (`::before`) : une pastille lilas glisse avec un ressort derrière l'icône de l'onglet actif, placée d'après la mesure de chaque entrée ;
+- après (`::after`) : un point `terre` sous le libellé de l'onglet actif, qui surgit à la sélection ; l'icône actif rebondit une fois ;
+- actif (appui) : l'entrée rétrécit puis revient (`usePression`) ; le bouton « Noter » aussi ;
+- survol (souris, pavé, stylet ; web et tablettes) : voile léger sur l'entrée et icône qui monte de 2 dp ; sur « Noter », le bouton monte et le + pivote d'un quart de tour ;
+- focus clavier : anneau `pervenche`, seulement pour une navigation au clavier (`:focus-visible` sur le web, pas après un clic).
+L'onglet actif reste signalé par la couleur, la pastille, le point et l'état sélectionné lu au lecteur d'écran (jamais la couleur seule). Mouvement réduit : la pastille se place sans glisser, rien ne rebondit ni ne monte ; voile et anneau restent.

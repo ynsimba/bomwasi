@@ -15,11 +15,15 @@ export function libelleAttente(ms: number, t: (cle: 'duree.secondes' | 'duree.mi
   return secondes < 60 ? t('duree.secondes', { n: secondes }) : t('duree.minutes', { n: Math.ceil(secondes / 60) });
 }
 
-/** Écran de verrouillage posé au-dessus de l'application (l'état de navigation est conservé). */
+/**
+ * Connexion au compte local (D74) : écran posé au-dessus de l'application à
+ * chaque ouverture (l'état de navigation est conservé).
+ */
 export function Verrou() {
   const { t } = useTranslation();
   const coffre = useSession((s) => s.base?.coffre ?? null);
   const biometrie = useSession((s) => s.reglages.biometrie);
+  const pseudo = useSession((s) => s.reglages.pseudo);
   const deverrouiller = useSession((s) => s.deverrouiller);
   const [erreur, setErreur] = useState<string | null>(null);
   const [attente, setAttente] = useState(0);
@@ -79,9 +83,18 @@ export function Verrou() {
   return (
     <View style={StyleSheet.absoluteFill} className="bg-fond" testID="verrou" accessibilityViewIsModal>
       <SafeAreaView edges={['top', 'bottom']} className="flex-1 justify-center gap-6 px-ecran">
-        <View className="items-center gap-2">
-          <Icone icone={iconesMetier.verrou} taille={24} ton="indigo" />
-          <Texte variante="titre-3">{t('app.nom')}</Texte>
+        <View className="items-center gap-3">
+          <View className="h-14 w-14 items-center justify-center rounded-full bg-lilas">
+            <Icone icone={iconesMetier.verrou} taille={24} ton="indigo" />
+          </View>
+          <View className="items-center gap-1">
+            <Texte variante="petit" ton="encre-douce">
+              {t('verrou.seConnecter')}
+            </Texte>
+            <Texte variante="titre-2" accessibilityRole="header" className="text-center" testID="verrou-salutation">
+              {pseudo ? t('verrou.bonRetour', { pseudo }) : t('verrou.bonRetourAnonyme')}
+            </Texte>
+          </View>
         </View>
         <ClavierPin
           titre={t('verrou.titre')}

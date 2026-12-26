@@ -95,7 +95,8 @@ export const useSession = create<Session>()((set, get) => ({
         ...donnees,
         base,
         pinActif,
-        verrouille: pinActif && donnees.reglages.demarrageTermine,
+        // Le compte local existe dès que le code est créé : il est demandé même au milieu du démarrage (D74).
+        verrouille: pinActif,
         jour: aujourdhui(),
         phase: donnees.reglages.demarrageTermine ? 'pret' : 'demarrage',
       });

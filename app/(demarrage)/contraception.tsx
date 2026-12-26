@@ -1,25 +1,47 @@
+import { useState } from 'react';
 import { View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { randomUUID } from 'expo-crypto';
 import { useTranslation } from 'react-i18next';
 
 import { typesMethode } from '@/domain/types';
-import { NB_ETAPES_DEMARRAGE, useBrouillonDemarrage } from '@/features/session/demarrage';
-import { Bouton, Ecran, Puce } from '@/ui';
+import { NB_ETAPES_DEMARRAGE, terminerDemarrage, useBrouillonDemarrage } from '@/features/session/demarrage';
+import { useSession } from '@/features/session/session';
+import { Bandeau, Bouton, Ecran, Puce } from '@/ui';
 
 export default function ContraceptionDemarrage() {
   const { t } = useTranslation();
   const router = useRouter();
   const methode = useBrouillonDemarrage((s) => s.methode);
   const modifier = useBrouillonDemarrage((s) => s.modifier);
+  const [occupe, setOccupe] = useState(false);
+  const [erreur, setErreur] = useState(false);
+
+  /** Dernière question : enregistre les réponses puis ouvre l'application. */
+  const terminer = async () => {
+    setOccupe(true);
+    setErreur(false);
+    try {
+      const s = useSession.getState();
+      if (!s.base) throw new Error('Base fermée');
+      await terminerDemarrage(s.base.depot, useBrouillonDemarrage.getState(), s.jour, { nouvelId: randomUUID });
+      await s.recharger();
+      useBrouillonDemarrage.getState().reinitialiser();
+      router.replace('/');
+    } catch {
+      setErreur(true);
+      setOccupe(false);
+    }
+  };
 
   return (
     <Ecran
       testID="ecran-contraception-demarrage"
       onRetour={() => router.back()}
-      surtitre={t('commun.etape', { n: 6, total: NB_ETAPES_DEMARRAGE })}
+      surtitre={t('commun.etape', { n: 4, total: NB_ETAPES_DEMARRAGE })}
       titre={t('demarrage.contraception.titre')}
       intro={t('demarrage.contraception.aide')}
-      pied={<Bouton testID="contraception-continuer" libelle={t('commun.continuer')} onPress={() => router.push('/protection')} />}
+      pied={<Bouton testID="contraception-continuer" libelle={t('commun.continuer')} chargement={occupe} onPress={() => void terminer()} />}
     >
       <View accessibilityRole="radiogroup" className="gap-2 px-ecran pt-4">
         {typesMethode.map((m) => (
@@ -33,6 +55,7 @@ export default function ContraceptionDemarrage() {
           />
         ))}
       </View>
+      {erreur ? <Bandeau marge ton="attention" message={t('commun.erreur')} /> : null}
     </Ecran>
   );
 }

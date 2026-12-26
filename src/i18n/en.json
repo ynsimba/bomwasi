@@ -132,16 +132,51 @@
     "autre": "Other"
   },
   "demarrage": {
-    "bienvenue": {
+    "presentation": {
+      "passer": "Skip",
+      "suivant": "Next",
+      "commencer": "Get started",
+      "pagination": "Screen {{n}} of {{total}}",
+      "langue": "Choose your language",
       "promesse": "Track your cycle and your contraception, privately, even offline.",
-      "langue": "Language",
-      "commencer": "Get started"
+      "cycleTitre": "Your cycle, in ranges",
+      "cycleTexte": "Bomwasi estimates your next dates with a margin and tells you how reliable the estimate is.",
+      "cyclePoint": "The more you note, the narrower the ranges get.",
+      "contraceptionTitre": "Your contraception, never forgotten",
+      "contraceptionTexte": "Follow your method, your pill pack and your renewals.",
+      "contraceptionPoint": "Reminders stay discreet: their text never says what they are about."
+    },
+    "compte": {
+      "titre": "Your Bomwasi account",
+      "intro": "Your account stays on this phone. No e-mail, no online password: a first name and a code are enough.",
+      "creer": "Create my account",
+      "creerTexte": "A first name or nickname, then a 6-digit code.",
+      "existant": "I already have an account",
+      "existantTexte": "Log in",
+      "horsLigne": "Works without an internet connection.",
+      "rienEnvoye": "Nothing is sent, neither your name nor your code.",
+      "code": "Your code is asked for every time you open Bomwasi."
+    },
+    "creer": {
+      "titre": "What should we call you?",
+      "aide": "Bomwasi will use it to greet you.",
+      "champ": "First name or nickname",
+      "champAide": "Only visible on this phone.",
+      "erreur": "Write a first name or nickname.",
+      "bienvenue": "Welcome, {{pseudo}}!",
+      "suite": "Four more questions to adapt Bomwasi to your cycle."
+    },
+    "connexion": {
+      "titre": "No account on this phone",
+      "texte": "Your Bomwasi account is kept on the phone where it was created. Nothing is online: it cannot be opened from another device.",
+      "aide": "On this phone, create a new account to get started.",
+      "creer": "Create an account here"
     },
     "confidentialite": {
       "titre": "Your data stays on this phone",
       "stocke": "Bomwasi keeps your cycle notes, your method and your reminders.",
       "ou": "Everything is saved on this phone, in an encrypted database.",
-      "jamais": "No health data is sent. No account, no ads, no tracking.",
+      "jamais": "No health data is sent. No online account, no ads, no tracking.",
       "controle": "You can export or delete everything at any time, from the Me tab.",
       "apercuWeb": "Web preview: nothing is kept after the page is reloaded."
     },
@@ -170,11 +205,6 @@
       "aide": "You can change it at any time."
     },
     "protection": {
-      "titre": "Protect access to Bomwasi",
-      "aide": "A 6-digit code will be asked for every time you open the app.",
-      "creer": "Create a code",
-      "sansCode": "Continue without a code",
-      "sansCodeExplication": "Without a code, anyone who uses your phone can open Bomwasi and read your notes. You can create one later in Me.",
       "saisir": "Choose a 6-digit code",
       "confirmer": "Enter it once more",
       "different": "The two codes don’t match. Start again.",
@@ -183,7 +213,6 @@
       "biometrieAide": "Your code will always work too.",
       "activer": "Turn on",
       "plusTard": "Not now",
-      "terminer": "Finish",
       "pret": "Your code is saved."
     }
   },
@@ -199,7 +228,10 @@
     "confirmerTexte": "Your notes, your method, your reminders and your code will be deleted from this phone. This cannot be undone.",
     "confirmer": "Yes, delete everything permanently",
     "biometriePrompt": "Unlock Bomwasi",
-    "masque": "Content hidden"
+    "masque": "Content hidden",
+    "bonRetour": "Welcome back, {{pseudo}}",
+    "bonRetourAnonyme": "Welcome back",
+    "seConnecter": "Log in"
   },
   "erreurBase": {
     "titre": "Unable to open your data",
@@ -245,6 +277,8 @@
     "rappelLe": "{{date}} at {{heure}}",
     "bonjour": "Hello!",
     "bonsoir": "Good evening!",
+    "bonjourPseudo": "Hello, {{pseudo}}!",
+    "bonsoirPseudo": "Good evening, {{pseudo}}!",
     "carteNoter": "Note my day",
     "carteTendances": "My trends",
     "anneau": {
@@ -566,6 +600,8 @@
   },
   "profil": {
     "titre": "Profile",
+    "pseudo": "First name or nickname",
+    "pseudoAide": "Used to greet you. Only visible on this phone.",
     "durees": "Reference lengths",
     "dureesAide": "Used until your notes are enough to calculate your own.",
     "taille": "Text size",
@@ -584,18 +620,14 @@
     "creerCode": "Create a code",
     "creerCodeAide": "A 6-digit code will be asked for when the app opens.",
     "changerCode": "Change the code",
-    "supprimerCode": "Remove the code",
-    "supprimerCodeAide": "The app will open without protection.",
     "parcours": {
       "creer": "Create a code",
-      "changer": "Change the code",
-      "supprimer": "Remove the code"
+      "changer": "Change the code"
     },
     "saisirActuel": "Enter your current code",
     "codeIncorrect": "Incorrect code.",
     "codeCree": "Code created.",
     "codeChange": "Code changed.",
-    "codeSupprime": "Code removed.",
     "biometrie": "Unlock with fingerprint or face",
     "biometrieAide": "The code is still asked for if recognition fails.",
     "biometriePrompt": "Confirm to turn on biometric unlock",
@@ -658,7 +690,7 @@
     "limite1": "Bomwasi does not replace medical advice. If in doubt or in pain, see a health worker.",
     "limite2": "Predictions are estimates, always given as a range. They never say that a day carries no risk of pregnancy.",
     "limite3": "Bomwasi protects neither against pregnancy nor against infections: only a contraceptive method does that, and only condoms protect against sexually transmitted infections.",
-    "limite4": "Your data never leaves this phone: no account, no ads, no measurement tools.",
+    "limite4": "Your data never leaves this phone: no online account, no ads, no measurement tools.",
     "versions": "Versions",
     "versionApp": "App",
     "versionContenus": "Medical content, version {{version}}",

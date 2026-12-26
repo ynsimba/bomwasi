@@ -20,7 +20,7 @@ export default function Durees() {
     <Ecran
       testID="ecran-durees"
       onRetour={() => router.back()}
-      surtitre={t('commun.etape', { n: 5, total: NB_ETAPES_DEMARRAGE })}
+      surtitre={t('commun.etape', { n: 3, total: NB_ETAPES_DEMARRAGE })}
       titre={t('demarrage.durees.titre')}
       intro={t('demarrage.durees.aide')}
       pied={<Bouton testID="durees-continuer" libelle={t('commun.continuer')} onPress={() => router.push('/contraception')} />}

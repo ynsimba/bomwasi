@@ -2,8 +2,13 @@ import { Redirect } from 'expo-router';
 
 import { useSession } from '@/features/session/session';
 
-/** Aiguillage : démarrage tant qu'il n'est pas terminé, sinon l'accueil. */
+/**
+ * Aiguillage : l'accueil quand le démarrage est terminé ; sinon les questions
+ * si le compte local existe déjà, la présentation sinon (D74).
+ */
 export default function Entree() {
   const phase = useSession((s) => s.phase);
-  return <Redirect href={phase === 'pret' ? '/aujourdhui' : '/bienvenue'} />;
+  const pinActif = useSession((s) => s.pinActif);
+  if (phase === 'pret') return <Redirect href="/aujourdhui" />;
+  return <Redirect href={pinActif ? '/naissance' : '/presentation'} />;
 }

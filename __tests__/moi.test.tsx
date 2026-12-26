@@ -1,7 +1,7 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import * as Notifications from 'expo-notifications';
 
-import Bienvenue from '../app/(demarrage)/bienvenue';
+import Presentation from '../app/(demarrage)/presentation';
 import OngletMoi from '../app/(onglets)/moi';
 import EcranAPropos from '../app/a-propos';
 import EcranAide from '../app/aide';
@@ -128,8 +128,8 @@ describe('Profil', () => {
     expect(screen.getByTestId('profil-langue-ln').props.accessibilityState).toEqual({ checked: false });
   });
 
-  it('bienvenue : trois langues, chacune écrite dans sa langue ; l’anglais traduit tout l’écran', async () => {
-    await rendre(<Bienvenue />);
+  it('présentation : trois langues, chacune écrite dans sa langue ; l’anglais traduit tout l’écran', async () => {
+    await rendre(<Presentation />);
     expect(screen.getByLabelText('Langue').props.accessibilityRole).toBe('radiogroup');
     for (const [id, nom, salut] of [
       ['langue-fr', 'Français', 'Bonjour !'],
@@ -143,7 +143,8 @@ describe('Profil', () => {
     expect(i18n.language).toBe('en');
     expect(usePreferences.getState().langue).toBe('en');
     expect(useBrouillonDemarrage.getState().langue).toBe('en');
-    expect(screen.getByText('Get started')).toBeTruthy();
+    expect(screen.getByText('Next')).toBeTruthy();
+    expect(screen.getByText('Skip')).toBeTruthy();
     expect(screen.getByTestId('langue-en').props.accessibilityState).toEqual({ checked: true });
     await act(async () => {
       usePreferences.getState().choisirLangue('fr');
@@ -182,7 +183,7 @@ describe('Confidentialité', () => {
     expect(screen.getByText('Code changé.')).toBeTruthy();
   });
 
-  it('biométrie, délai, captures ; supprimer le code désactive la biométrie', async () => {
+  it('biométrie, délai, captures ; le code du compte se change mais ne se supprime pas', async () => {
     await definirPin(coffre, '123456', aleatoire);
     await act(async () => {
       await useSession.getState().actualiserPin();
@@ -195,11 +196,10 @@ describe('Confidentialité', () => {
     await fireEvent.press(screen.getByTestId('securite-captures'));
     expect(useSession.getState().reglages.bloquerCaptures).toBe(false);
 
-    await fireEvent.press(screen.getByTestId('supprimer-code'));
-    await taper('123456');
-    expect(useSession.getState().pinActif).toBe(false);
-    expect(useSession.getState().reglages.biometrie).toBe(false);
-    expect(await coffre.lire(clesCoffre.pin)).toBeNull();
+    expect(screen.getByTestId('changer-code')).toBeTruthy();
+    expect(screen.queryByTestId('supprimer-code')).toBeNull();
+    expect(screen.queryByTestId('creer-code')).toBeNull();
+    expect(await coffre.lire(clesCoffre.pin)).not.toBeNull();
   });
 });
 

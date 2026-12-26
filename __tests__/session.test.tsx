@@ -8,7 +8,7 @@ import { ErreurVersionBase } from '@/data/migrations';
 import { ouvrirBase } from '@/data/ouvrir';
 import { definirPin } from '@/features/confidentialite/pin';
 import { libelleAttente, Verrou } from '@/features/confidentialite/Verrou';
-import { bornesAnnee, brouillonInitial, terminerDemarrage } from '@/features/session/demarrage';
+import { bornesAnnee, brouillonInitial, nettoyerPseudo, terminerDemarrage } from '@/features/session/demarrage';
 import { estHormonale, methodeCourante, plaquetteEnCours, predictionDe } from '@/features/session/selecteurs';
 import { useSession } from '@/features/session/session';
 import i18n from '@/i18n';
@@ -59,7 +59,7 @@ describe('machine d’état de la session', () => {
       base.depot,
       { ...brouillonInitial(), langue: 'ln', derniereRegles: '2026-12-01', dureeCycle: 30, methode: 'pilule_progestative' },
       '2026-12-10',
-      { biometrie: false, nouvelId: () => 'm1' },
+      { nouvelId: () => 'm1' },
     );
     await useSession.getState().recharger();
     const s = useSession.getState();
@@ -71,10 +71,12 @@ describe('machine d’état de la session', () => {
 
   it('sans méthode ni date : rien n’est créé', async () => {
     const base = nouvelleBase();
-    await terminerDemarrage(base.depot, brouillonInitial(), '2026-12-10', { biometrie: true, nouvelId: () => 'x' });
+    await base.depot.modifierReglages({ biometrie: true, pseudo: 'Amani' });
+    await terminerDemarrage(base.depot, brouillonInitial(), '2026-12-10', { nouvelId: () => 'x' });
     expect(await base.depot.lireJournal()).toEqual([]);
     expect(await base.depot.lireMethodes()).toEqual([]);
-    expect((await base.depot.lireReglages()).biometrie).toBe(true);
+    // Le compte (biométrie, pseudo) choisi avant les questions est conservé.
+    expect(await base.depot.lireReglages()).toMatchObject({ biometrie: true, pseudo: 'Amani' });
   });
 
   it('avec un PIN : verrouillée à l’ouverture, puis déverrouillage', async () => {
@@ -88,6 +90,14 @@ describe('machine d’état de la session', () => {
     expect(useSession.getState().verrouille).toBe(false);
     useSession.getState().verrouiller();
     expect(useSession.getState().verrouille).toBe(true);
+  });
+
+  it('compte créé mais questions non terminées : le code est demandé à la réouverture (D74)', async () => {
+    const base = nouvelleBase();
+    await definirPin(base.coffre, '135790', aleatoire);
+    ouvrir.mockResolvedValue(base);
+    await useSession.getState().demarrer();
+    expect(useSession.getState()).toMatchObject({ phase: 'demarrage', pinActif: true, verrouille: true });
   });
 
   it('sans PIN, verrouiller ne fait rien', async () => {
@@ -169,15 +179,21 @@ describe('sélecteurs', () => {
     expect(plaquetteEnCours({ methodes: [m('a', '2026-01-01', null, 'implant')], plaquettes }, '2026-12-05')).toBeNull();
   });
 
+  it('prénom ou surnom : espaces réduits, 30 caractères au plus, vide refusé', () => {
+    expect(nettoyerPseudo('  Amani   Neema ')).toBe('Amani Neema');
+    expect(nettoyerPseudo('   ')).toBeNull();
+    expect(nettoyerPseudo('a'.repeat(40))).toHaveLength(30);
+  });
+
   it('bornes de l’année de naissance', () => {
     expect(bornesAnnee(2026)).toEqual({ min: 1956, max: 2018 });
   });
 });
 
 describe('écran de verrouillage', () => {
-  async function preparer() {
+  async function preparer(pseudo = '') {
     const base = nouvelleBase();
-    await base.depot.modifierReglages({ demarrageTermine: true });
+    await base.depot.modifierReglages({ demarrageTermine: true, pseudo });
     await definirPin(base.coffre, '135790', aleatoire);
     ouvrir.mockResolvedValue(base);
     await useSession.getState().demarrer();
@@ -198,6 +214,19 @@ describe('écran de verrouillage', () => {
       await new Promise((r) => setTimeout(r, 50));
     });
     expect(useSession.getState().verrouille).toBe(false);
+  });
+
+  it('se connecter : salue le compte par son prénom, sinon sans prénom', async () => {
+    await preparer();
+    await rendre(<Verrou />);
+    expect(screen.getByText('Se connecter')).toBeTruthy();
+    expect(screen.getByText('Bon retour')).toBeTruthy();
+  });
+
+  it('se connecter avec un prénom', async () => {
+    await preparer('Amani');
+    await rendre(<Verrou />);
+    expect(screen.getByText('Bon retour, Amani')).toBeTruthy();
   });
 
   it('propose l’effacement en deux étapes si le code est oublié', async () => {

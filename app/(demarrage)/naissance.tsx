@@ -4,13 +4,15 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { bornesAnnee, NB_ETAPES_DEMARRAGE, useBrouillonDemarrage } from '@/features/session/demarrage';
-import { Bouton, Champ, Ecran } from '@/ui';
+import { useSession } from '@/features/session/session';
+import { Bandeau, Bouton, Champ, Ecran } from '@/ui';
 
 export default function Naissance() {
   const { t } = useTranslation();
   const router = useRouter();
   const annee = useBrouillonDemarrage((s) => s.anneeNaissance);
   const modifier = useBrouillonDemarrage((s) => s.modifier);
+  const pseudo = useSession((s) => s.reglages.pseudo);
   const [saisie, setSaisie] = useState(annee === null ? '' : String(annee));
   const [tente, setTente] = useState(false);
   const { min, max } = bornesAnnee(new Date().getFullYear());
@@ -29,8 +31,7 @@ export default function Naissance() {
   return (
     <Ecran
       testID="ecran-naissance"
-      onRetour={() => router.back()}
-      surtitre={t('commun.etape', { n: 3, total: NB_ETAPES_DEMARRAGE })}
+      surtitre={t('commun.etape', { n: 1, total: NB_ETAPES_DEMARRAGE })}
       titre={t('demarrage.naissance.titre')}
       intro={t('demarrage.naissance.aide')}
       pied={
@@ -48,6 +49,11 @@ export default function Naissance() {
         </>
       }
     >
+      {pseudo ? (
+        <View className="px-ecran pt-4">
+          <Bandeau ton="succes" message={`${t('demarrage.creer.bienvenue', { pseudo })} ${t('demarrage.creer.suite')}`} />
+        </View>
+      ) : null}
       <View className="px-ecran pt-4">
         <Champ
           testID="champ-annee"

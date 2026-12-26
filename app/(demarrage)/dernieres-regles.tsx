@@ -20,7 +20,7 @@ export default function DernieresRegles() {
     <Ecran
       testID="ecran-dernieres-regles"
       onRetour={() => router.back()}
-      surtitre={t('commun.etape', { n: 4, total: NB_ETAPES_DEMARRAGE })}
+      surtitre={t('commun.etape', { n: 2, total: NB_ETAPES_DEMARRAGE })}
       titre={t('demarrage.regles.titre')}
       intro={t('demarrage.regles.aide')}
       pied={

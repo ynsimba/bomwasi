@@ -132,16 +132,51 @@
     "autre": "Mosusu"
   },
   "demarrage": {
-    "bienvenue": {
+    "presentation": {
+      "passer": "Kolekisa",
+      "suivant": "Oyo ekolanda",
+      "commencer": "Kobanda",
+      "pagination": "Lokasa {{n}} na {{total}}",
+      "langue": "Pona lokota na yo",
       "promesse": "Landa sánzá na yo mpe contraception na yo, na kobombama, ata soki internet ezali te.",
-      "langue": "Lokota",
-      "commencer": "Kobanda"
+      "cycleTitre": "Cycle na yo, na bandelo",
+      "cycleTexte": "Bomwasi esakolaka mikolo na yo oyo ekoya na bandelo, mpe eyebisaka yo soki bosakoli yango ezali ya solo mingi to te.",
+      "cyclePoint": "Soki okomi mingi, bandelo ekokóma mikuse.",
+      "contraceptionTitre": "Contraception na yo, kobosana te",
+      "contraceptionTexte": "Landa méthode na yo, plaquette na yo mpe bozongisi na yo.",
+      "contraceptionPoint": "Bokundoli ebombamaka : makomi na yango elobaka te likambo nini."
+    },
+    "compte": {
+      "titre": "Compte na yo ya Bomwasi",
+      "intro": "Compte na yo etikalaka na telefone oyo. E-mail te, mot de passe ya internet te : nkombo mpe code ekoki.",
+      "creer": "Kosala compte na ngai",
+      "creerTexte": "Nkombo to kombo ya bolingo, sima code ya mituya 6.",
+      "existant": "Nazali na compte",
+      "existantTexte": "Kokota",
+      "horsLigne": "Esalaka ata soki internet ezali te.",
+      "rienEnvoye": "Eloko moko te etindamaka, nkombo na yo te, code na yo te.",
+      "code": "Code na yo esɛngamaka ntango nyonso ofungoli Bomwasi."
+    },
+    "creer": {
+      "titre": "Tobenga yo ndenge nini ?",
+      "aide": "Bomwasi ekosalela yango mpo na kopesa yo mbote.",
+      "champ": "Nkombo to kombo ya bolingo",
+      "champAide": "Emonanaka kaka na telefone oyo.",
+      "erreur": "Koma nkombo to kombo ya bolingo.",
+      "bienvenue": "Boyei malamu, {{pseudo}} !",
+      "suite": "Mituna minei lisusu mpo na kobongisa Bomwasi na cycle na yo."
+    },
+    "connexion": {
+      "titre": "Compte ezali te na telefone oyo",
+      "texte": "Compte na yo ya Bomwasi ebombami na telefone oyo esalemaki. Eloko moko te ezali na internet : ekoki kofungwama na telefone mosusu te.",
+      "aide": "Na telefone oyo, sala compte ya sika mpo na kobanda.",
+      "creer": "Kosala compte awa"
     },
     "confidentialite": {
       "titre": "Ba sango na yo etikalaka na telefone oyo",
       "stocke": "Bomwasi ebombaka makomi ya sánzá na yo, méthode na yo mpe bokundoli na yo.",
       "ou": "Nyonso ebombami na telefone oyo, na esika ya kokangama na sekele.",
-      "jamais": "Sango moko te ya nzoto etindamaka. Compte te, piblisite te, bolandi te.",
+      "jamais": "Sango moko te ya nzoto etindamaka. Compte ya internet te, piblisite te, bolandi te.",
       "controle": "Okoki kobimisa to kolongola nyonso ntango nyonso, na Ngai.",
       "apercuWeb": "Bomoni ya web : eloko moko te ebombamaka soki ozongisi lokasa."
     },
@@ -170,11 +205,6 @@
       "aide": "Okoki kobongola yango ntango nyonso."
     },
     "protection": {
-      "titre": "Batela bokoti na Bomwasi",
-      "aide": "Code ya mituya 6 ekosɛngama ntango nyonso okofungola.",
-      "creer": "Kosala code",
-      "sansCode": "Kokoba na code te",
-      "sansCodeExplication": "Soki code ezali te, moto nyonso oyo asaleli telefone na yo akoki kofungola Bomwasi mpe kotánga makomi na yo. Okoki kosala yango na nsima na Ngai.",
       "saisir": "Pona code ya mituya 6",
       "confirmer": "Koma yango lisusu",
       "different": "Ba code mibale ekokani te. Banda lisusu.",
@@ -183,7 +213,6 @@
       "biometrieAide": "Code na yo ekosalaka ntango nyonso.",
       "activer": "Kopelisa",
       "plusTard": "Sikoyo te",
-      "terminer": "Kosilisa",
       "pret": "Code na yo ebombami."
     }
   },
@@ -199,7 +228,10 @@
     "confirmerTexte": "Makomi na yo, méthode na yo, bokundoli na yo mpe code na yo ekolongwa na telefone oyo. Ekozonga lisusu te.",
     "confirmer": "Iyo, longola nyonso libela",
     "biometriePrompt": "Kofungola Bomwasi",
-    "masque": "Makambo ebombami"
+    "masque": "Makambo ebombami",
+    "bonRetour": "Boyei malamu lisusu, {{pseudo}}",
+    "bonRetourAnonyme": "Boyei malamu lisusu",
+    "seConnecter": "Kokota"
   },
   "erreurBase": {
     "titre": "Tokoki kofungola ba sango na yo te",
@@ -245,6 +277,8 @@
     "rappelLe": "{{date}} na {{heure}}",
     "bonjour": "Mbote !",
     "bonsoir": "Mbote na mpokwa !",
+    "bonjourPseudo": "Mbote, {{pseudo}} !",
+    "bonsoirPseudo": "Mbote na mpokwa, {{pseudo}} !",
     "carteNoter": "Koma mokolo na ngai",
     "carteTendances": "Ndenge cycle na ngai ezali",
     "anneau": {
@@ -566,6 +600,8 @@
   },
   "profil": {
     "titre": "Profil",
+    "pseudo": "Nkombo to kombo ya bolingo",
+    "pseudoAide": "Esalelamaka mpo na kopesa yo mbote. Emonanaka kaka na telefone oyo.",
     "durees": "Ntango ya momesano",
     "dureesAide": "Esalelamaka soki makomi na yo ekoki naino te mpo na koyeba oyo na yo.",
     "taille": "Monene ya makomi",
@@ -584,18 +620,14 @@
     "creerCode": "Kosala code",
     "creerCodeAide": "Code ya motángo 6 ekosengama ntango ya kofungola.",
     "changerCode": "Kobongola code",
-    "supprimerCode": "Kolongola code",
-    "supprimerCodeAide": "Application ekofungwama kozanga libateli.",
     "parcours": {
       "creer": "Kosala code",
-      "changer": "Kobongola code",
-      "supprimer": "Kolongola code"
+      "changer": "Kobongola code"
     },
     "saisirActuel": "Koma code na yo ya sikoyo",
     "codeIncorrect": "Code ezali malamu te.",
     "codeCree": "Code esalemi.",
     "codeChange": "Code ebongwani.",
-    "codeSupprime": "Code elongolami.",
     "biometrie": "Kofungola na elembo ya mosapi to elongi",
     "biometrieAide": "Code ekosengama lisusu soki koyeba elongi to mosapi elongi te.",
     "biometriePrompt": "Ndimisa mpo na kofungola na elembo",
@@ -658,7 +690,7 @@
     "limite1": "Bomwasi ezwaka esika ya monganga te. Soki ozali na ntembe to pasi, kende epai ya monganga.",
     "limite2": "Makanisi ezali kaka bokanisi, epesamaka ntango nyonso na ndelo. Elobaka ata mokolo moko te ete mokolo moko ezali na likama ya zemi te.",
     "limite3": "Bomwasi ebatelaka te na zemi to na bokono : kaka lolenge ya contraception nde esalaka yango, mpe kaka kapoti nde ebatelaka na bokono ya kosangana.",
-    "limite4": "Ba données na yo ebimaka ata moke te na telefone oyo : compte te, publicité te, esaleli ya komeka te.",
+    "limite4": "Ba données na yo ebimaka ata moke te na telefone oyo : compte ya internet te, publicité te, esaleli ya komeka te.",
     "versions": "Ba version",
     "versionApp": "Application",
     "versionContenus": "Makomi ya monganga, version {{version}}",

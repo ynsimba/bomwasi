@@ -14,7 +14,8 @@ export interface BrouillonDemarrage {
   methode: TypeMethode;
 }
 
-export const NB_ETAPES_DEMARRAGE = 7;
+/** Questions posées après la création du compte (D74). */
+export const NB_ETAPES_DEMARRAGE = 4;
 export const DUREE_CYCLE_INITIALE = 28;
 export const DUREE_REGLES_INITIALE = 5;
 
@@ -45,12 +46,21 @@ export function bornesAnnee(anneeCourante: number): { min: number; max: number }
   return { min: anneeCourante - 70, max: anneeCourante - 8 };
 }
 
-/** Enregistre le parcours de démarrage. Le PIN est déjà dans le coffre. */
+/** Longueur maximale du prénom ou surnom du compte local. */
+export const LONGUEUR_PSEUDO = 30;
+
+/** Prénom ou surnom nettoyé, ou null s'il est vide. */
+export function nettoyerPseudo(saisie: string): string | null {
+  const propre = saisie.replace(/\s+/g, ' ').trim().slice(0, LONGUEUR_PSEUDO).trim();
+  return propre === '' ? null : propre;
+}
+
+/** Enregistre les réponses du démarrage. Le compte (pseudo, code, biométrie) existe déjà. */
 export async function terminerDemarrage(
   depot: Depot,
   b: BrouillonDemarrage,
   jour: DateCivile,
-  options: { biometrie: boolean; nouvelId: () => string },
+  options: { nouvelId: () => string },
 ): Promise<void> {
   if (b.derniereRegles) {
     await depot.enregistrerJour({
@@ -78,7 +88,6 @@ export async function terminerDemarrage(
     anneeNaissance: b.anneeNaissance,
     dureeCycle: b.dureeCycle,
     dureeRegles: b.dureeRegles,
-    biometrie: options.biometrie,
     demarrageTermine: true,
   });
 }

@@ -132,16 +132,51 @@
     "autre": "Autre"
   },
   "demarrage": {
-    "bienvenue": {
+    "presentation": {
+      "passer": "Passer",
+      "suivant": "Suivant",
+      "commencer": "Commencer",
+      "pagination": "Écran {{n}} sur {{total}}",
+      "langue": "Choisis ta langue",
       "promesse": "Suis ton cycle et ta contraception, en privé, même sans connexion.",
-      "langue": "Langue",
-      "commencer": "Commencer"
+      "cycleTitre": "Ton cycle, en fourchettes",
+      "cycleTexte": "Bomwasi estime tes prochaines dates avec une marge et te dit à quel point l’estimation est sûre.",
+      "cyclePoint": "Plus tu notes, plus les fourchettes se resserrent.",
+      "contraceptionTitre": "Ta contraception, sans oubli",
+      "contraceptionTexte": "Suis ta méthode, ta plaquette et tes renouvellements.",
+      "contraceptionPoint": "Les rappels restent discrets : leur texte ne dit jamais de quoi il s’agit."
+    },
+    "compte": {
+      "titre": "Ton compte Bomwasi",
+      "intro": "Ton compte reste sur ce téléphone. Pas d’e-mail, pas de mot de passe en ligne : un prénom et un code suffisent.",
+      "creer": "Créer mon compte",
+      "creerTexte": "Un prénom ou un surnom, puis un code à 6 chiffres.",
+      "existant": "J’ai déjà un compte",
+      "existantTexte": "Se connecter",
+      "horsLigne": "Fonctionne sans connexion internet.",
+      "rienEnvoye": "Rien n’est envoyé, ni ton prénom ni ton code.",
+      "code": "Ton code est demandé à chaque ouverture de Bomwasi."
+    },
+    "creer": {
+      "titre": "Comment t’appeler ?",
+      "aide": "Bomwasi l’utilisera pour te saluer.",
+      "champ": "Prénom ou surnom",
+      "champAide": "Visible seulement sur ce téléphone.",
+      "erreur": "Écris un prénom ou un surnom.",
+      "bienvenue": "Bienvenue, {{pseudo}} !",
+      "suite": "Encore quatre questions pour adapter Bomwasi à ton cycle."
+    },
+    "connexion": {
+      "titre": "Aucun compte sur ce téléphone",
+      "texte": "Ton compte Bomwasi est gardé sur le téléphone où il a été créé. Rien n’est en ligne : il ne peut pas être ouvert depuis un autre appareil.",
+      "aide": "Sur ce téléphone, crée un nouveau compte pour commencer.",
+      "creer": "Créer un compte ici"
     },
     "confidentialite": {
       "titre": "Tes données restent sur ce téléphone",
       "stocke": "Bomwasi garde tes notes de cycle, ta méthode et tes rappels.",
       "ou": "Tout est enregistré sur ce téléphone, dans une base chiffrée.",
-      "jamais": "Aucune donnée de santé n’est envoyée. Pas de compte, pas de publicité, pas de suivi.",
+      "jamais": "Aucune donnée de santé n’est envoyée. Pas de compte en ligne, pas de publicité, pas de suivi.",
       "controle": "Tu peux tout exporter ou tout effacer à tout moment, depuis l’onglet Moi.",
       "apercuWeb": "Aperçu web : rien n’est conservé après rechargement de la page."
     },
@@ -170,11 +205,6 @@
       "aide": "Tu pourras la changer à tout moment."
     },
     "protection": {
-      "titre": "Protège l’accès à Bomwasi",
-      "aide": "Un code à 6 chiffres sera demandé à chaque ouverture.",
-      "creer": "Créer un code",
-      "sansCode": "Continuer sans code",
-      "sansCodeExplication": "Sans code, toute personne qui utilise ton téléphone peut ouvrir Bomwasi et lire tes notes. Tu pourras en créer un plus tard dans Moi.",
       "saisir": "Choisis un code à 6 chiffres",
       "confirmer": "Saisis-le encore une fois",
       "different": "Les deux codes ne correspondent pas. Recommence.",
@@ -183,7 +213,6 @@
       "biometrieAide": "Ton code restera toujours utilisable.",
       "activer": "Activer",
       "plusTard": "Pas maintenant",
-      "terminer": "Terminer",
       "pret": "Ton code est enregistré."
     }
   },
@@ -199,7 +228,10 @@
     "confirmerTexte": "Tes notes, ta méthode, tes rappels et ton code seront supprimés de ce téléphone. C’est définitif.",
     "confirmer": "Oui, tout effacer définitivement",
     "biometriePrompt": "Déverrouiller Bomwasi",
-    "masque": "Contenu masqué"
+    "masque": "Contenu masqué",
+    "bonRetour": "Bon retour, {{pseudo}}",
+    "bonRetourAnonyme": "Bon retour",
+    "seConnecter": "Se connecter"
   },
   "erreurBase": {
     "titre": "Impossible d’ouvrir tes données",
@@ -245,6 +277,8 @@
     "rappelLe": "{{date}} à {{heure}}",
     "bonjour": "Bonjour !",
     "bonsoir": "Bonsoir !",
+    "bonjourPseudo": "Bonjour, {{pseudo}} !",
+    "bonsoirPseudo": "Bonsoir, {{pseudo}} !",
     "carteNoter": "Noter ma journée",
     "carteTendances": "Mes tendances",
     "anneau": {
@@ -566,6 +600,8 @@
   },
   "profil": {
     "titre": "Profil",
+    "pseudo": "Prénom ou surnom",
+    "pseudoAide": "Utilisé pour te saluer. Visible seulement sur ce téléphone.",
     "durees": "Durées de référence",
     "dureesAide": "Utilisées tant que tes notes ne suffisent pas à calculer les tiennes.",
     "taille": "Taille du texte",
@@ -584,18 +620,14 @@
     "creerCode": "Créer un code",
     "creerCodeAide": "Un code à 6 chiffres sera demandé à l’ouverture.",
     "changerCode": "Changer le code",
-    "supprimerCode": "Supprimer le code",
-    "supprimerCodeAide": "L’application s’ouvrira sans protection.",
     "parcours": {
       "creer": "Créer un code",
-      "changer": "Changer le code",
-      "supprimer": "Supprimer le code"
+      "changer": "Changer le code"
     },
     "saisirActuel": "Saisis ton code actuel",
     "codeIncorrect": "Code incorrect.",
     "codeCree": "Code créé.",
     "codeChange": "Code changé.",
-    "codeSupprime": "Code supprimé.",
     "biometrie": "Déverrouiller avec l’empreinte ou le visage",
     "biometrieAide": "Le code reste demandé si la reconnaissance échoue.",
     "biometriePrompt": "Confirme pour activer le déverrouillage biométrique",
@@ -658,7 +690,7 @@
     "limite1": "Bomwasi ne remplace pas un avis médical. En cas de doute ou de douleur, consulte un soignant.",
     "limite2": "Les prévisions sont des estimations, toujours données sous forme de fourchette. Elles ne disent jamais qu’un jour est sans risque de grossesse.",
     "limite3": "Bomwasi ne protège ni de la grossesse ni des infections : seule une méthode de contraception le fait, et seul le préservatif protège des infections sexuellement transmissibles.",
-    "limite4": "Tes données ne quittent jamais ce téléphone : pas de compte, pas de publicité, aucun outil de mesure.",
+    "limite4": "Tes données ne quittent jamais ce téléphone : pas de compte en ligne, pas de publicité, aucun outil de mesure.",
     "versions": "Versions",
     "versionApp": "Application",
     "versionContenus": "Contenus médicaux, version {{version}}",

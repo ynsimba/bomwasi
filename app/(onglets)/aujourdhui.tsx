@@ -35,6 +35,7 @@ export default function Aujourdhui() {
   const router = useRouter();
   const session = useSession();
   const { jour, journal } = session;
+  const pseudo = session.reglages.pseudo;
   const [saisie, setSaisie] = useState<{ date: DateCivile; flux?: Flux } | null>(null);
   // Chaque arrivée sur l'onglet rejoue la bande et retrace l'anneau ; hors de l'écran, la pulsation s'arrête.
   const [passage, setPassage] = useState(0);
@@ -74,7 +75,7 @@ export default function Aujourdhui() {
           </View>
           <View className="flex-1">
             <Texte variante="petit" ton="encre-douce">
-              {t(`accueil.${cleSalutation(new Date())}`)}
+              {pseudo ? t(`accueil.${cleSalutation(new Date())}Pseudo`, { pseudo }) : t(`accueil.${cleSalutation(new Date())}`)}
             </Texte>
             <Texte variante="titre-3">{libelleJourSemaine(t, jour)}</Texte>
           </View>

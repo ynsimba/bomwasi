@@ -44,7 +44,7 @@ __tests__/      tests jest
 
 ## Règles non négociables (SPEC §2)
 
-1. Hors ligne d'abord : tout marche en mode avion, sans compte.
+1. Hors ligne d'abord : tout marche en mode avion, sans compte en ligne (le compte est local, D74).
 2. Données locales chiffrées ; aucune donnée de santé ne quitte le téléphone ; aucun outil d'analyse, pub ou suivi.
 3. Notifications neutres : jamais « règles », « pilule », « rapport », « fertile », « grossesse ».
 4. Aucune promesse contraceptive (jamais « jour sans risque »).

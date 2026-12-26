@@ -6,8 +6,8 @@ import { useTranslation } from 'react-i18next';
 
 import type { Reglages } from '@/data/reglages';
 import { useSession } from '@/features/session/session';
-import { DUREE_CYCLE_INITIALE, DUREE_REGLES_INITIALE } from '@/features/session/demarrage';
-import { Apparition, Bandeau, CarteReglage, ChoixLangue, ChoixSegmente, Compteur, Ecran, iconesInterface, iconesMetier, Puce, Texte, type OptionSegment, useEntree } from '@/ui';
+import { DUREE_CYCLE_INITIALE, DUREE_REGLES_INITIALE, LONGUEUR_PSEUDO, nettoyerPseudo } from '@/features/session/demarrage';
+import { Apparition, Bandeau, CarteReglage, Champ, ChoixLangue, ChoixSegmente, Compteur, Ecran, iconesInterface, iconesMetier, Puce, Texte, type OptionSegment, useEntree } from '@/ui';
 
 const echelles = [1, 1.15, 1.3] as const;
 type Echelle = (typeof echelles)[number];
@@ -68,10 +68,16 @@ export default function EcranProfil() {
   const reglages = useSession((s) => s.reglages);
   const modifierReglages = useSession((s) => s.modifierReglages);
   const [erreur, setErreur] = useState(false);
+  const [saisiePseudo, setSaisiePseudo] = useState(reglages.pseudo);
+  const pseudoValide = nettoyerPseudo(saisiePseudo);
 
   const modifier = (modifs: Partial<Reglages>) => {
     setErreur(false);
     void modifierReglages(modifs).catch(() => setErreur(true));
+  };
+
+  const enregistrerPseudo = () => {
+    if (pseudoValide && pseudoValide !== reglages.pseudo) modifier({ pseudo: pseudoValide });
   };
 
   const themes: OptionSegment<Reglages['theme']>[] = [
@@ -95,6 +101,32 @@ export default function EcranProfil() {
   return (
     <Ecran testID="ecran-profil" onRetour={() => router.back()} titre={t('profil.titre')}>
       <View className="h-2" />
+
+      <CarteReglage
+        icone={iconesMetier.moi}
+        fond="bg-peche"
+        ton="terre"
+        titre={t('profil.pseudo')}
+        aide={t('profil.pseudoAide')}
+        testID="profil-section-pseudo"
+      >
+        <Champ
+          testID="profil-pseudo"
+          libelle={t('profil.pseudo')}
+          afficherLibelle={false}
+          value={saisiePseudo}
+          onChangeText={setSaisiePseudo}
+          onBlur={enregistrerPseudo}
+          onSubmitEditing={enregistrerPseudo}
+          maxLength={LONGUEUR_PSEUDO}
+          autoCapitalize="words"
+          autoCorrect={false}
+          autoComplete="off"
+          textContentType="nickname"
+          returnKeyType="done"
+          erreur={pseudoValide || saisiePseudo === reglages.pseudo ? null : t('demarrage.creer.erreur')}
+        />
+      </CarteReglage>
 
       <CarteReglage
         icone={iconesMetier.calendrier}

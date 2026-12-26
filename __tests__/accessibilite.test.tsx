@@ -6,13 +6,14 @@ import Aujourdhui from '../app/(onglets)/aujourdhui';
 import Calendrier from '../app/(onglets)/calendrier';
 import Contraception from '../app/(onglets)/contraception';
 import Moi from '../app/(onglets)/moi';
-import Bienvenue from '../app/(demarrage)/bienvenue';
-import DemarrageConfidentialite from '../app/(demarrage)/confidentialite';
+import Compte from '../app/(demarrage)/compte';
+import Connexion from '../app/(demarrage)/connexion';
+import CreerCompte from '../app/(demarrage)/creer-compte';
+import Presentation from '../app/(demarrage)/presentation';
 import DemarrageContraception from '../app/(demarrage)/contraception';
 import DernieresRegles from '../app/(demarrage)/dernieres-regles';
 import Durees from '../app/(demarrage)/durees';
 import Naissance from '../app/(demarrage)/naissance';
-import Protection from '../app/(demarrage)/protection';
 import APropos from '../app/a-propos';
 import Aide from '../app/aide';
 import Article from '../app/article/[id]';
@@ -144,13 +145,14 @@ beforeAll(async () => {
 
 // Toujours trois éléments : avec un paramètre de moins, Jest prendrait le dernier argument pour `done`.
 const ecrans: [string, ComponentType, Record<string, string>][] = [
-  ['bienvenue', Bienvenue, {}],
+  ['présentation', Presentation, {}],
+  ['compte', Compte, {}],
+  ['créer un compte', CreerCompte, {}],
+  ['connexion', Connexion, {}],
   ['naissance', Naissance, {}],
   ['dernières règles', DernieresRegles, {}],
   ['durées', Durees, {}],
   ['contraception (démarrage)', DemarrageContraception, {}],
-  ['protection', Protection, {}],
-  ['confidentialité (démarrage)', DemarrageConfidentialite, {}],
   ['aujourd’hui', Aujourdhui, {}],
   ['calendrier', Calendrier, {}],
   ['contraception', Contraception, {}],

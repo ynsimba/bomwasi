@@ -6,13 +6,16 @@ import { useTranslation } from 'react-i18next';
 
 import { delaisVerrouillage } from '@/domain/verrou';
 import { authentifier, biometrieDisponible } from '@/features/confidentialite/biometrie';
-import { definirPin, supprimerPin, verifierPin } from '@/features/confidentialite/pin';
+import { definirPin, verifierPin } from '@/features/confidentialite/pin';
 import { libelleAttente } from '@/features/confidentialite/Verrou';
 import { useSession } from '@/features/session/session';
 import { Bandeau, CarteListe, CarteReglage, ChoixSegmente, ClavierPin, Ecran, iconesInterface, iconesMetier, Interrupteur, LigneListe } from '@/ui';
 
-/** Parcours du code : vérifier l'actuel, puis saisir et confirmer le nouveau. */
-type Parcours = 'creer' | 'changer' | 'supprimer';
+/**
+ * Parcours du code : vérifier l'actuel, puis saisir et confirmer le nouveau.
+ * Le code est celui du compte local : il se change mais ne se supprime pas (D74).
+ */
+type Parcours = 'creer' | 'changer';
 type Etape = 'actuel' | 'nouveau' | 'confirmation';
 
 function premiereEtape(p: Parcours): Etape {
@@ -70,13 +73,6 @@ export default function EcranSecurite() {
               ? t('verrou.attente', { duree: libelleAttente(r.attenteMs, t) })
               : t('securite.codeIncorrect'),
           );
-          return;
-        }
-        if (parcours === 'supprimer') {
-          await supprimerPin(base.coffre);
-          await modifierReglages({ biometrie: false });
-          await actualiserPin();
-          terminer(t('securite.codeSupprime'));
           return;
         }
         setEtape('nouveau');
@@ -147,16 +143,7 @@ export default function EcranSecurite() {
         lignes={
           <>
             {pinActif ? (
-              <>
-                <LigneListe testID="changer-code" icone={iconesMetier.verrou} titre={t('securite.changerCode')} onPress={() => commencer('changer')} />
-                <LigneListe
-                  testID="supprimer-code"
-                  icone={iconesMetier.suppression}
-                  titre={t('securite.supprimerCode')}
-                  sousTitre={t('securite.supprimerCodeAide')}
-                  onPress={() => commencer('supprimer')}
-                />
-              </>
+              <LigneListe testID="changer-code" icone={iconesMetier.verrou} titre={t('securite.changerCode')} onPress={() => commencer('changer')} />
             ) : (
               <LigneListe
                 testID="creer-code"

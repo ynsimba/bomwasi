@@ -148,23 +148,29 @@
     },
     "compte": {
       "titre": "Ton compte Bomwasi",
-      "intro": "Ton compte reste sur ce téléphone. Pas d’e-mail, pas de mot de passe en ligne : un prénom et un code suffisent.",
+      "intro": "Ton compte reste sur ce téléphone. Pas d’e-mail, pas de mot de passe en ligne : un code à 6 chiffres suffit.",
       "creer": "Créer mon compte",
-      "creerTexte": "Un prénom ou un surnom, puis un code à 6 chiffres.",
+      "creerTexte": "Un code à 6 chiffres, gardé sur ce téléphone.",
       "existant": "J’ai déjà un compte",
       "existantTexte": "Se connecter",
       "horsLigne": "Fonctionne sans connexion internet.",
-      "rienEnvoye": "Rien n’est envoyé, ni ton prénom ni ton code.",
+      "rienEnvoye": "Rien n’est envoyé, ni ton code ni tes réponses.",
       "code": "Ton code est demandé à chaque ouverture de Bomwasi."
     },
-    "creer": {
-      "titre": "Comment t’appeler ?",
-      "aide": "Bomwasi l’utilisera pour te saluer.",
-      "champ": "Prénom ou surnom",
-      "champAide": "Visible seulement sur ce téléphone.",
-      "erreur": "Écris un prénom ou un surnom.",
-      "bienvenue": "Bienvenue, {{pseudo}} !",
-      "suite": "Encore quatre questions pour adapter Bomwasi à ton cycle."
+    "cycle": {
+      "titre": "Mon cycle",
+      "prenom": "Prénom (facultatif)",
+      "prenomAide": "Visible seulement sur ce téléphone.",
+      "dureeCycle": "Durée moyenne du cycle",
+      "dureeRegles": "Durée des règles",
+      "date": "Premier jour de tes dernières règles (format : AAAA-MM-JJ)",
+      "raccourcis": "Dates rapides",
+      "aujourdhui": "Aujourd’hui",
+      "ilYA": "-{{n}} jours",
+      "enregistrer": "Enregistrer",
+      "erreurFormat": "Écris la date au format AAAA-MM-JJ, par exemple {{exemple}}.",
+      "erreurFuture": "Cette date est dans le futur.",
+      "erreurAncienne": "Choisis une date des 4 derniers mois."
     },
     "connexion": {
       "titre": "Aucun compte sur ce téléphone",
@@ -187,15 +193,7 @@
       "erreur": "Entre une année entre {{min}} et {{max}}.",
       "refus": "Je préfère ne pas répondre"
     },
-    "regles": {
-      "titre": "Le premier jour de tes dernières règles",
-      "aide": "Une estimation suffit. Tu pourras corriger plus tard.",
-      "choisir": "Choisir la date",
-      "date": "Date choisie : {{date}}"
-    },
     "durees": {
-      "titre": "Tes durées habituelles",
-      "aide": "Les prévisions s’affineront avec tes notes.",
       "cycle": "Durée du cycle",
       "cycleAide": "Du premier jour des règles au premier jour des suivantes.",
       "regles": "Durée des règles"
@@ -600,7 +598,6 @@
   },
   "profil": {
     "titre": "Profil",
-    "pseudo": "Prénom ou surnom",
     "pseudoAide": "Utilisé pour te saluer. Visible seulement sur ce téléphone.",
     "durees": "Durées de référence",
     "dureesAide": "Utilisées tant que tes notes ne suffisent pas à calculer les tiennes.",

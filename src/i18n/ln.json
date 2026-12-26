@@ -148,23 +148,29 @@
     },
     "compte": {
       "titre": "Compte na yo ya Bomwasi",
-      "intro": "Compte na yo etikalaka na telefone oyo. E-mail te, mot de passe ya internet te : nkombo mpe code ekoki.",
+      "intro": "Compte na yo etikalaka na telefone oyo. E-mail te, mot de passe ya internet te : code ya mituya 6 ekoki.",
       "creer": "Kosala compte na ngai",
-      "creerTexte": "Nkombo to kombo ya bolingo, sima code ya mituya 6.",
+      "creerTexte": "Code ya mituya 6, ebombami na telefone oyo.",
       "existant": "Nazali na compte",
       "existantTexte": "Kokota",
       "horsLigne": "Esalaka ata soki internet ezali te.",
-      "rienEnvoye": "Eloko moko te etindamaka, nkombo na yo te, code na yo te.",
+      "rienEnvoye": "Eloko moko te etindamaka, code na yo te, biyano na yo te.",
       "code": "Code na yo esɛngamaka ntango nyonso ofungoli Bomwasi."
     },
-    "creer": {
-      "titre": "Tobenga yo ndenge nini ?",
-      "aide": "Bomwasi ekosalela yango mpo na kopesa yo mbote.",
-      "champ": "Nkombo to kombo ya bolingo",
-      "champAide": "Emonanaka kaka na telefone oyo.",
-      "erreur": "Koma nkombo to kombo ya bolingo.",
-      "bienvenue": "Boyei malamu, {{pseudo}} !",
-      "suite": "Mituna minei lisusu mpo na kobongisa Bomwasi na cycle na yo."
+    "cycle": {
+      "titre": "Cycle na ngai",
+      "prenom": "Nkombo (soki olingi)",
+      "prenomAide": "Emonanaka kaka na telefone oyo.",
+      "dureeCycle": "Molai ya cycle na katikati",
+      "dureeRegles": "Molai ya sánzá",
+      "date": "Mokolo ya liboso ya sánzá na yo ya nsuka (ndenge : AAAA-MM-JJ)",
+      "raccourcis": "Mikolo ya noki",
+      "aujourdhui": "Lelo",
+      "ilYA": "-{{n}} mikolo",
+      "enregistrer": "Kobomba",
+      "erreurFormat": "Koma mokolo na ndenge AAAA-MM-JJ, ndakisa {{exemple}}.",
+      "erreurFuture": "Mokolo oyo naino ekoki te.",
+      "erreurAncienne": "Pona mokolo kati na sánzá 4 oyo eleki."
     },
     "connexion": {
       "titre": "Compte ezali te na telefone oyo",
@@ -187,15 +193,7 @@
       "erreur": "Koma mobu kati na {{min}} mpe {{max}}.",
       "refus": "Nalingi koyanola te"
     },
-    "regles": {
-      "titre": "Mokolo ya liboso ya sánzá na yo ya nsuka",
-      "aide": "Ekoki kozala pene-pene. Okoki kobongisa na nsima.",
-      "choisir": "Pona mokolo",
-      "date": "Mokolo oponi : {{date}}"
-    },
     "durees": {
-      "titre": "Ntango na yo ya momesano",
-      "aide": "Bosakoli ekokóma malamu na makomi na yo.",
       "cycle": "Molai ya cycle",
       "cycleAide": "Banda mokolo ya liboso ya sánzá kino mokolo ya liboso ya oyo ekolanda.",
       "regles": "Molai ya sánzá"
@@ -600,7 +598,6 @@
   },
   "profil": {
     "titre": "Profil",
-    "pseudo": "Nkombo to kombo ya bolingo",
     "pseudoAide": "Esalelamaka mpo na kopesa yo mbote. Emonanaka kaka na telefone oyo.",
     "durees": "Ntango ya momesano",
     "dureesAide": "Esalelamaka soki makomi na yo ekoki naino te mpo na koyeba oyo na yo.",

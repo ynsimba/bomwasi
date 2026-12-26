@@ -10,5 +10,5 @@ export default function Entree() {
   const phase = useSession((s) => s.phase);
   const pinActif = useSession((s) => s.pinActif);
   if (phase === 'pret') return <Redirect href="/aujourdhui" />;
-  return <Redirect href={pinActif ? '/naissance' : '/presentation'} />;
+  return <Redirect href={pinActif ? '/mon-cycle' : '/presentation'} />;
 }

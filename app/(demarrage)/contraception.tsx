@@ -38,7 +38,7 @@ export default function ContraceptionDemarrage() {
     <Ecran
       testID="ecran-contraception-demarrage"
       onRetour={() => router.back()}
-      surtitre={t('commun.etape', { n: 4, total: NB_ETAPES_DEMARRAGE })}
+      surtitre={t('commun.etape', { n: 3, total: NB_ETAPES_DEMARRAGE })}
       titre={t('demarrage.contraception.titre')}
       intro={t('demarrage.contraception.aide')}
       pied={<Bouton testID="contraception-continuer" libelle={t('commun.continuer')} chargement={occupe} onPress={() => void terminer()} />}

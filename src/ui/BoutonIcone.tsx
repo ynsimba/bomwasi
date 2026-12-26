@@ -17,8 +17,8 @@ export interface PropsBoutonIcone {
   ton?: NomJeton;
   /** Échelle de l'icône au survol (compteur : 1,12). */
   echelleSurvol?: number;
-  /** Fond `surface` (boutons ± du compteur). */
-  surface?: boolean;
+  /** Fond `surface` (boutons ± du compteur), ou `rose` (compteur étendu). */
+  surface?: boolean | 'rose';
   testID?: string;
 }
 
@@ -50,7 +50,7 @@ export function BoutonIcone({
         disabled={desactive}
         onPress={onPress}
         {...etats.gestes}
-        className={`h-12 w-12 items-center justify-center rounded-full ${surface ? 'bg-surface' : ''} ${desactive ? 'opacity-30' : ''}`}
+        className={`h-12 w-12 items-center justify-center rounded-full ${surface === 'rose' ? 'bg-rose-pale' : surface ? 'bg-surface' : ''} ${desactive ? 'opacity-30' : ''}`}
       >
         <CoucheEtats etats={etats} rayon={24} />
         <Decalage etats={etats} x={decalage?.x} y={decalage?.y} echelle={echelleSurvol}>

@@ -19,6 +19,8 @@ export interface PropsCompteur {
   desactive?: boolean;
   /** `false` quand le titre de la carte pose déjà la question ; le libellé reste lu au lecteur d'écran. */
   afficherLibelle?: boolean;
+  /** Occupe toute la largeur : boutons aux extrémités, valeur au centre, boutons rose pâle (Mon cycle). */
+  etendu?: boolean;
   testID?: string;
 }
 
@@ -33,6 +35,7 @@ export function Compteur({
   format,
   desactive = false,
   afficherLibelle = true,
+  etendu = false,
   testID,
 }: PropsCompteur) {
   const { t } = useTranslation();
@@ -55,7 +58,7 @@ export function Compteur({
           libelle={`${t('commun.diminuer')} : ${libelle}`}
           icone={iconesInterface.moins}
           ton="indigo"
-          surface
+          surface={etendu ? 'rose' : true}
           echelleSurvol={1.12}
           onPress={() => changer(valeur - 1)}
           desactive={desactive || valeur <= min}
@@ -71,7 +74,7 @@ export function Compteur({
             if (desactive) return;
             changer(valeur + (e.nativeEvent.actionName === 'increment' ? 1 : -1));
           }}
-          className="min-w-28 items-center"
+          className={etendu ? 'flex-1 items-center' : 'min-w-28 items-center'}
         >
           <Apparition key={valeur} depuis={{ y: 10 * sens }} duree={220}>
             <Texte variante="titre-3">{format(valeur)}</Texte>
@@ -82,7 +85,7 @@ export function Compteur({
           libelle={`${t('commun.augmenter')} : ${libelle}`}
           icone={iconesInterface.plus}
           ton="indigo"
-          surface
+          surface={etendu ? 'rose' : true}
           echelleSurvol={1.12}
           onPress={() => changer(valeur + 1)}
           desactive={desactive || valeur >= max}

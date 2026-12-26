@@ -11,8 +11,7 @@ import Connexion from '../app/(demarrage)/connexion';
 import CreerCompte from '../app/(demarrage)/creer-compte';
 import Presentation from '../app/(demarrage)/presentation';
 import DemarrageContraception from '../app/(demarrage)/contraception';
-import DernieresRegles from '../app/(demarrage)/dernieres-regles';
-import Durees from '../app/(demarrage)/durees';
+import MonCycle from '../app/(demarrage)/mon-cycle';
 import Naissance from '../app/(demarrage)/naissance';
 import APropos from '../app/a-propos';
 import Aide from '../app/aide';
@@ -150,8 +149,7 @@ const ecrans: [string, ComponentType, Record<string, string>][] = [
   ['créer un compte', CreerCompte, {}],
   ['connexion', Connexion, {}],
   ['naissance', Naissance, {}],
-  ['dernières règles', DernieresRegles, {}],
-  ['durées', Durees, {}],
+  ['mon cycle', MonCycle, {}],
   ['contraception (démarrage)', DemarrageContraception, {}],
   ['aujourd’hui', Aujourdhui, {}],
   ['calendrier', Calendrier, {}],

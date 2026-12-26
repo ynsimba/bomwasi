@@ -69,15 +69,16 @@ export default function EcranProfil() {
   const modifierReglages = useSession((s) => s.modifierReglages);
   const [erreur, setErreur] = useState(false);
   const [saisiePseudo, setSaisiePseudo] = useState(reglages.pseudo);
-  const pseudoValide = nettoyerPseudo(saisiePseudo);
 
   const modifier = (modifs: Partial<Reglages>) => {
     setErreur(false);
     void modifierReglages(modifs).catch(() => setErreur(true));
   };
 
+  // Le prénom est facultatif (D75) : un champ vide l'efface.
   const enregistrerPseudo = () => {
-    if (pseudoValide && pseudoValide !== reglages.pseudo) modifier({ pseudo: pseudoValide });
+    const propre = nettoyerPseudo(saisiePseudo) ?? '';
+    if (propre !== reglages.pseudo) modifier({ pseudo: propre });
   };
 
   const themes: OptionSegment<Reglages['theme']>[] = [
@@ -106,13 +107,13 @@ export default function EcranProfil() {
         icone={iconesMetier.moi}
         fond="bg-peche"
         ton="terre"
-        titre={t('profil.pseudo')}
+        titre={t('demarrage.cycle.prenom')}
         aide={t('profil.pseudoAide')}
         testID="profil-section-pseudo"
       >
         <Champ
           testID="profil-pseudo"
-          libelle={t('profil.pseudo')}
+          libelle={t('demarrage.cycle.prenom')}
           afficherLibelle={false}
           value={saisiePseudo}
           onChangeText={setSaisiePseudo}
@@ -124,7 +125,6 @@ export default function EcranProfil() {
           autoComplete="off"
           textContentType="nickname"
           returnKeyType="done"
-          erreur={pseudoValide || saisiePseudo === reglages.pseudo ? null : t('demarrage.creer.erreur')}
         />
       </CarteReglage>
 

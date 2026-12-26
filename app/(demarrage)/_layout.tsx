@@ -20,9 +20,8 @@ export default function DispositionDemarrage() {
       <Stack.Screen name="creer-compte" />
       <Stack.Screen name="connexion" />
       <Stack.Protected guard={pinActif}>
-        <Stack.Screen name="naissance" options={{ animation: 'fade' }} />
-        <Stack.Screen name="dernieres-regles" />
-        <Stack.Screen name="durees" />
+        <Stack.Screen name="mon-cycle" options={{ animation: 'fade' }} />
+        <Stack.Screen name="naissance" />
         <Stack.Screen name="contraception" />
       </Stack.Protected>
     </Stack>

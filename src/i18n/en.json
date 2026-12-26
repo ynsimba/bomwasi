@@ -148,23 +148,29 @@
     },
     "compte": {
       "titre": "Your Bomwasi account",
-      "intro": "Your account stays on this phone. No e-mail, no online password: a first name and a code are enough.",
+      "intro": "Your account stays on this phone. No e-mail, no online password: a 6-digit code is enough.",
       "creer": "Create my account",
-      "creerTexte": "A first name or nickname, then a 6-digit code.",
+      "creerTexte": "A 6-digit code, kept on this phone.",
       "existant": "I already have an account",
       "existantTexte": "Log in",
       "horsLigne": "Works without an internet connection.",
-      "rienEnvoye": "Nothing is sent, neither your name nor your code.",
+      "rienEnvoye": "Nothing is sent, neither your code nor your answers.",
       "code": "Your code is asked for every time you open Bomwasi."
     },
-    "creer": {
-      "titre": "What should we call you?",
-      "aide": "Bomwasi will use it to greet you.",
-      "champ": "First name or nickname",
-      "champAide": "Only visible on this phone.",
-      "erreur": "Write a first name or nickname.",
-      "bienvenue": "Welcome, {{pseudo}}!",
-      "suite": "Four more questions to adapt Bomwasi to your cycle."
+    "cycle": {
+      "titre": "My cycle",
+      "prenom": "First name (optional)",
+      "prenomAide": "Only visible on this phone.",
+      "dureeCycle": "Average cycle length",
+      "dureeRegles": "Period length",
+      "date": "First day of your last period (format: YYYY-MM-DD)",
+      "raccourcis": "Quick dates",
+      "aujourdhui": "Today",
+      "ilYA": "-{{n}} days",
+      "enregistrer": "Save",
+      "erreurFormat": "Write the date as YYYY-MM-DD, for example {{exemple}}.",
+      "erreurFuture": "This date is in the future.",
+      "erreurAncienne": "Choose a date within the last 4 months."
     },
     "connexion": {
       "titre": "No account on this phone",
@@ -187,15 +193,7 @@
       "erreur": "Enter a year between {{min}} and {{max}}.",
       "refus": "I’d rather not say"
     },
-    "regles": {
-      "titre": "The first day of your last period",
-      "aide": "An estimate is enough. You can correct it later.",
-      "choisir": "Choose the date",
-      "date": "Chosen date: {{date}}"
-    },
     "durees": {
-      "titre": "Your usual lengths",
-      "aide": "Predictions will become more precise with your notes.",
       "cycle": "Cycle length",
       "cycleAide": "From the first day of one period to the first day of the next.",
       "regles": "Period length"
@@ -600,7 +598,6 @@
   },
   "profil": {
     "titre": "Profile",
-    "pseudo": "First name or nickname",
     "pseudoAide": "Used to greet you. Only visible on this phone.",
     "durees": "Reference lengths",
     "dureesAide": "Used until your notes are enough to calculate your own.",

@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { proposerTestApresRetard } from '@/domain/cycle';
@@ -21,6 +21,16 @@ export default function Aujourdhui() {
   const session = useSession();
   const { jour, journal } = session;
   const [saisie, setSaisie] = useState<{ date: DateCivile; flux?: Flux } | null>(null);
+  // Chaque arrivée sur l'onglet retrace l'anneau ; hors de l'écran, sa pulsation s'arrête.
+  const [passage, setPassage] = useState(0);
+  const [visible, setVisible] = useState(true);
+  useFocusEffect(
+    useCallback(() => {
+      setPassage((n) => n + 1);
+      setVisible(true);
+      return () => setVisible(false);
+    }, []),
+  );
 
   const prediction = useMemo(() => predictionDe(session, jour), [session, jour]);
   const hormonale = estHormonale(methodeCourante(session.methodes, jour));
@@ -61,7 +71,7 @@ export default function Aujourdhui() {
 
         <BandeSemaine jour={jour} aUneNote={(d) => avecNote.has(d)} onChoisir={(date) => setSaisie({ date })} />
 
-        <AnneauCycle prediction={prediction} jour={jour} hormonale={hormonale} />
+        <AnneauCycle prediction={prediction} jour={jour} hormonale={hormonale} passage={passage} actif={visible && saisie === null} />
 
         {prediction && prediction.retard > 0 ? (
           <View className="gap-3 px-ecran">

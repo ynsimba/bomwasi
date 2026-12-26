@@ -24,4 +24,12 @@ it('mouvement réduit : l’anneau s’affiche directement dans son état final'
   const p = predire({ jours: journal, aujourdhui: '2026-12-05' });
   await rendre(<AnneauCycle prediction={p} jour="2026-12-05" hormonale={false} />);
   expect(screen.getByTestId('anneau').props.accessibilityLabel).toContain('Jour 7');
+  expect(screen.getByTestId('anneau-pastille')).toHaveTextContent('7');
+});
+
+it('mouvement réduit : sans données, pas de balayage, le point de départ est déjà là', async () => {
+  await i18n.changeLanguage('fr');
+  await rendre(<AnneauCycle prediction={null} jour="2026-12-05" hormonale={false} />);
+  expect(screen.queryByTestId('anneau-balayage')).toBeNull();
+  expect(screen.getByTestId('anneau-depart')).toBeTruthy();
 });

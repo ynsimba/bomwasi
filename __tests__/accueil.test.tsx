@@ -147,6 +147,9 @@ describe('composant AnneauCycle', () => {
     const vide = await rendre(<AnneauCycle prediction={null} jour="2026-12-10" hormonale={false} />);
     expect(screen.getByText('Ton cycle commence ici')).toBeTruthy();
     expect(screen.queryByTestId('anneau-pastille')).toBeNull();
+    // Sans données : balayage du tour puis point de départ à midi.
+    expect(screen.getByTestId('anneau-balayage')).toBeTruthy();
+    expect(screen.getByTestId('anneau-depart')).toBeTruthy();
     await vide.unmount();
 
     const retard = await rendre(

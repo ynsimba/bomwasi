@@ -48,19 +48,23 @@ export function segmentsAnneau(prediction: Prediction): SegmentsAnneau {
 
 /** Angle en degrés (0 = midi, sens horaire) du début d'un jour. */
 export function angleDuJour(jour: number, total: number): number {
+  'worklet';
   return ((jour - 1) / total) * 360;
 }
 
 export function pointSurCercle(centre: number, rayon: number, angle: number): { x: number; y: number } {
+  'worklet';
   const rad = ((angle - 90) * Math.PI) / 180;
   return { x: centre + rayon * Math.cos(rad), y: centre + rayon * Math.sin(rad) };
 }
 
 /**
- * Chemin SVG d'un arc de `debut` à `fin` degrés (sens horaire). Un tour complet
- * est tracé en deux demi-arcs, un arc nul en point.
+ * Chemin SVG d'un arc de `debut` à `fin` degrés (sens horaire), plafonné juste
+ * sous le tour complet ; un arc nul devient un point. Utilisable en worklet
+ * (l'anneau anime ses arcs sur le fil de l'interface).
  */
 export function cheminArc(centre: number, rayon: number, debut: number, fin: number): string {
+  'worklet';
   const etendue = Math.min(Math.max(fin - debut, 0.01), 359.99);
   const a = pointSurCercle(centre, rayon, debut);
   const b = pointSurCercle(centre, rayon, debut + etendue);

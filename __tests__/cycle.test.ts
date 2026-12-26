@@ -6,6 +6,7 @@ import {
   mediane,
   natureJour,
   predire,
+  probabiliteGrossesseDuJour,
   proposerTestApresRetard,
 } from '@/domain/cycle';
 import { ajouterJours, type DateCivile } from '@/domain/dates';
@@ -200,5 +201,16 @@ describe('nature des jours', () => {
   it('sans fertilité affichée sous méthode hormonale', () => {
     const h = predire({ jours, hormonale: true, aujourdhui: '2026-12-10' });
     expect(natureJour('2026-12-05', new Map(), h)).toBe('autre');
+    expect(probabiliteGrossesseDuJour('2026-12-05', h)).toBeNull();
+  });
+
+  it('message du jour : plus élevée dans la période fertile estimée, moins élevée ailleurs, rien sans estimation (D83)', () => {
+    const f = p?.fertilite;
+    if (!f) throw new Error('fertilité attendue');
+    expect(probabiliteGrossesseDuJour(f.debut, p)).toBe('plus_elevee');
+    expect(probabiliteGrossesseDuJour(f.fin, p)).toBe('plus_elevee');
+    expect(probabiliteGrossesseDuJour(ajouterJours(f.debut, -1), p)).toBe('moins_elevee');
+    expect(probabiliteGrossesseDuJour(ajouterJours(f.fin, 1), p)).toBe('moins_elevee');
+    expect(probabiliteGrossesseDuJour('2026-12-10', null)).toBeNull();
   });
 });

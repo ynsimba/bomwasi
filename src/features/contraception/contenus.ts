@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import oubliPilule from '../../../content/medical/oubli-pilule.json';
 import urgence from '../../../content/medical/urgence.json';
 import articles from '../../../content/medical/articles.json';
+import aujourdhui from '../../../content/medical/aujourdhui.json';
 import annuaire from '../../../content/annuaire/structures.json';
 import {
   seuilsOubli,
@@ -18,6 +19,7 @@ export const fichiersContenus = [
   { nom: 'oubli-pilule.json', donnees: oubliPilule as unknown },
   { nom: 'urgence.json', donnees: urgence as unknown },
   { nom: 'articles.json', donnees: articles as unknown },
+  { nom: 'aujourdhui.json', donnees: aujourdhui as unknown },
 ];
 
 /** Annuaire local « Trouver de l'aide » : vide tant qu'aucune adresse vérifiée n'est disponible. */
@@ -54,6 +56,10 @@ export const idsTextesMedicaux = [
   'article.oubli.corps',
   'article.injection.titre',
   'article.injection.corps',
+  'aujourdhui.fertile.titre',
+  'aujourdhui.fertile.texte',
+  'aujourdhui.horsFertile.titre',
+  'aujourdhui.horsFertile.texte',
 ] as const;
 export type IdTexteMedical = (typeof idsTextesMedicaux)[number];
 

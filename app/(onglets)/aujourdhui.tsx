@@ -4,13 +4,15 @@ import Animated, { FadeInDown, ReduceMotion } from 'react-native-reanimated';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-import { natureJour, proposerTestApresRetard } from '@/domain/cycle';
+import { natureJour, probabiliteGrossesseDuJour, proposerTestApresRetard } from '@/domain/cycle';
 import { depuisDateLocale, type DateCivile } from '@/domain/dates';
 import type { Flux } from '@/domain/types';
 import { urgenceEnCours } from '@/domain/urgence';
 import { AnneauCycle } from '@/features/accueil/AnneauCycle';
 import { cleSalutation } from '@/features/accueil/anneau';
 import { BandeSemaine } from '@/features/accueil/BandeSemaine';
+import { BlocMedical } from '@/features/contraception/BlocMedical';
+import { useParagraphesMedicaux } from '@/features/contraception/contenus';
 import { FeuilleNoter } from '@/features/journal/FeuilleNoter';
 import { planSession } from '@/features/session/rappels-session';
 import { estHormonale, methodeCourante, predictionDe } from '@/features/session/selecteurs';
@@ -18,6 +20,7 @@ import { useSession } from '@/features/session/session';
 import { Bandeau,
   Bouton,
   CarteAction,
+  CarteReglage,
   CarteVedette,
   Cloche,
   CoucheEtats,
@@ -29,6 +32,27 @@ import { Bandeau,
   Logo,
   Texte,
   useEtats, useEntree, formatHeure } from '@/ui';
+
+/** Petit message du jour, tiré de la période fertile estimée (D83). Textes médicaux de content/medical. */
+function MessageGrossesse({ niveau }: { niveau: 'plus_elevee' | 'moins_elevee' | null }) {
+  const paragraphe = useParagraphesMedicaux();
+  if (!niveau) return null;
+  const eleve = niveau === 'plus_elevee';
+  const cle = eleve ? 'fertile' : 'horsFertile';
+  return (
+    <View className="-mb-4">
+      <CarteReglage
+        testID={`message-grossesse-${cle}`}
+        icone={eleve ? iconesInterface.alerte : iconesInterface.info}
+        fond={eleve ? 'bg-peche' : 'bg-lilas'}
+        ton={eleve ? 'terre' : 'indigo'}
+        titre={paragraphe(`aujourdhui.${cle}.titre`).texte}
+      >
+        <BlocMedical marge={false} paragraphes={[paragraphe(`aujourdhui.${cle}.texte`)]} />
+      </CarteReglage>
+    </View>
+  );
+}
 
 export default function Aujourdhui() {
   const siMouvement = useEntree();
@@ -122,6 +146,8 @@ export default function Aujourdhui() {
         />
 
         <AnneauCycle prediction={prediction} jour={jour} hormonale={hormonale} passage={passage} actif={visible && saisie === null} />
+
+        <MessageGrossesse niveau={probabiliteGrossesseDuJour(jour, prediction)} />
 
         {prediction && prediction.retard > 0 ? (
           <View className="gap-3 px-ecran">

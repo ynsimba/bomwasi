@@ -17,6 +17,7 @@ import { ouvrirBase } from '@/data/ouvrir';
 import { typeBiometrie } from '@/features/confidentialite/biometrie';
 import { definirPin } from '@/features/confidentialite/pin';
 import { formaterSaisieDate, lireDateRegles, useBrouillonDemarrage } from '@/features/session/demarrage';
+import { ajouterJours } from '@/domain/dates';
 import { useSession } from '@/features/session/session';
 import i18n from '@/i18n';
 
@@ -270,6 +271,30 @@ describe('prénom dans l’application', () => {
     await act(async () => {
       await useSession.getState().modifierReglages({ demarrageTermine: true, pseudo: 'Amani' });
     });
+  });
+
+  it.each([
+    ['2026-11-30', 'fertile', 'Risque de grossesse plus élevé', /période fertile estimée/],
+    ['2026-12-10', 'horsFertile', 'Risque de grossesse moins élevé, jamais nul', /reste possible/],
+  ])('accueil : message du jour sur la grossesse (règles le %s, D83)', async (debut, cle, titre, texte) => {
+    await act(async () => {
+      await useSession.getState().ecrire(async (d) => {
+        for (let i = 0; i < 4; i++) {
+          await d.enregistrerJour({ date: ajouterJours(debut, i), flux: 'moyen', douleur: null, humeur: null, symptomes: [], note: null });
+        }
+      });
+    });
+    await rendre(<Aujourdhui />);
+    const carte = screen.getByTestId(`message-grossesse-${cle}`);
+    expect(carte).toHaveTextContent(titre, { exact: false });
+    expect(carte).toHaveTextContent(texte);
+    expect(screen.queryByText(/sans risque|zéro risque|aucun risque/i)).toBeNull();
+  });
+
+  it('accueil : aucun message sans règles notées ni avec une méthode hormonale (D83)', async () => {
+    await rendre(<Aujourdhui />);
+    expect(screen.queryByTestId('message-grossesse-fertile')).toBeNull();
+    expect(screen.queryByTestId('message-grossesse-horsFertile')).toBeNull();
   });
 
   it('l’accueil salue par le prénom', async () => {

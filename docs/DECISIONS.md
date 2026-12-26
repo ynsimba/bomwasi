@@ -413,3 +413,12 @@ L'état de chaque point de la section 12 est tenu dans `docs/TERMINE.md`.
 - **Demande** : le logo aussi sur l'écran de connexion. L'écran qui se connecte vraiment (code, biométrie) l'a depuis D80 ; il est ajouté à l'écran « J'ai déjà un compte » (`/connexion`), en haut à gauche, au-dessus de « Se connecter » et du titre. L'illustration téléphone et cadenas reste : elle dit que le compte vit sur ce téléphone.
 - `Ecran` accepte `avantTitre`, posé au-dessus du surtitre et du grand titre.
 - Sur demande, le logo est aussi en haut à gauche de l'accueil (« Aujourd'hui »), au-dessus de la salutation, largeur 120. La salutation, la date et la cloche des rappels ne bougent pas. Le réglage « Masquer aussi le nom Bomwasi » ne concerne que le texte des notifications : il ne retire pas le logo de l'intérieur de l'application, déjà protégé par le code.
+
+### D83. Message du jour sur la grossesse dans « Aujourd'hui »
+- **Demande** : un petit message selon le jour, par exemple « zéro risque de grossesse aujourd'hui » ou « risque élevé de tomber enceinte ». « Zéro risque » est refusé : SPEC §2.4 interdit « jour sans risque » ou équivalent, et c'est faux (une grossesse reste possible, même juste après les règles). Choix validé par l'utilisatrice du projet : un message chaque jour, sans jamais dire qu'un jour est sûr.
+- **Messages** (carte sous l'anneau, `probabiliteGrossesseDuJour` dans `src/domain/cycle.ts`) :
+  - dans la période fertile estimée : « Risque de grossesse plus élevé » ; une grossesse est le plus probable autour de l'ovulation, la date n'est qu'une estimation ;
+  - les autres jours : « Risque de grossesse moins élevé, jamais nul » ; moins probable mais possible, l'ovulation peut arriver plus tôt ou plus tard, compter les jours ne suffit pas pour éviter une grossesse.
+- **Aucun message** sans période fertile calculée : aucune règle notée, ou méthode hormonale déclarée (SPEC §192). Un « risque moins élevé » sans estimation derrière serait trompeur.
+- **Contenus médicaux** : les quatre textes sont dans `content/medical/aujourdhui.json`, en `brouillon`, source NHS « Fertility in the menstrual cycle » (même page que l'article du cycle, révision dépassée signalée à la validatrice). Ils bloquent le build de production jusqu'à validation, comme les autres. 32 contenus au total.
+- La distinction ne repose pas sur la couleur : titre différent, icône d'alerte (pêche) ou d'information (lilas).

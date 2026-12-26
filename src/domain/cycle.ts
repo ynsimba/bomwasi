@@ -194,6 +194,16 @@ export function proposerTestApresRetard(prediction: Prediction | null): boolean 
 
 export type NatureJour = 'regles' | 'regles_estimees' | 'fertile_estimee' | 'spotting' | 'autre';
 
+/**
+ * Message du jour sur la grossesse (D83) : dans ou hors de la période fertile estimée.
+ * Null sans période fertile calculée (aucune donnée, méthode hormonale) : jamais de
+ * « risque moins élevé » sans estimation derrière, et jamais de jour « sans risque ».
+ */
+export function probabiliteGrossesseDuJour(date: DateCivile, prediction: Prediction | null): 'plus_elevee' | 'moins_elevee' | null {
+  if (!prediction?.fertilite) return null;
+  return date >= prediction.fertilite.debut && date <= prediction.fertilite.fin ? 'plus_elevee' : 'moins_elevee';
+}
+
 /** Nature d'un jour pour l'affichage (réel ou estimé). */
 export function natureJour(
   date: DateCivile,

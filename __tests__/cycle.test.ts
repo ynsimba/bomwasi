@@ -1,8 +1,9 @@
 import {
   cyclesComplets,
-  ecartAbsoluMedian,
+  ecartType,
   episodesRegles,
   estAtypique,
+  margeFourchette,
   mediane,
   natureJour,
   predire,
@@ -24,9 +25,46 @@ describe('statistiques', () => {
     expect(() => mediane([])).toThrow(RangeError);
   });
 
-  it('écart absolu médian', () => {
-    expect(ecartAbsoluMedian([28, 28, 28])).toBe(0);
-    expect(ecartAbsoluMedian([26, 28, 33])).toBe(2);
+  it('écart-type d’échantillon', () => {
+    expect(ecartType([28, 28, 28])).toBe(0);
+    expect(ecartType([26, 28, 30])).toBe(2);
+    expect(() => ecartType([28])).toThrow(RangeError);
+  });
+});
+
+describe('fourchette visant 90 % (D85)', () => {
+  it('marge par défaut sous 3 cycles, puis intervalle de prédiction de Student', () => {
+    expect(margeFourchette([])).toBe(7);
+    expect(margeFourchette([28, 28])).toBe(7);
+    // s plancher 1 : 2,92 × 1 × √(4/3) = 3,37 → 4
+    expect(margeFourchette([28, 28, 28])).toBe(4);
+    // 6 cycles très réguliers : 2,015 × 1 × √(7/6) = 2,18 → 3
+    expect(margeFourchette([28, 29, 28, 29, 28, 29])).toBe(3);
+    // cycles irréguliers : la fourchette s'élargit au lieu de mentir
+    expect(margeFourchette([24, 35, 25, 32, 26])).toBe(12);
+  });
+
+  it('contient le cycle suivant au moins 9 fois sur 10 (simulation, cycles de loi normale)', () => {
+    // Générateur pseudo-aléatoire déterministe (LCG) et loi normale par Box-Muller.
+    let graine = 12345;
+    const alea = () => {
+      graine = (graine * 1103515245 + 12345) % 2147483648;
+      return (graine + 0.5) / 2147483648;
+    };
+    const normale = (moyenne: number, sigma: number) => moyenne + sigma * Math.sqrt(-2 * Math.log(alea())) * Math.cos(2 * Math.PI * alea());
+    for (const sigma of [1, 2, 3]) {
+      for (const n of [3, 4, 6]) {
+        let dedans = 0;
+        const essais = 3000;
+        for (let i = 0; i < essais; i += 1) {
+          const durees = Array.from({ length: n + 1 }, () => Math.round(normale(29, sigma)));
+          const passes = durees.slice(0, n);
+          const suivant = durees[n] as number;
+          if (Math.abs(suivant - Math.round(mediane(passes))) <= margeFourchette(passes)) dedans += 1;
+        }
+        expect(dedans / essais).toBeGreaterThanOrEqual(0.9);
+      }
+    }
   });
 });
 
@@ -79,48 +117,57 @@ describe('prédiction', () => {
     expect(predire({ jours: [], aujourdhui: '2026-12-10' })).toBeNull();
   });
 
-  it('confiance moyenne avec 3 cycles réguliers, fourchette ± 2', () => {
+  it('confiance moyenne avec 3 cycles réguliers, fourchette ± 4 (D85)', () => {
     const p = predire({ jours: trois, aujourdhui: '2026-12-10' });
     expect(p).toMatchObject({
       dernierDebut: '2026-11-24',
       jourCycle: 17,
       dureePrevue: 28,
       dureeRegles: 5,
-      marge: 2,
+      marge: 4,
       confiance: 'moyenne',
       prochainesReglesEstimees: '2026-12-22',
-      prochainesRegles: { debut: '2026-12-20', fin: '2026-12-24' },
+      prochainesRegles: { debut: '2026-12-18', fin: '2026-12-26' },
       ovulation: '2026-12-08',
-      fertilite: { debut: '2026-12-01', fin: '2026-12-11' },
+      fertilite: { debut: '2026-11-29', fin: '2026-12-13' },
       reglesEnCours: false,
       retard: 0,
       nbCyclesUtilises: 3,
     });
   });
 
-  it('confiance bonne avec 4 cycles et une étendue de 7 jours au plus', () => {
-    const jours = regles(['2026-08-01', '2026-08-29', '2026-09-28', '2026-10-24', '2026-11-21']);
-    const p = predire({ jours, aujourdhui: '2026-11-22' });
+  it('confiance bonne avec 4 cycles et une fourchette de ± 4 jours au plus', () => {
+    // durées 28, 29, 28, 29 → s plancher 1 → 2,353 × √1,25 = 2,63 → marge 3
+    const jours = regles(['2026-08-01', '2026-08-29', '2026-09-27', '2026-10-25', '2026-11-23']);
+    const p = predire({ jours, aujourdhui: '2026-11-24' });
+    expect(p?.marge).toBe(3);
     expect(p?.confiance).toBe('bonne');
     expect(p?.reglesEnCours).toBe(true);
   });
 
-  it('confiance moyenne si l’étendue dépasse 7 jours, marge = écart absolu médian', () => {
+  it('4 cycles mais fourchette large : confiance moyenne', () => {
+    // durées 28, 30, 26, 28 → s 1,63 → 2,353 × 1,63 × √1,25 = 4,3 → marge 5
+    const jours = regles(['2026-08-01', '2026-08-29', '2026-09-28', '2026-10-24', '2026-11-21']);
+    const p = predire({ jours, aujourdhui: '2026-11-22' });
+    expect(p?.marge).toBe(5);
+    expect(p?.confiance).toBe('moyenne');
+  });
+
+  it('cycles irréguliers : durée médiane, fourchette élargie à 90 %', () => {
     const jours = regles(['2026-05-01', '2026-05-25', '2026-06-29', '2026-07-24', '2026-08-25', '2026-09-20']);
-    // durées 24, 35, 25, 32, 26 → médiane 26, écart médian 2 → marge 2
+    // durées 24, 35, 25, 32, 26 → médiane 26, s 4,83 → 2,132 × 4,83 × √1,2 = 11,3 → marge 12
     const p = predire({ jours, aujourdhui: '2026-09-25' });
     expect(p?.confiance).toBe('moyenne');
     expect(p?.dureePrevue).toBe(26);
-    expect(p?.marge).toBe(2);
+    expect(p?.marge).toBe(12);
   });
 
-  it('marge élargie quand l’écart médian dépasse 2', () => {
-    const jours = regles(['2026-01-01', '2026-01-23', '2026-02-27', '2026-03-24', '2026-05-01']);
-    // durées 22, 35, 25, 38 → médiane 30, écarts 8, 5, 5, 8 → 6,5 → marge 7
-    expect(predire({ jours, aujourdhui: '2026-05-02' })?.marge).toBe(7);
+  it('2 cycles : durée médiane, mais marge par défaut et confiance faible', () => {
+    const p = predire({ jours: regles(['2026-09-01', '2026-09-30', '2026-10-30']), aujourdhui: '2026-11-02' });
+    expect(p).toMatchObject({ dureePrevue: 30, marge: 7, confiance: 'faible', nbCyclesUtilises: 2 });
   });
 
-  it('confiance faible avec moins de 2 cycles : durée déclarée et ± 4 jours', () => {
+  it('confiance faible avec moins de 2 cycles : durée déclarée et ± 7 jours', () => {
     const p = predire({
       jours: regles(['2026-12-01'], 4),
       dureeCycleDeclaree: 30,
@@ -129,10 +176,10 @@ describe('prédiction', () => {
     });
     expect(p).toMatchObject({
       confiance: 'faible',
-      marge: 4,
+      marge: 7,
       dureePrevue: 30,
       dureeRegles: 6,
-      prochainesRegles: { debut: '2026-12-27', fin: '2027-01-04' },
+      prochainesRegles: { debut: '2026-12-24', fin: '2027-01-07' },
     });
   });
 
@@ -159,8 +206,9 @@ describe('prédiction', () => {
 
   it('retard compté après la fin de la fourchette et test proposé à 7 jours', () => {
     const jours = regles(['2026-11-01']);
-    const a6 = predire({ jours, aujourdhui: '2026-12-09' });
-    const a7 = predire({ jours, aujourdhui: '2026-12-10' });
+    // 1er novembre + 28 jours ± 7 : fin de fourchette le 6 décembre
+    const a6 = predire({ jours, aujourdhui: '2026-12-12' });
+    const a7 = predire({ jours, aujourdhui: '2026-12-13' });
     expect(a6?.retard).toBe(6);
     expect(proposerTestApresRetard(a6)).toBe(false);
     expect(a7?.retard).toBe(7);
@@ -195,7 +243,8 @@ describe('nature des jours', () => {
     expect(enCours?.reglesEnCours).toBe(true);
     expect(natureJour('2026-12-24', vide, enCours)).toBe('regles_estimees');
     expect(natureJour('2026-12-23', vide, enCours)).toBe('autre');
-    expect(natureJour('2026-12-26', vide, enCours)).toBe('autre');
+    // Après la fin probable des règles en cours : plus estimées (ici déjà dans la période fertile élargie, D85).
+    expect(natureJour('2026-12-26', vide, enCours)).not.toBe('regles_estimees');
   });
 
   it('sans fertilité affichée sous méthode hormonale', () => {

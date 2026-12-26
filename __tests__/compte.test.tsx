@@ -275,7 +275,7 @@ describe('prénom dans l’application', () => {
 
   it.each([
     ['2026-11-30', 'fertile', 'Risque de grossesse plus élevé', /Période fertile estimée/],
-    ['2026-12-10', 'horsFertile', 'Risque de grossesse moins élevé, jamais nul', /reste possible/],
+    ['2026-11-20', 'horsFertile', 'Risque de grossesse moins élevé, jamais nul', /reste possible/],
   ])('accueil : message du jour sur la grossesse (règles le %s, D83)', async (debut, cle, titre, texte) => {
     await act(async () => {
       await useSession.getState().ecrire(async (d) => {

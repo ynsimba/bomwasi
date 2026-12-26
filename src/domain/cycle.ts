@@ -50,6 +50,23 @@ export const DUREE_MAX_TYPIQUE = 45;
 export const DUREE_CYCLE_DEFAUT = 28;
 export const DUREE_REGLES_DEFAUT = 5;
 export const NB_CYCLES_MEDIANE = 6;
+/** Fiabilité visée par la fourchette des prochaines règles (D85). */
+export const FIABILITE_VISEE = 0.9;
+/** Cycles complets nécessaires pour une fourchette tirée des cycles notés (sinon marge par défaut). */
+export const CYCLES_MIN_FOURCHETTE = 3;
+/**
+ * Marge sans assez de cycles notés : ± 7 jours autour de 28 couvre 21 à 35 jours, l'étendue des cycles
+ * réguliers jugée normale par la source de l'article du cycle (NHS). Cible, non mesurée.
+ */
+export const MARGE_SANS_DONNEES = 7;
+/** Écart-type minimal : des durées notées au jour près ne disent pas qu'un cycle ne varie jamais. */
+export const ECART_TYPE_MIN = 1;
+/**
+ * Quantile 95 % de la loi de Student selon les degrés de liberté (n − 1) : intervalle de prédiction
+ * bilatéral à 90 % pour le prochain cycle, de 3 à 6 cycles notés.
+ */
+const STUDENT_95: Readonly<Record<number, number>> = { 2: 2.92, 3: 2.353, 4: 2.132, 5: 2.015 };
+
 /** Deux jours de règles séparés par au plus 2 jours sans règles font partie du même épisode. */
 export const ECART_MAX_EPISODE = 3;
 
@@ -62,10 +79,24 @@ export function mediane(valeurs: readonly number[]): number {
     : ((tri[milieu - 1] as number) + (tri[milieu] as number)) / 2;
 }
 
-/** Écart absolu médian. */
-export function ecartAbsoluMedian(valeurs: readonly number[]): number {
-  const m = mediane(valeurs);
-  return mediane(valeurs.map((v) => Math.abs(v - m)));
+/** Écart-type d'échantillon (n − 1). */
+export function ecartType(valeurs: readonly number[]): number {
+  if (valeurs.length < 2) throw new RangeError('Écart-type : au moins deux valeurs');
+  const moyenne = valeurs.reduce((a, b) => a + b, 0) / valeurs.length;
+  return Math.sqrt(valeurs.reduce((a, v) => a + (v - moyenne) ** 2, 0) / (valeurs.length - 1));
+}
+
+/**
+ * Demi-largeur de la fourchette des prochaines règles, visant 90 % (D85) : intervalle de prédiction
+ * de Student, t × s × √(1 + 1/n), arrondi au jour supérieur. Moins de 3 cycles : marge par défaut.
+ * Vérifié par simulation (cycles de loi normale, écart-type de 1 à 5 jours) : au moins 90 %.
+ */
+export function margeFourchette(durees: readonly number[]): number {
+  const n = durees.length;
+  const t = STUDENT_95[n - 1];
+  if (n < CYCLES_MIN_FOURCHETTE || t === undefined) return MARGE_SANS_DONNEES;
+  const s = Math.max(ecartType(durees), ECART_TYPE_MIN);
+  return Math.ceil(t * s * Math.sqrt(1 + 1 / n));
 }
 
 /** Regroupe les jours de règles (hors spotting) en épisodes. */
@@ -132,19 +163,12 @@ export function predire(entree: EntreePrediction): Prediction | null {
     .slice(-NB_CYCLES_MEDIANE)
     .map((c) => c.duree);
 
-  let dureePrevue: number;
-  let marge: number;
-  let confiance: Confiance;
-  if (utilises.length < 2) {
-    dureePrevue = entree.dureeCycleDeclaree ?? DUREE_CYCLE_DEFAUT;
-    marge = 4;
-    confiance = 'faible';
-  } else {
-    dureePrevue = Math.round(mediane(utilises));
-    marge = Math.max(2, Math.ceil(ecartAbsoluMedian(utilises)));
-    const etendue = Math.max(...utilises) - Math.min(...utilises);
-    confiance = utilises.length >= 4 && etendue <= 7 ? 'bonne' : 'moyenne';
-  }
+  // Durée : médiane des cycles notés dès 2 cycles, sinon durée déclarée ou 28 jours.
+  const dureePrevue = utilises.length >= 2 ? Math.round(mediane(utilises)) : (entree.dureeCycleDeclaree ?? DUREE_CYCLE_DEFAUT);
+  // Fourchette visant 90 % ; la confiance dit si elle est étroite, jamais si elle est juste (D85).
+  const marge = margeFourchette(utilises);
+  const confiance: Confiance =
+    utilises.length < CYCLES_MIN_FOURCHETTE ? 'faible' : utilises.length >= 4 && marge <= 4 ? 'bonne' : 'moyenne';
 
   const durees = episodes.slice(-NB_CYCLES_MEDIANE).map((e) => ecartJours(e.debut, e.fin) + 1);
   const dureeRegles =

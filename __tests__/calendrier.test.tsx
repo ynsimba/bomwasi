@@ -102,7 +102,7 @@ describe('écran Calendrier', () => {
   it('prochaines règles en fourchette et dernières règles', async () => {
     await noter('2026-12-10', 'moyen');
     await rendre(<Calendrier />);
-    expect(screen.getByTestId('carte-prochaines')).toHaveTextContent(/Tes prochaines règles sont attendues entre le \d+ \w+ et le \d+ \w+\./);
+    expect(screen.getByTestId('carte-prochaines')).toHaveTextContent(/Tes prochaines règles sont attendues entre le \d+ \p{L}+ et le \d+ \p{L}+\./u);
     expect(screen.getByText('Commencées le 10 décembre')).toBeTruthy();
     expect(screen.getByText('Il y a 4 jours')).toBeTruthy();
   });

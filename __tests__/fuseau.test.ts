@@ -27,7 +27,7 @@ describe(`fuseau ${fuseau}`, () => {
 
   it('la prédiction ne dépend pas du fuseau (mêmes valeurs partout)', () => {
     const p = predire({ jours: regles(['2026-09-01', '2026-09-29', '2026-10-27', '2026-11-24']), aujourdhui: '2026-12-10' })!;
-    expect(p.prochainesRegles).toEqual({ debut: '2026-12-20', fin: '2026-12-24' });
+    expect(p.prochainesRegles).toEqual({ debut: '2026-12-18', fin: '2026-12-26' });
     expect(p.jourCycle).toBe(17);
   });
 

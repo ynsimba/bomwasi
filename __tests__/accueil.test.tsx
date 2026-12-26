@@ -38,23 +38,23 @@ describe('géométrie de l’anneau', () => {
     expect(s.regles).toEqual({ debut: 1, fin: 5 });
     expect(s.fertilite!.debut).toBeLessThanOrEqual(17);
     expect(s.fertilite!.fin).toBeGreaterThanOrEqual(17);
-    expect(s.reglesEstimees).toEqual({ debut: 27, fin: 28 });
+    expect(s.reglesEstimees).toEqual({ debut: 25, fin: 28 });
     expect(s.aujourdhui).toBe(17);
   });
 
   it('méthode hormonale : aucune fertilité ; retard : le tour s’allonge', () => {
     const h = predire({ jours: historique, hormonale: true, aujourdhui: '2026-12-10' })!;
     expect(segmentsAnneau(h).fertilite).toBeNull();
-    const r = segmentsAnneau(predire({ jours: historique, aujourdhui: '2026-12-26' })!);
-    expect(r.total).toBe(33);
+    const r = segmentsAnneau(predire({ jours: historique, aujourdhui: '2026-12-28' })!);
+    expect(r.total).toBe(35);
     expect(r.reglesEstimees).toBeNull();
   });
 
   it('centre : toujours une fourchette, jamais une date unique', () => {
     expect(centreAnneau(null, '2026-12-10')).toEqual({ type: 'vide' });
-    expect(centreAnneau(p, '2026-12-10')).toEqual({ type: 'dans', min: 10, max: 14 });
-    expect(centreAnneau(predire({ jours: historique, aujourdhui: '2026-12-21' }), '2026-12-21')).toEqual({ type: 'dici', max: 3 });
-    expect(centreAnneau(predire({ jours: historique, aujourdhui: '2026-12-26' }), '2026-12-26')).toEqual({ type: 'retard', jours: 2 });
+    expect(centreAnneau(p, '2026-12-10')).toEqual({ type: 'dans', min: 8, max: 16 });
+    expect(centreAnneau(predire({ jours: historique, aujourdhui: '2026-12-21' }), '2026-12-21')).toEqual({ type: 'dici', max: 5 });
+    expect(centreAnneau(predire({ jours: historique, aujourdhui: '2026-12-28' }), '2026-12-28')).toEqual({ type: 'retard', jours: 2 });
     expect(centreAnneau(predire({ jours: historique, aujourdhui: '2026-11-25' }), '2026-11-25')).toEqual({ type: 'enCours', jours: 2 });
   });
 
@@ -91,7 +91,7 @@ describe('résumé', () => {
     const r = resumeFleuve(t, predire({ jours: historique, aujourdhui: '2026-12-10' }), false);
     expect(r).toEqual({
       titre: 'Jour 17',
-      detail: 'Règles attendues entre le 20 décembre et le 24 décembre',
+      detail: 'Règles attendues entre le 18 décembre et le 26 décembre',
       tonDetail: 'encre',
       fiabilite: 'Estimation moyenne, d’après 3 cycles.',
     });
@@ -115,9 +115,9 @@ describe('résumé', () => {
   });
 
   it('retard en indigo, jamais en rouge', () => {
-    const r = resumeFleuve(t, predire({ jours: historique, aujourdhui: '2026-12-26' }), false);
+    const r = resumeFleuve(t, predire({ jours: historique, aujourdhui: '2026-12-28' }), false);
     expect(r).toMatchObject({ detail: 'Tes règles ont 2 jours de retard sur la fourchette prévue.', tonDetail: 'indigo' });
-    const un = resumeFleuve(t, predire({ jours: historique, aujourdhui: '2026-12-25' }), false);
+    const un = resumeFleuve(t, predire({ jours: historique, aujourdhui: '2026-12-27' }), false);
     expect(un.detail).toBe('Tes règles ont 1 jour de retard sur la fourchette prévue.');
   });
 });
@@ -127,10 +127,10 @@ describe('composant AnneauCycle', () => {
     const p = predire({ jours: historique, aujourdhui: '2026-12-10' });
     await rendre(<AnneauCycle prediction={p} jour="2026-12-10" hormonale={false} />);
     expect(screen.getByTestId('anneau').props.accessibilityLabel).toBe(
-      'Jour 17. Règles attendues entre le 20 décembre et le 24 décembre. Estimation moyenne, d’après 3 cycles.',
+      'Jour 17. Règles attendues entre le 18 décembre et le 26 décembre. Estimation moyenne, d’après 3 cycles.',
     );
     expect(screen.getByText('Prochaines règles dans')).toBeTruthy();
-    expect(screen.getByTestId('anneau-valeur')).toHaveTextContent('10–14');
+    expect(screen.getByTestId('anneau-valeur')).toHaveTextContent('8–16');
     expect(screen.getByText('Estimation moyenne')).toBeTruthy();
     expect(screen.getByTestId('anneau-pastille')).toHaveTextContent('17');
     expect(screen.getByTestId('anneau-fertile')).toBeTruthy();
@@ -154,7 +154,7 @@ describe('composant AnneauCycle', () => {
     await vide.unmount();
 
     const retard = await rendre(
-      <AnneauCycle prediction={predire({ jours: historique, aujourdhui: '2026-12-26' })} jour="2026-12-26" hormonale={false} />,
+      <AnneauCycle prediction={predire({ jours: historique, aujourdhui: '2026-12-28' })} jour="2026-12-28" hormonale={false} />,
     );
     expect(screen.getByText('Retard sur la fourchette')).toBeTruthy();
     expect(screen.getByTestId('anneau-valeur')).toHaveTextContent('2');

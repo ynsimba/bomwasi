@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { NatureJour } from '@/domain/cycle';
 import { ajouterJours, comparerMois, decalerMois, grilleMois, type DateCivile, type MoisCivil } from '@/domain/dates';
-import { CoucheEtats, Decalage, Feuille, Icone, iconesInterface, iconesMetier, libelleDateLong, libelleMois, Puce, Texte, useEtats } from '@/ui';
+import { BoutonIcone, CoucheEtats, Decalage, Feuille, Icone, iconesInterface, iconesMetier, libelleDateLong, libelleMois, Puce, Texte, useEtats } from '@/ui';
 
 export interface PropsCalendrierMois {
   mois: MoisCivil;
@@ -112,6 +112,7 @@ function CaseCalendrier({ date, horsMois, libelle, estAujourdhui, fond, ton, spo
 export function CalendrierMois({ mois, onChangerMois, min, max, jour, natureDe, aUneNote, onChoisir }: PropsCalendrierMois) {
   const { t } = useTranslation();
   const [choixMois, setChoixMois] = useState(false);
+  const etatsMois = useEtats({ echelle: 0.96 });
   const precedent = decalerMois(mois, -1);
   const suivant = decalerMois(mois, 1);
   const peutReculer = comparerMois(precedent, min) >= 0;
@@ -127,36 +128,39 @@ export function CalendrierMois({ mois, onChangerMois, min, max, jour, natureDe, 
   const fleche = (sens: 'precedent' | 'suivant') => {
     const actif = sens === 'precedent' ? peutReculer : peutAvancer;
     return (
-      <Pressable
+      <BoutonIcone
         testID={`mois-${sens}`}
-        accessibilityRole="button"
-        accessibilityLabel={t(sens === 'precedent' ? 'date.moisPrecedent' : 'date.moisSuivant')}
-        accessibilityState={{ disabled: !actif }}
-        disabled={!actif}
+        icone={sens === 'precedent' ? iconesInterface.precedent : iconesInterface.suivant}
+        libelle={t(sens === 'precedent' ? 'date.moisPrecedent' : 'date.moisSuivant')}
+        desactive={!actif}
+        decalage={{ x: sens === 'precedent' ? -3 : 3 }}
         onPress={() => onChangerMois(sens === 'precedent' ? precedent : suivant)}
-        className={`h-12 w-12 items-center justify-center rounded-full active:bg-encre/10 ${actif ? '' : 'opacity-30'}`}
-      >
-        <Icone icone={sens === 'precedent' ? iconesInterface.precedent : iconesInterface.suivant} taille={22} ton="encre" />
-      </Pressable>
+      />
     );
   };
 
   return (
     <View className="mx-ecran gap-2 rounded-carte bg-surface px-2 pb-4 pt-2" testID="calendrier">
-      <View className="flex-row items-center justify-between gap-2 pl-2">
-        <Pressable
-          testID="choisir-mois"
-          accessibilityRole="button"
-          accessibilityLabel={`${libelleMois(t, mois)}. ${t('calendrier.choisirMois')}`}
-          onPress={() => setChoixMois(true)}
-          className="min-h-12 shrink flex-row items-center gap-2 rounded-full active:opacity-70"
-        >
-          <Icone icone={iconesMetier.calendrier} taille={22} ton="encre" />
-          <View accessibilityLiveRegion="polite" className="shrink">
-            <Texte variante="titre-3">{nomMois}</Texte>
-          </View>
-          <Icone icone={iconesInterface.deroulant} taille={22} ton="encre" />
-        </Pressable>
+      <View className="flex-row items-center justify-between gap-2">
+        <Animated.View style={[{ flexShrink: 1 }, etatsMois.style]}>
+          <Pressable
+            testID="choisir-mois"
+            accessibilityRole="button"
+            accessibilityLabel={`${libelleMois(t, mois)}. ${t('calendrier.choisirMois')}`}
+            onPress={() => setChoixMois(true)}
+            {...etatsMois.gestes}
+            className="min-h-12 flex-row items-center gap-2 rounded-full px-2"
+          >
+            <CoucheEtats etats={etatsMois} rayon={24} />
+            <Icone icone={iconesMetier.calendrier} taille={22} ton="encre" />
+            <View accessibilityLiveRegion="polite" className="shrink">
+              <Texte variante="titre-3">{nomMois}</Texte>
+            </View>
+            <Decalage etats={etatsMois} y={2}>
+              <Icone icone={iconesInterface.deroulant} taille={22} ton="encre" />
+            </Decalage>
+          </Pressable>
+        </Animated.View>
         <View className="flex-row items-center">
           {fleche('precedent')}
           <Texte variante="titre-3" ton="encre-douce">

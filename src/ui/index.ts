@@ -28,3 +28,4 @@ export { Apparition } from './Apparition';
 export { usePression } from './Pression';
 export { CoucheEtats, Decalage, focusClavier, useEtats, type Etats } from './Etats';
 export { Cloche } from './Cloche';
+export { BoutonIcone } from './BoutonIcone';

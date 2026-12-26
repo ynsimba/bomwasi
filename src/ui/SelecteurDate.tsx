@@ -14,9 +14,9 @@ import {
   type MoisCivil,
 } from '@/domain/dates';
 
+import { BoutonIcone } from './BoutonIcone';
 import { CoucheEtats, Decalage, useEtats } from './Etats';
 import { libelleDateLong, libelleMois } from './formatDate';
-import { Icone } from './Icone';
 import { iconesInterface } from './icons';
 import { Texte } from './Texte';
 
@@ -97,31 +97,27 @@ export function SelecteurDate({
   return (
     <View testID={testID} className="gap-2 rounded-carte bg-surface p-2">
       <View className="flex-row items-center justify-between">
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('date.moisPrecedent')}
-          accessibilityState={{ disabled: !peutReculer }}
-          disabled={!peutReculer}
+        <BoutonIcone
+          icone={iconesInterface.precedent}
+          libelle={t('date.moisPrecedent')}
+          desactive={!peutReculer}
+          decalage={{ x: -3 }}
+          ton="indigo"
           onPress={() => setAffiche(precedent)}
-          className={`h-12 w-12 items-center justify-center rounded-bouton ${peutReculer ? '' : 'opacity-30'}`}
-        >
-          <Icone icone={iconesInterface.precedent} ton="indigo" />
-        </Pressable>
+        />
         <View className="shrink" accessibilityLiveRegion="polite">
           <Texte variante="titre-3" className="text-center">
             {libelleMois(t, affiche)}
           </Texte>
         </View>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('date.moisSuivant')}
-          accessibilityState={{ disabled: !peutAvancer }}
-          disabled={!peutAvancer}
+        <BoutonIcone
+          icone={iconesInterface.suivant}
+          libelle={t('date.moisSuivant')}
+          desactive={!peutAvancer}
+          decalage={{ x: 3 }}
+          ton="indigo"
           onPress={() => setAffiche(suivant)}
-          className={`h-12 w-12 items-center justify-center rounded-bouton ${peutAvancer ? '' : 'opacity-30'}`}
-        >
-          <Icone icone={iconesInterface.suivant} ton="indigo" />
-        </Pressable>
+        />
       </View>
 
       <View

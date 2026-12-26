@@ -27,6 +27,8 @@ export interface Fourchette {
 
 export interface Prediction {
   dernierDebut: DateCivile;
+  /** Dernier jour de règles noté de cet épisode (règles en cours : jusqu'ici). */
+  finDernieresRegles: DateCivile;
   /** Jour du cycle aujourd'hui (1 = premier jour des règles). */
   jourCycle: number;
   dureePrevue: number;
@@ -194,6 +196,7 @@ export function predire(entree: EntreePrediction): Prediction | null {
   const aujourdhui = entree.aujourdhui;
   return {
     dernierDebut: dernier.debut,
+    finDernieresRegles: dernier.fin,
     jourCycle: ecartJours(dernier.debut, aujourdhui) + 1,
     dureePrevue,
     dureeRegles,

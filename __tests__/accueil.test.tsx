@@ -42,6 +42,22 @@ describe('géométrie de l’anneau', () => {
     expect(s.aujourdhui).toBe(17);
   });
 
+  it('règles en cours : toujours visibles, jamais cachées par la période fertile élargie (D86)', () => {
+    // Une seule date de règles : marge de ± 7 jours, la fertilité estimée commencerait au jour 3.
+    const debut = predire({ jours: regles(['2026-12-20']), aujourdhui: '2026-12-21' })!;
+    expect(debut.reglesEnCours).toBe(true);
+    expect(debut.fertilite!.debut).toBe('2026-12-22');
+    const s = segmentsAnneau(debut);
+    expect(s.regles).toEqual({ debut: 1, fin: 5 });
+    expect(s.fertilite!.debut).toBe(6);
+    // Règles plus longues que prévu : l'arc va jusqu'au dernier jour noté.
+    const longues = [0, 1, 2, 3, 4, 5, 6].map((i) => jour(ajouterJours('2026-12-20', i)));
+    const p7 = predire({ jours: longues, aujourdhui: '2026-12-26' })!;
+    expect(p7.reglesEnCours).toBe(true);
+    expect(segmentsAnneau(p7).regles).toEqual({ debut: 1, fin: 7 });
+    expect(segmentsAnneau(p7).fertilite!.debut).toBe(8);
+  });
+
   it('méthode hormonale : aucune fertilité ; retard : le tour s’allonge', () => {
     const h = predire({ jours: historique, hormonale: true, aujourdhui: '2026-12-10' })!;
     expect(segmentsAnneau(h).fertilite).toBeNull();

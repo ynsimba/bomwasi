@@ -438,3 +438,8 @@ L'état de chaque point de la section 12 est tenu dans `docs/TERMINE.md`.
 - **Ce que cela change** : plus de données et des cycles réguliers donnent une fourchette d'environ ± 3 à 5 jours ; des cycles irréguliers donnent une fourchette nettement plus large, mais honnête. La période fertile estimée, élargie de la même marge, s'allonge aussi : avec peu de données, le message « Risque de grossesse plus élevé » (D83) s'affiche la plupart des jours, ce qui va dans le sens de la prudence.
 - **Retard** : il se compte toujours après la fin de la fourchette, et le test est proposé 7 jours plus tard (SPEC §213). Une fourchette plus large retarde donc ces deux moments de quelques jours.
 - **Limite** : les 90 % reposent sur un modèle (cycles de loi normale, sans changement de tendance). Ils ne sont pas mesurés sur de vraies données ; un cycle très différent (maladie, allaitement, arrêt d'une contraception) peut sortir de la fourchette. Les cycles atypiques peuvent être exclus du calcul, comme avant.
+
+### D86. Règles en cours toujours visibles sur l'anneau
+- **Constat** : avec la fourchette élargie de D85 (± 7 jours sans assez de cycles), la période fertile estimée peut commencer dès le 3e jour du cycle. Son arc, dessiné après celui des règles, cachait alors les jours de règles en cours.
+- **Correction** (`segmentsAnneau`) : l'arc des règles couvre la durée prévue, prolongée jusqu'au dernier jour noté si les règles durent plus longtemps (`finDernieresRegles` dans la prédiction) ; l'arc de la période fertile commence le lendemain de la fin des règles, jamais par-dessus.
+- La prédiction elle-même ne change pas : le calendrier, la bande de la semaine et le message du jour donnent déjà la priorité aux règles notées ou estimées sur la période fertile.

@@ -32,10 +32,16 @@ export function jourDuCycle(prediction: Prediction, date: DateCivile): number {
 export function segmentsAnneau(prediction: Prediction): SegmentsAnneau {
   // En retard, le tour s'allonge pour que le jour actuel y reste visible.
   const total = Math.max(prediction.dureePrevue, prediction.jourCycle);
-  const regles = borner({ debut: 1, fin: prediction.dureeRegles }, total) ?? { debut: 1, fin: 1 };
+  // Règles : toute la durée prévue, prolongée jusqu'au dernier jour noté si elles durent plus longtemps (D86).
+  const finRegles = Math.max(prediction.dureeRegles, jourDuCycle(prediction, prediction.finDernieresRegles));
+  const regles = borner({ debut: 1, fin: finRegles }, total) ?? { debut: 1, fin: 1 };
+  // La période fertile élargie (D85) peut chevaucher les règles : elle commence après, pour ne jamais les cacher.
   const fertilite = prediction.fertilite
     ? borner(
-        { debut: jourDuCycle(prediction, prediction.fertilite.debut), fin: jourDuCycle(prediction, prediction.fertilite.fin) },
+        {
+          debut: Math.max(jourDuCycle(prediction, prediction.fertilite.debut), regles.fin + 1),
+          fin: jourDuCycle(prediction, prediction.fertilite.fin),
+        },
         total,
       )
     : null;

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
+import Animated, { FadeIn, FadeInDown, ReduceMotion } from 'react-native-reanimated';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
@@ -14,7 +15,7 @@ import {
 } from '@/features/contraception/notifications';
 import { texteNotification } from '@/features/contraception/textes-notifications';
 import { useSession } from '@/features/session/session';
-import { Bandeau, Bouton, CarteListe, ChoixHeure, Ecran, Icone, iconesMetier, Interrupteur, Texte } from '@/ui';
+import { Apparition, Bandeau, Bouton, CarteListe, CarteReglage, ChoixHeure, Ecran, Icone, iconesInterface, iconesMetier, Interrupteur, ombres, Texte } from '@/ui';
 
 type CleInterrupteur = 'quotidienActif' | 'relances' | 'renouvellement' | 'echeance';
 
@@ -68,61 +69,88 @@ export default function EcranRappels() {
 
   return (
     <Ecran testID="ecran-rappels" onRetour={() => router.back()} titre={t('rappels.titre')} intro={t('rappels.intro')}>
-      <View className="gap-6 pt-4">
-        {permission === 'refusee' ? (
-          <View className="gap-3" testID="rappels-refuses">
-            <Bandeau marge ton="attention" message={t('rappels.refuse')} />
-            <View className="px-ecran">
-              <Bouton variante="secondaire" libelle={t('rappels.ouvrirReglages')} onPress={ouvrirReglagesSysteme} />
-            </View>
-          </View>
-        ) : null}
-        {permission === 'indisponible' ? <Bandeau marge ton="info" testID="rappels-web" message={t('rappels.indisponible')} /> : null}
-        {permission === 'accordee' && unActif && !alarmesExactes ? (
-          <View className="gap-3" testID="rappels-alarmes-exactes">
-            <Bandeau marge ton="info" message={t('rappels.heureApprochee')} />
-            <View className="px-ecran">
-              <Bouton
-                variante="secondaire"
-                libelle={t('rappels.autoriserAlarmes')}
-                onPress={() => void demanderAlarmesExactes().then(setAlarmesExactes)}
-              />
-            </View>
-          </View>
-        ) : null}
+      <View className="h-2" />
 
-        <CarteListe>
+      {permission === 'refusee' ? (
+        <View className="mb-4 gap-3" testID="rappels-refuses">
+          <Bandeau marge ton="attention" message={t('rappels.refuse')} />
+          <View className="px-ecran">
+            <Bouton variante="secondaire" libelle={t('rappels.ouvrirReglages')} onPress={ouvrirReglagesSysteme} />
+          </View>
+        </View>
+      ) : null}
+      {permission === 'indisponible' ? (
+        <View className="mb-4">
+          <Bandeau marge ton="info" testID="rappels-web" message={t('rappels.indisponible')} />
+        </View>
+      ) : null}
+      {permission === 'accordee' && unActif && !alarmesExactes ? (
+        <View className="mb-4 gap-3" testID="rappels-alarmes-exactes">
+          <Bandeau marge ton="info" message={t('rappels.heureApprochee')} />
+          <View className="px-ecran">
+            <Bouton
+              variante="secondaire"
+              libelle={t('rappels.autoriserAlarmes')}
+              onPress={() => void demanderAlarmesExactes().then(setAlarmesExactes)}
+            />
+          </View>
+        </View>
+      ) : null}
+
+      <View className="mb-4">
+        <CarteListe testID="rappels-section-quotidien">
           <Interrupteur
             testID="rappel-quotidien"
+            icone={iconesMetier.rappel}
             libelle={t('rappels.quotidien')}
             aide={t('rappels.quotidienAide')}
             valeur={rappels.quotidienActif}
             onChange={(v) => void basculer('quotidienActif', v)}
           />
           {rappels.quotidienActif ? (
-            <Interrupteur
-              testID="rappel-relances"
-              libelle={t('rappels.relances')}
-              aide={t('rappels.relancesAide')}
-              valeur={rappels.relances}
-              onChange={(v) => void enregistrer({ relances: v })}
-            />
+            <Animated.View entering={FadeIn.duration(260).reduceMotion(ReduceMotion.System)}>
+              <Interrupteur
+                testID="rappel-relances"
+                icone={iconesInterface.heure}
+                libelle={t('rappels.relances')}
+                aide={t('rappels.relancesAide')}
+                valeur={rappels.relances}
+                onChange={(v) => void enregistrer({ relances: v })}
+              />
+            </Animated.View>
           ) : null}
         </CarteListe>
+      </View>
 
-        {rappels.quotidienActif ? (
-          <ChoixHeure
-            testID="rappel-heure"
-            libelle={t('rappels.heure')}
-            valeur={rappels.heure}
-            pasMinutes={15}
-            onChange={(heure) => void enregistrer({ heure })}
-          />
-        ) : null}
+      {rappels.quotidienActif ? (
+        <Animated.View entering={FadeInDown.duration(320).reduceMotion(ReduceMotion.System)}>
+          <CarteReglage icone={iconesInterface.heure} fond="bg-lilas" ton="indigo" titre={t('rappels.heure')} testID="rappels-section-heure">
+            {/* L'heure choisie, en grand : elle glisse à chaque changement. */}
+            <View className="items-center rounded-3xl bg-fond py-4" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+              <Apparition key={rappels.heure} depuis={{ y: 8 }} duree={260}>
+                <Texte variante="titre-1" testID="rappel-heure-affichee">
+                  {libelleHeure(rappels.heure)}
+                </Texte>
+              </Apparition>
+            </View>
+            <ChoixHeure
+              testID="rappel-heure"
+              libelle={t('rappels.heure')}
+              valeur={rappels.heure}
+              pasMinutes={15}
+              marge={false}
+              afficherLibelle={false}
+              onChange={(heure) => void enregistrer({ heure })}
+            />
+          </CarteReglage>
+        </Animated.View>
+      ) : null}
 
-        <CarteListe>
+      <View className="mb-4">
+        <CarteListe testID="rappels-section-methode">
           <Interrupteur
             testID="rappel-renouvellement"
+            icone={iconesMetier.contraception}
             libelle={t('rappels.renouvellement')}
             aide={t('rappels.renouvellementAide')}
             valeur={rappels.renouvellement}
@@ -130,40 +158,51 @@ export default function EcranRappels() {
           />
           <Interrupteur
             testID="rappel-echeance"
+            icone={iconesMetier.calendrier}
             libelle={t('rappels.echeance')}
             aide={t('rappels.echeanceAide')}
             valeur={rappels.echeance}
             onChange={(v) => void basculer('echeance', v)}
           />
+        </CarteListe>
+      </View>
+
+      <CarteReglage
+        icone={iconesMetier.rappel}
+        fond="bg-peche"
+        ton="terre"
+        titre={t('rappels.apercu')}
+        aide={t('rappels.apercuAide')}
+        testID="apercu"
+        lignes={
           <Interrupteur
             testID="masquer-nom"
+            icone={iconesMetier.masquer}
             libelle={t('rappels.masquerNom')}
             aide={t('rappels.masquerNomAide')}
             valeur={reglages.masquerNom}
             onChange={(v) => void modifierReglages({ masquerNom: v }).catch(() => setErreur(true))}
           />
-        </CarteListe>
-
-        {erreur ? <Bandeau marge ton="attention" message={t('commun.erreur')} /> : null}
-
-        <View className="gap-3 px-ecran" testID="apercu">
-          <Texte variante="titre-3">{t('rappels.apercu')}</Texte>
-          <Texte variante="petit" ton="encre-douce">
-            {t('rappels.apercuAide')}
-          </Texte>
-          {apercus.map((texte) => (
-            <View
-              key={texte}
-              className="flex-row items-center gap-3 rounded-champ border border-encre-douce/40 bg-surface px-4 py-3"
-            >
-              <Icone icone={iconesMetier.rappel} ton="indigo" />
-              <View className="flex-1">
-                <Texte variante="corps">{texte}</Texte>
+        }
+      >
+        <View className="gap-2">
+          {apercus.map((texte, i) => (
+            // Chaque notification se rejoue quand son texte change (heure, nom masqué).
+            <Apparition key={texte} delai={i * 90} depuis={{ y: 10 }}>
+              <View className="flex-row items-center gap-3 rounded-3xl bg-fond px-4 py-3" style={{ boxShadow: ombres.douce }}>
+                <View className="h-10 w-10 items-center justify-center rounded-full bg-indigo">
+                  <Icone icone={iconesMetier.rappel} taille={22} ton="sur-indigo" />
+                </View>
+                <View className="flex-1">
+                  <Texte variante="corps">{texte}</Texte>
+                </View>
               </View>
-            </View>
+            </Apparition>
           ))}
         </View>
-      </View>
+      </CarteReglage>
+
+      {erreur ? <Bandeau marge ton="attention" message={t('commun.erreur')} /> : null}
     </Ecran>
   );
 }

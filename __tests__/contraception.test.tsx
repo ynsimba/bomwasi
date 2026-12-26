@@ -336,6 +336,7 @@ describe('écran Rappels', () => {
     expect(screen.getByTestId('rappels-alarmes-exactes')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('rappel-heure-heures-moins'));
     expect(useSession.getState().reglages.rappels.heure).toBe('19:00');
+    expect(screen.getByTestId('rappel-heure-affichee')).toHaveTextContent('19 h');
     expect(screen.getByText('Bomwasi : ton rappel de 19 h')).toBeTruthy();
     expect(screen.getByText('Bomwasi : un petit point t’attend')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('masquer-nom'));

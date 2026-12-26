@@ -240,3 +240,12 @@ L'écran Confidentialité reprend le langage de D58. La carte à pastille d'icô
 - **Captures d'écran** : son interrupteur garde sa carte. `Interrupteur` accepte désormais une icône en tête de ligne (pastille ronde, comme `LigneListe`) : empreinte pour la biométrie, œil barré pour les captures.
 
 Le parcours du code (clavier) ne change pas. Les identifiants de test et les libellés lus restent les mêmes ; aucune nouvelle chaîne n'est ajoutée.
+
+### D60. Écran Rappels au design du Profil
+L'écran Rappels reprend le langage de D58 et D59, sans nouvelle chaîne :
+- **Rappel quotidien et relances** : une carte de lignes. Chaque interrupteur a sa pastille d'icône (cloche, horloge). Les relances apparaissent en fondu quand le rappel quotidien est activé.
+- **Heure du rappel** : une `CarteReglage` (pastille lilas) qui arrive en glissant quand le rappel quotidien est activé. L'heure choisie est affichée en grand (« 20 h ») et glisse à chaque changement ; les deux compteurs sont dessous. `ChoixHeure` accepte pour cela `marge` et `afficherLibelle`. L'affichage en grand est masqué au lecteur d'écran : les compteurs annoncent déjà l'heure.
+- **Fin de plaquette et prochaine date** : une carte de lignes avec pastilles (comprimé, calendrier).
+- **Aperçu** : une `CarteReglage` (pastille pêche). Les notifications d'exemple ont l'allure d'une notification (pastille cloche indigo, ombre douce) et se rejouent en cascade quand leur texte change. L'interrupteur « Masquer aussi le nom Bomwasi », qui modifie justement ce texte, est dans la même carte.
+
+Mouvement réduit : rien ne glisse ni ne se rejoue ; le contenu est affiché directement.

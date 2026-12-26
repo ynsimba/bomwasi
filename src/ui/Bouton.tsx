@@ -3,7 +3,7 @@ import Animated from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 
 import { Icone } from './Icone';
-import { usePression } from './Pression';
+import { CoucheEtats, Decalage, useEtats } from './Etats';
 import type { LucideIcon } from './icons';
 import { Texte, type TonTexte } from './Texte';
 import { useCouleurs } from './theme';
@@ -33,7 +33,7 @@ const tonsTexte: Record<VarianteBouton, TonTexte> = {
   discret: 'encre',
 };
 
-/** Bouton en pilule : hauteur ≥ 48 dp, échelle 0,98 à l'appui (sauf mouvement réduit). */
+/** Bouton en pilule : hauteur ≥ 48 dp ; appui, survol, focus clavier (D50). */
 export function Bouton({
   libelle,
   onPress,
@@ -46,12 +46,12 @@ export function Bouton({
 }: PropsBouton) {
   const { t } = useTranslation();
   const couleurs = useCouleurs();
-  const pression = usePression(0.98);
+  const etats = useEtats({ echelle: 0.97, montee: 1 });
   const inactif = desactive || chargement;
   const ton = tonsTexte[variante];
 
   return (
-    <Animated.View style={pression.style}>
+    <Animated.View style={etats.style}>
       <Pressable
         testID={testID}
         accessibilityRole="button"
@@ -60,14 +60,16 @@ export function Bouton({
         accessibilityState={{ disabled: inactif, busy: chargement }}
         disabled={inactif}
         onPress={onPress}
-        onPressIn={pression.onPressIn}
-        onPressOut={pression.onPressOut}
+        {...etats.gestes}
         className={`min-h-14 flex-row items-center justify-center gap-2 rounded-bouton px-6 py-3 ${fonds[variante]} ${desactive ? 'opacity-50' : ''}`}
       >
+        <CoucheEtats etats={etats} rayon={999} sombre={variante === 'principal'} />
         {chargement ? (
           <ActivityIndicator color={couleurs[ton]} />
         ) : icone ? (
-          <Icone icone={icone} taille={22} ton={ton} />
+          <Decalage etats={etats} x={2}>
+            <Icone icone={icone} taille={22} ton={ton} />
+          </Decalage>
         ) : null}
         <View className="shrink">
           <Texte variante="corps-fort" ton={ton} className="text-center">

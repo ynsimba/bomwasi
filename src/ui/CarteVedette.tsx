@@ -4,7 +4,7 @@ import Animated from 'react-native-reanimated';
 import { Degrade, type ArretDegrade } from './Degrade';
 import { Icone } from './Icone';
 import type { LucideIcon } from './icons';
-import { usePression } from './Pression';
+import { CoucheEtats, Decalage, useEtats } from './Etats';
 import { Texte } from './Texte';
 
 export interface PropsCarteVedette {
@@ -24,19 +24,19 @@ export interface PropsCarteVedette {
 
 /** Grande carte en dégradé, toute la surface est touchable (D41). */
 export function CarteVedette({ titre, texte, surtitre, arrets, icone, onPress, libelleAction, testID, testIDTitre }: PropsCarteVedette) {
-  const pression = usePression(0.98);
+  const etats = useEtats({ echelle: 0.98, montee: 2 });
   return (
-    <Animated.View style={pression.style}>
+    <Animated.View style={etats.style}>
     <Pressable
       testID={testID}
-      onPressIn={pression.onPressIn}
-      onPressOut={pression.onPressOut}
+      {...etats.gestes}
       accessibilityRole="button"
       accessibilityLabel={[surtitre, titre, texte, libelleAction].filter(Boolean).join('. ')}
       onPress={onPress}
-      className="mx-ecran min-h-32 flex-row items-end gap-4 overflow-hidden rounded-carte p-5 active:opacity-90"
+      className="mx-ecran min-h-32 flex-row items-end gap-4 overflow-hidden rounded-carte p-5"
     >
       <Degrade arrets={arrets} sens="horizontal" rayon={28} />
+      <CoucheEtats etats={etats} rayon={28} />
       <View className="flex-1 gap-1">
         {surtitre ? <Texte variante="petit">{surtitre}</Texte> : null}
         <Texte variante="titre-2" testID={testIDTitre}>
@@ -45,7 +45,9 @@ export function CarteVedette({ titre, texte, surtitre, arrets, icone, onPress, l
         {texte ? <Texte variante="petit">{texte}</Texte> : null}
       </View>
       <View className="h-14 w-14 items-center justify-center rounded-full bg-indigo">
-        <Icone icone={icone} taille={24} ton="sur-indigo" />
+        <Decalage etats={etats} x={2} y={-2}>
+          <Icone icone={icone} taille={24} ton="sur-indigo" />
+        </Decalage>
       </View>
     </Pressable>
     </Animated.View>

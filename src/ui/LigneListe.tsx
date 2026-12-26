@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 
+import { CoucheEtats, Decalage, useEtats } from './Etats';
 import { Icone } from './Icone';
 import { iconesInterface, type LucideIcon } from './icons';
 import { Texte } from './Texte';
@@ -26,6 +28,7 @@ export function LigneListe({
   aide,
   testID,
 }: PropsLigneListe) {
+  const etats = useEtats({ echelle: 0.985 });
   const contenu: ReactNode = (
     <>
       {icone ? (
@@ -48,7 +51,11 @@ export function LigneListe({
           </Texte>
         </View>
       ) : null}
-      {onPress ? <Icone icone={iconesInterface.suivant} taille={22} ton="encre-douce" /> : null}
+      {onPress ? (
+        <Decalage etats={etats} x={3}>
+          <Icone icone={iconesInterface.suivant} taille={22} ton="encre-douce" />
+        </Decalage>
+      ) : null}
     </>
   );
 
@@ -63,15 +70,19 @@ export function LigneListe({
   }
 
   return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={[titre, sousTitre, valeur].filter(Boolean).join(', ')}
-      accessibilityHint={aide}
-      onPress={onPress}
-      className={`${classes} active:bg-encre/5`}
-    >
-      {contenu}
-    </Pressable>
+    <Animated.View style={etats.style}>
+      <Pressable
+        testID={testID}
+        accessibilityRole="button"
+        accessibilityLabel={[titre, sousTitre, valeur].filter(Boolean).join(', ')}
+        accessibilityHint={aide}
+        onPress={onPress}
+        {...etats.gestes}
+        className={classes}
+      >
+        <CoucheEtats etats={etats} rayon={0} />
+        {contenu}
+      </Pressable>
+    </Animated.View>
   );
 }

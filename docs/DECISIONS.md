@@ -173,3 +173,12 @@ La barre sort de `app/(onglets)/_layout.tsx` vers `src/features/navigation/Barre
 - survol (souris, pavé, stylet ; web et tablettes) : voile léger sur l'entrée et icône qui monte de 2 dp ; sur « Noter », le bouton monte et le + pivote d'un quart de tour ;
 - focus clavier : anneau `pervenche`, seulement pour une navigation au clavier (`:focus-visible` sur le web, pas après un clic).
 L'onglet actif reste signalé par la couleur, la pastille, le point et l'état sélectionné lu au lecteur d'écran (jamais la couleur seule). Mouvement réduit : la pastille se place sans glisser, rien ne rebondit ni ne monte ; voile et anneau restent.
+
+### D50. Mêmes états pour les cartes et les boutons
+Les états de la barre d'onglets (D49) sont généralisés dans `src/ui/Etats.tsx` (`useEtats`, `CoucheEtats`, `Decalage`, `focusClavier`) et appliqués aux boutons (`Bouton`, retour, fermeture), aux cartes (`CarteAction`, `CarteVedette`), aux lignes de liste, aux puces et au déclencheur de la liste déroulante :
+- avant : un voile sur l'élément, 6 % au survol et 10 % à l'appui (voile clair sur les fonds sombres) ; il remplace les `active:opacity-*` ;
+- après : l'élément final réagit au survol : flèche de la carte vedette vers le haut à droite, pastille de la carte d'action qui monte, chevron des lignes vers la droite, flèche de retour vers la gauche, chevron de la liste vers le bas, icône des boutons vers la droite ;
+- actif : l'élément rétrécit à l'appui et revient avec un ressort ;
+- survol : les cartes montent de 2 dp, les boutons de 1 dp ;
+- focus clavier : anneau `pervenche` de 3 dp aux coins de l'élément, jamais après un clic.
+Mouvement réduit : ni rétrécissement, ni montée, ni déplacement ; voile et anneau restent.

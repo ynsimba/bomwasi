@@ -14,7 +14,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Icone } from './Icone';
 import { iconesInterface } from './icons';
-import { usePression } from './Pression';
+import { CoucheEtats, Decalage, useEtats } from './Etats';
 import { Texte } from './Texte';
 
 export interface OptionListe {
@@ -44,7 +44,7 @@ export function ListeDeroulante({ libelle, options, selection, onChoisir, multip
   const [ouverte, setOuverte] = useState(false);
   const choisies = options.filter((o) => selection.includes(o.valeur));
   const resume = choisies.length > 0 ? choisies.map((o) => o.libelle).join(', ') : t('commun.choisirListe');
-  const pression = usePression(0.98);
+  const etats = useEtats({ echelle: 0.98 });
   const reduit = useReducedMotion();
   const rotation = useSharedValue(0);
   useEffect(() => {
@@ -56,25 +56,27 @@ export function ListeDeroulante({ libelle, options, selection, onChoisir, multip
   return (
     <View className="gap-2">
       <Texte variante="etiquette">{libelle}</Texte>
-      <Animated.View style={pression.style}>
+      <Animated.View style={etats.style}>
       <Pressable
         testID={testID}
-        onPressIn={pression.onPressIn}
-        onPressOut={pression.onPressOut}
+        {...etats.gestes}
         accessibilityRole="button"
         accessibilityLabel={`${libelle}, ${resume}`}
         accessibilityState={{ expanded: ouverte }}
         onPress={() => setOuverte((o) => !o)}
-        className="min-h-14 flex-row items-center gap-3 rounded-3xl bg-surface px-5 py-3 active:opacity-70"
+        className="min-h-14 flex-row items-center gap-3 rounded-3xl bg-surface px-5 py-3"
       >
+        <CoucheEtats etats={etats} rayon={24} />
         <View className="flex-1">
           <Texte variante="corps" ton={choisies.length > 0 ? 'encre' : 'encre-douce'} numberOfLines={2}>
             {resume}
           </Texte>
         </View>
-        <Animated.View style={styleChevron}>
-          <Icone icone={iconesInterface.deroulant} taille={22} ton="encre" />
-        </Animated.View>
+        <Decalage etats={etats} y={2}>
+          <Animated.View style={styleChevron}>
+            <Icone icone={iconesInterface.deroulant} taille={22} ton="encre" />
+          </Animated.View>
+        </Decalage>
       </Pressable>
       </Animated.View>
 

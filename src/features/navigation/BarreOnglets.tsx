@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Platform, Pressable, View, type LayoutChangeEvent, type NativeSyntheticEvent, type TargetedEvent } from 'react-native';
+import { Pressable, View, type LayoutChangeEvent } from 'react-native';
 import Animated, {
   Easing,
   ReduceMotion,
@@ -14,7 +14,7 @@ import Animated, {
 import type { BottomTabBarProps } from 'expo-router/tabs';
 import { useTranslation } from 'react-i18next';
 
-import { Icone, iconesMetier, ombres, Texte, useCouleurs, usePression, type LucideIcon } from '@/ui';
+import { focusClavier, Icone, iconesMetier, ombres, Texte, useCouleurs, usePression, type LucideIcon } from '@/ui';
 
 export const ongletsPrincipaux = ['aujourdhui', 'calendrier', 'contraception', 'moi'] as const;
 export type Onglet = (typeof ongletsPrincipaux)[number];
@@ -34,16 +34,6 @@ const PASTILLE = { largeur: 60, hauteur: 32 };
 const HAUT_PASTILLE = 6 + 12 - PASTILLE.hauteur / 2;
 const RESSORT = { damping: 18, stiffness: 220, mass: 0.8 };
 const DOUX = { duration: 160, easing: Easing.out(Easing.cubic) };
-
-/**
- * Anneau de focus seulement pour le clavier : sur le web, un clic donne aussi
- * le focus au bouton, d'où le filtre `:focus-visible`.
- */
-function focusClavier(e: NativeSyntheticEvent<TargetedEvent>): boolean {
-  if (Platform.OS !== 'web') return true;
-  const cible = e.nativeEvent.target as unknown as { matches?: (selecteur: string) => boolean };
-  return cible.matches?.(':focus-visible') ?? true;
-}
 
 interface PropsEntree {
   nom: Onglet;

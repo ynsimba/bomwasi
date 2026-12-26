@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Icone } from './Icone';
 import { iconesInterface } from './icons';
-import { usePression } from './Pression';
+import { CoucheEtats, Decalage, useEtats } from './Etats';
 import { Texte } from './Texte';
 
 export interface PropsEcran {
@@ -56,24 +56,26 @@ export function Ecran({
   bords = ['top', 'bottom'],
 }: PropsEcran) {
   const { t } = useTranslation();
-  const pressionRetour = usePression(0.9);
+  const etatsRetour = useEtats({ echelle: 0.9 });
   const blocs = Children.toArray(children).map((enfant, rang) => (
     <Animated.View key={isValidElement(enfant) && enfant.key !== null ? enfant.key : rang} entering={entreeBloc(rang)}>
       {enfant}
     </Animated.View>
   ));
   const boutonRetour = onRetour ? (
-    <Animated.View style={pressionRetour.style}>
+    <Animated.View style={etatsRetour.style}>
     <Pressable
-      onPressIn={pressionRetour.onPressIn}
-      onPressOut={pressionRetour.onPressOut}
+      {...etatsRetour.gestes}
       accessibilityRole="button"
       accessibilityLabel={t('commun.retour')}
       onPress={onRetour}
       hitSlop={4}
-      className="h-12 w-12 items-center justify-center rounded-full bg-surface active:opacity-70"
+      className="h-12 w-12 items-center justify-center rounded-full bg-surface"
     >
-      <Icone icone={iconesInterface.retour} taille={22} ton="encre" />
+      <CoucheEtats etats={etatsRetour} rayon={24} />
+      <Decalage etats={etatsRetour} x={-2}>
+        <Icone icone={iconesInterface.retour} taille={22} ton="encre" />
+      </Decalage>
     </Pressable>
     </Animated.View>
   ) : null;

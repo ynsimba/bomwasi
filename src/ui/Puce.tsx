@@ -3,7 +3,7 @@ import Animated from 'react-native-reanimated';
 
 import { Icone } from './Icone';
 import { iconesInterface } from './icons';
-import { usePression } from './Pression';
+import { CoucheEtats, useEtats } from './Etats';
 import { Texte } from './Texte';
 
 export interface PropsPuce {
@@ -20,13 +20,12 @@ export interface PropsPuce {
  * coche visible, et annoncé au lecteur d'écran.
  */
 export function Puce({ libelle, selectionnee, onPress, mode = 'case', testID }: PropsPuce) {
-  const pression = usePression(0.95);
+  const etats = useEtats({ echelle: 0.95 });
   return (
-    <Animated.View style={pression.style}>
+    <Animated.View style={etats.style}>
     <Pressable
       testID={testID}
-      onPressIn={pression.onPressIn}
-      onPressOut={pression.onPressOut}
+      {...etats.gestes}
       accessibilityRole={mode === 'radio' ? 'radio' : 'checkbox'}
       accessibilityLabel={libelle}
       accessibilityState={{ checked: selectionnee }}
@@ -35,6 +34,7 @@ export function Puce({ libelle, selectionnee, onPress, mode = 'case', testID }: 
         selectionnee ? 'border-indigo bg-indigo' : 'border-encre/15 bg-surface'
       }`}
     >
+      <CoucheEtats etats={etats} rayon={999} sombre={selectionnee} />
       {selectionnee ? <Icone icone={iconesInterface.valide} taille={22} ton="sur-indigo" /> : null}
       <Texte variante="etiquette" ton={selectionnee ? 'sur-indigo' : 'encre'}>
         {libelle}

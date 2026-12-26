@@ -362,7 +362,7 @@ describe('Trouver de l’aide et À propos', () => {
   it('limites, version des contenus et sources', async () => {
     await rendre(<EcranAPropos />);
     expect(screen.getByText(/ne remplace pas un avis médical/)).toBeTruthy();
-    expect(screen.getByText('Contenus médicaux, version 1')).toBeTruthy();
+    expect(screen.getByText('Contenus médicaux, version 2')).toBeTruthy();
     expect(screen.getByText(/0 validés sur 32/)).toBeTruthy();
     expect(screen.getByText('https://www.who.int/news-room/fact-sheets/detail/emergency-contraception')).toBeTruthy();
   });

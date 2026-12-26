@@ -7,7 +7,7 @@ import { journalVersCsv, nomFichierExport, type FormatExport } from '@/domain/ex
 import { FeuilleEffacement } from '@/features/confidentialite/FeuilleEffacement';
 import { partagerFichier } from '@/features/donnees/partage';
 import { useSession } from '@/features/session/session';
-import { Bandeau, Bouton, CarteListe, Ecran, Feuille, iconesMetier, LigneListe, Texte } from '@/ui';
+import { Apparition, Bandeau, Bouton, CarteReglage, Ecran, Feuille, iconesMetier, LigneListe } from '@/ui';
 
 type Etat = 'repos' | 'en-cours' | 'reussi' | 'erreur';
 
@@ -37,12 +37,15 @@ export default function EcranDonnees() {
 
   return (
     <Ecran testID="ecran-donnees" onRetour={() => router.back()} titre={t('donnees.titre')} intro={t('donnees.intro')}>
-      <View className="gap-8 pt-4">
-        <View className="gap-2">
-          <View className="px-ecran">
-            <Texte variante="titre-3">{t('donnees.exporter')}</Texte>
-          </View>
-          <CarteListe>
+      <View className="h-2" />
+      <CarteReglage
+        icone={iconesMetier.export}
+        fond="bg-lilas"
+        ton="indigo"
+        titre={t('donnees.exporter')}
+        testID="carte-exporter"
+        lignes={
+          <>
             <LigneListe
               testID="export-json"
               icone={iconesMetier.export}
@@ -52,30 +55,37 @@ export default function EcranDonnees() {
             />
             <LigneListe
               testID="export-csv"
-              icone={iconesMetier.export}
+              icone={iconesMetier.calendrier}
               titre={t('donnees.csv')}
               sousTitre={t('donnees.csvAide', { count: nbJours })}
               onPress={() => setFormat('csv')}
             />
-          </CarteListe>
-          {etat === 'reussi' ? <Bandeau marge ton="succes" testID="export-reussi" message={t('donnees.reussi')} /> : null}
-        </View>
+          </>
+        }
+      >
+        {etat === 'reussi' ? (
+          <Apparition>
+            <Bandeau ton="succes" testID="export-reussi" message={t('donnees.reussi')} />
+          </Apparition>
+        ) : null}
+      </CarteReglage>
 
-        <View className="gap-2">
-          <View className="px-ecran">
-            <Texte variante="titre-3">{t('donnees.effacer')}</Texte>
-          </View>
-          <CarteListe>
-            <LigneListe
-              testID="effacer-tout"
-              icone={iconesMetier.suppression}
-              titre={t('donnees.effacerTout')}
-              sousTitre={t('donnees.effacerAide')}
-              onPress={() => setEffacer(true)}
-            />
-          </CarteListe>
-        </View>
-      </View>
+      <CarteReglage
+        icone={iconesMetier.suppression}
+        fond="bg-peche"
+        ton="terre"
+        titre={t('donnees.effacer')}
+        testID="carte-effacer"
+        lignes={
+          <LigneListe
+            testID="effacer-tout"
+            icone={iconesMetier.suppression}
+            titre={t('donnees.effacerTout')}
+            sousTitre={t('donnees.effacerAide')}
+            onPress={() => setEffacer(true)}
+          />
+        }
+      />
 
       <Feuille
         testID="feuille-export"

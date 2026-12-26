@@ -287,3 +287,10 @@ Décision de l'utilisatrice du projet (2026-12-26) : on peut consulter l'histori
 - **Détail** (`/rapports/[id]`) : état du rapport ; lien vers le suivi d'urgence s'il n'était pas protégé ; partenaire modifiable ou effaçable (les rappels sont recalculés à l'identique) ; suppression en deux temps.
 - **Confidentialité** : le nom reste sur le téléphone, dans la base chiffrée. Il n'apparaît jamais dans une notification. Il figure dans l’export JSON de « Mes données », comme les autres données (le CSV ne contient que le journal).
 - Les textes en lingala sont des brouillons à relire (D7).
+
+### D66. Écran Mes données au design du Profil
+L'écran Mes données reprend le langage de D58 à D63, sans nouvelle chaîne :
+- **Exporter** : `CarteReglage` à pastille lilas (téléchargement). Les deux exports sont des lignes pleine largeur ; l'export du journal (CSV) prend l'icône calendrier pour se distinguer de l'export complet (JSON). Le bandeau « Export terminé » apparaît en fondu dans la carte.
+- **Effacer** : `CarteReglage` à pastille pêche (corbeille), avec la ligne « Tout effacer ».
+
+L'avertissement avant export (feuille), l'effacement en deux temps, les identifiants de test et les libellés lus ne changent pas.

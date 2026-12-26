@@ -3,9 +3,11 @@ import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
+import { CarteQuestion } from '@/features/session/CarteQuestion';
 import { bornesAnnee, NB_ETAPES_DEMARRAGE, useBrouillonDemarrage } from '@/features/session/demarrage';
 import { Bouton, Champ, Ecran } from '@/ui';
 
+/** Année de naissance, dans la même carte que « Mon cycle » (D76). */
 export default function Naissance() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -31,24 +33,8 @@ export default function Naissance() {
       testID="ecran-naissance"
       onRetour={() => router.back()}
       surtitre={t('commun.etape', { n: 2, total: NB_ETAPES_DEMARRAGE })}
-      titre={t('demarrage.naissance.titre')}
-      intro={t('demarrage.naissance.aide')}
-      pied={
-        <>
-          <Bouton testID="naissance-continuer" libelle={t('commun.continuer')} onPress={continuer} />
-          <Bouton
-            testID="naissance-refus"
-            variante="discret"
-            libelle={t('demarrage.naissance.refus')}
-            onPress={() => {
-              modifier({ anneeNaissance: null });
-              router.push('/contraception');
-            }}
-          />
-        </>
-      }
     >
-      <View className="px-ecran pt-4">
+      <CarteQuestion titre={t('demarrage.naissance.titre')} intro={t('demarrage.naissance.aide')}>
         <Champ
           testID="champ-annee"
           libelle={t('demarrage.naissance.champ')}
@@ -61,7 +47,19 @@ export default function Naissance() {
           onSubmitEditing={continuer}
           returnKeyType="next"
         />
-      </View>
+        <View className="gap-3">
+          <Bouton testID="naissance-continuer" libelle={t('commun.enregistrer')} onPress={continuer} />
+          <Bouton
+            testID="naissance-refus"
+            variante="discret"
+            libelle={t('demarrage.naissance.refus')}
+            onPress={() => {
+              modifier({ anneeNaissance: null });
+              router.push('/contraception');
+            }}
+          />
+        </View>
+      </CarteQuestion>
     </Ecran>
   );
 }

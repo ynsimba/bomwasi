@@ -370,3 +370,7 @@ L'état de chaque point de la section 12 est tenu dans `docs/TERMINE.md`.
 - **Durées** : compteurs à 28 et 5 jours par défaut, sans « Je ne sais pas » comme sur la maquette. Une durée déclarée ne sert que tant que deux cycles complets ne sont pas notés, avec une confiance toujours « faible » : déclarer 28 jours revient à ne rien déclarer.
 - **Date** : champ texte, les tirets s'ajoutent en tapant, clavier numérique. Une date vide reste non renseignée ; sinon elle doit exister, ne pas être dans le futur et dater de 120 jours au plus, comme l'ancien sélecteur. Les raccourcis remplissent le champ et sont cochés quand la date leur correspond (boutons radio pour le lecteur d'écran, jamais la couleur seule).
 - **Textes** : tutoiement comme dans tout Bomwasi (« tes dernières règles » au lieu de « vos »). Couleurs et polices restent celles de l'application.
+
+### D76. Même carte pour l'année de naissance
+- L'écran « année de naissance » reprend la carte de « Mon cycle » : fond `surface`, bord fin, grand titre, aide, champ, puis les actions dans la carte (« Enregistrer » et « Je préfère ne pas répondre ») au lieu du pied d'écran. Composant commun `CarteQuestion` (`src/features/session/CarteQuestion.tsx`), utilisé par les deux écrans.
+- Aucun exemple d'année dans le champ : il pourrait passer pour une réponse déjà donnée. Bornes et refus de répondre inchangés.

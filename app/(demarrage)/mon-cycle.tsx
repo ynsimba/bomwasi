@@ -14,6 +14,7 @@ import {
   nettoyerPseudo,
   useBrouillonDemarrage,
 } from '@/features/session/demarrage';
+import { CarteQuestion } from '@/features/session/CarteQuestion';
 import { useSession } from '@/features/session/session';
 import { Bandeau, Bouton, Champ, Compteur, Ecran, Puce, Texte } from '@/ui';
 
@@ -84,10 +85,7 @@ export default function MonCycle() {
 
   return (
     <Ecran testID="ecran-mon-cycle" surtitre={t('commun.etape', { n: 1, total: NB_ETAPES_DEMARRAGE })}>
-      <View className="mx-ecran gap-6 rounded-carte border border-encre/10 bg-surface p-6">
-        <Texte variante="titre-1" accessibilityRole="header">
-          {t('demarrage.cycle.titre')}
-        </Texte>
+      <CarteQuestion titre={t('demarrage.cycle.titre')}>
 
         <Champ
           testID="cycle-pseudo"
@@ -169,7 +167,7 @@ export default function MonCycle() {
         {erreur ? <Bandeau ton="attention" message={t('commun.erreur')} /> : null}
 
         <Bouton testID="cycle-enregistrer" libelle={t('demarrage.cycle.enregistrer')} chargement={occupe} onPress={() => void enregistrer()} />
-      </View>
+      </CarteQuestion>
     </Ecran>
   );
 }

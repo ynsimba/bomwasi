@@ -146,6 +146,7 @@
     },
     "compte": {
       "titre": "Ton compte Bomwasi",
+      "titreLogo": "Ton compte {{logo}}",
       "intro": "Ton compte reste sur ce téléphone. Pas d’e-mail, pas de mot de passe en ligne : un code à 6 chiffres suffit.",
       "creer": "Créer mon compte",
       "creerTexte": "Un code à 6 chiffres, gardé sur ce téléphone.",

@@ -2,7 +2,7 @@ import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-import { CarteListe, CarteVedette, Ecran, Icone, iconesInterface, iconesMetier, LigneListe, Texte, type LucideIcon } from '@/ui';
+import { CarteListe, CarteVedette, Ecran, Icone, iconesInterface, iconesMetier, LigneListe, Logo, Texte, type LucideIcon } from '@/ui';
 
 function Assurance({ icone, texte }: { icone: LucideIcon; texte: string }) {
   return (
@@ -19,6 +19,28 @@ function Assurance({ icone, texte }: { icone: LucideIcon; texte: string }) {
   );
 }
 
+/** « Ton compte » suivi du logo à la place du mot Bomwasi ; l'ordre des mots dépend de la langue (D81). */
+const SEPARATEUR = '\u2063';
+
+function TitreAvecLogo({ modele }: { modele: string }) {
+  const [avant = '', apres = ''] = modele.split(SEPARATEUR).map((s) => s.trim());
+  return (
+    <View className="flex-row flex-wrap items-center gap-x-2 gap-y-1">
+      {avant ? (
+        <Texte variante="titre-1" accessibilityRole="text">
+          {avant}
+        </Texte>
+      ) : null}
+      <Logo hauteurTexte={30} masque testID="compte-logo" />
+      {apres ? (
+        <Texte variante="titre-1" accessibilityRole="text">
+          {apres}
+        </Texte>
+      ) : null}
+    </View>
+  );
+}
+
 /** Créer un compte local ou se connecter, avant les questions de démarrage (D74). */
 export default function Compte() {
   const { t } = useTranslation();
@@ -30,6 +52,7 @@ export default function Compte() {
       onRetour={() => router.back()}
       surtitre={t('app.nom')}
       titre={t('demarrage.compte.titre')}
+      titreVisuel={<TitreAvecLogo modele={t('demarrage.compte.titreLogo', { logo: SEPARATEUR })} />}
       intro={t('demarrage.compte.intro')}
     >
       <View className="h-2" />

@@ -108,6 +108,7 @@ demarrage.presentation.contraceptionTitre,"Ta contraception, sans oubli","Contra
 demarrage.presentation.contraceptionTexte,"Suis ta méthode, ta plaquette et tes renouvellements.","Landa méthode na yo, plaquette na yo mpe bozongisi na yo.",,
 demarrage.presentation.contraceptionPoint,Les rappels restent discrets : leur texte ne dit jamais de quoi il s’agit.,Bokundoli ebombamaka : makomi na yango elobaka te likambo nini.,,
 demarrage.compte.titre,Ton compte Bomwasi,Compte na yo ya Bomwasi,,
+demarrage.compte.titreLogo,Ton compte {{logo}},Compte na yo ya {{logo}},,
 demarrage.compte.intro,"Ton compte reste sur ce téléphone. Pas d’e-mail, pas de mot de passe en ligne : un code à 6 chiffres suffit.","Compte na yo etikalaka na telefone oyo. E-mail te, mot de passe ya internet te : code ya mituya 6 ekoki.",,
 demarrage.compte.creer,Créer mon compte,Kosala compte na ngai,,
 demarrage.compte.creerTexte,"Un code à 6 chiffres, gardé sur ce téléphone.","Code ya mituya 6, ebombami na telefone oyo.",,

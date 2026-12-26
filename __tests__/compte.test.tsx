@@ -129,6 +129,10 @@ describe('compte', () => {
   it('créer un compte ou se connecter', async () => {
     await rendre(<Compte />);
     expect(screen.getByText(/Ton compte reste sur ce téléphone/)).toBeTruthy();
+    // Le logo remplace le mot Bomwasi dans le titre, lu en entier par le lecteur d'écran (D81).
+    expect(screen.getByRole('header', { name: 'Ton compte Bomwasi' })).toBeTruthy();
+    expect(screen.getByText('Ton compte')).toBeTruthy();
+    expect(screen.getByTestId('compte-logo', { includeHiddenElements: true })).toBeTruthy();
     await fireEvent.press(screen.getByTestId('compte-creer'));
     expect(mockRouteur.push).toHaveBeenLastCalledWith('/creer-compte');
     await fireEvent.press(screen.getByTestId('compte-connexion'));

@@ -401,3 +401,9 @@ L'état de chaque point de la section 12 est tenu dans `docs/TERMINE.md`.
 - **Icônes** : un logo texte est illisible en icône carrée. Les icônes reprennent donc l'anneau seul, découpé dans le logo : `icon.png` (iOS) sur fond blanc ; icône adaptative Android (anneau dans la zone sûre, fond blanc, version monochrome d'une seule teinte) ; `favicon.png` pour le web.
 - **Écran de lancement** : le logo entier sur fond `fond` (blanc en clair, #14141E en sombre, avec la version claire du logo), largeur 240.
 - Les icônes et l'écran de lancement ne changent qu'après un nouveau `npx expo prebuild` puis une nouvelle installation.
+
+### D81. Logo dans le titre « Ton compte Bomwasi »
+- **Demande** : sur l'écran du compte, remplacer le mot « Bomwasi » du titre par le logo. Le titre affiche « Ton compte » suivi du logo, à la hauteur des lettres du titre.
+- `Ecran` accepte `titreVisuel`, affiché à la place du texte du titre ; `titre` reste le nom lu par le lecteur d'écran (« Ton compte Bomwasi »), et le logo y est masqué pour ne pas être lu deux fois.
+- L'ordre des mots dépend de la langue : une seule clé avec un emplacement pour le logo (`demarrage.compte.titreLogo` : « Ton compte {{logo}} », « Your {{logo}} account », « Compte na yo ya {{logo}} »).
+- Le logo grandit avec la taille de police choisie (`hauteurTexte` de `Logo`), comme le texte qu'il remplace.

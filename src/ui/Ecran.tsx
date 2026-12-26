@@ -12,6 +12,8 @@ import { useEntree } from './Apparition';
 
 export interface PropsEcran {
   titre?: string;
+  /** Titre affiché à la place du texte (logo dans le titre) ; `titre` reste lu par le lecteur d'écran. */
+  titreVisuel?: ReactNode;
   /** Texte sous le titre. */
   intro?: string;
   /** Petit texte au-dessus du titre (étape, rubrique). */
@@ -46,6 +48,7 @@ function entreeBloc(rang: number) {
  */
 export function Ecran({
   titre,
+  titreVisuel,
   intro,
   surtitre,
   onRetour,
@@ -115,7 +118,13 @@ export function Ecran({
           {surtitre}
         </Texte>
       ) : null}
-      {titre ? <Texte variante="titre-1">{titre}</Texte> : null}
+      {titre && titreVisuel ? (
+        <View accessible accessibilityRole="header" accessibilityLabel={titre}>
+          {titreVisuel}
+        </View>
+      ) : titre ? (
+        <Texte variante="titre-1">{titre}</Texte>
+      ) : null}
       {intro ? (
         <Texte variante="corps" ton="encre-douce">
           {intro}

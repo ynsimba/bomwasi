@@ -1,4 +1,4 @@
-import { Image } from 'react-native';
+import { Image, useWindowDimensions } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useSchema } from './theme';
@@ -15,24 +15,32 @@ const sources = {
 export interface PropsLogo {
   /** Largeur en dp ; la hauteur suit les proportions. */
   largeur?: number;
+  /** Hauteur de la ligne de texte qu'il remplace : suit la taille de police choisie (D81). */
+  hauteurTexte?: number;
+  /** Déjà nommé par son parent (titre qui le contient) : masqué au lecteur d'écran. */
+  masque?: boolean;
   /** Titre de l'écran pour le lecteur d'écran (sinon simple image nommée). */
   titre?: boolean;
   testID?: string;
 }
 
 /** Logo Bomwasi (assets/logo.png), lu « Bomwasi » par le lecteur d'écran (D80). */
-export function Logo({ largeur = 200, titre = false, testID = 'logo' }: PropsLogo) {
+export function Logo({ largeur = 200, hauteurTexte, masque = false, titre = false, testID = 'logo' }: PropsLogo) {
   const { t } = useTranslation();
   const schema = useSchema();
+  const { fontScale } = useWindowDimensions();
+  const hauteur = hauteurTexte ? hauteurTexte * Math.max(fontScale, 1) : largeur / RATIO;
   return (
     <Image
       testID={testID}
       source={sources[schema]}
-      style={{ width: largeur, height: largeur / RATIO }}
+      style={{ width: hauteur * RATIO, height: hauteur }}
       resizeMode="contain"
-      accessible
-      accessibilityRole={titre ? 'header' : 'image'}
-      accessibilityLabel={t('app.nom')}
+      accessible={!masque}
+      accessibilityElementsHidden={masque}
+      importantForAccessibility={masque ? 'no-hide-descendants' : 'auto'}
+      accessibilityRole={masque ? undefined : titre ? 'header' : 'image'}
+      accessibilityLabel={masque ? undefined : t('app.nom')}
     />
   );
 }

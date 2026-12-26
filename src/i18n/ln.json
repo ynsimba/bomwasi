@@ -146,6 +146,7 @@
     },
     "compte": {
       "titre": "Compte na yo ya Bomwasi",
+      "titreLogo": "Compte na yo ya {{logo}}",
       "intro": "Compte na yo etikalaka na telefone oyo. E-mail te, mot de passe ya internet te : code ya mituya 6 ekoki.",
       "creer": "Kosala compte na ngai",
       "creerTexte": "Code ya mituya 6, ebombami na telefone oyo.",

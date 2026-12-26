@@ -408,3 +408,7 @@ L'état de chaque point de la section 12 est tenu dans `docs/TERMINE.md`.
 - L'ordre des mots dépend de la langue : une seule clé avec un emplacement pour le logo (`demarrage.compte.titreLogo` : « Ton compte {{logo}} », « Your {{logo}} account », « Compte na yo ya {{logo}} »).
 - Le logo grandit avec la taille de police choisie (`hauteurTexte` de `Logo`), comme le texte qu'il remplace.
 - Sur demande, le petit texte « Bomwasi » au-dessus de ce titre est retiré : il répétait le nom juste avant le logo. Un titre avec `titreVisuel` garde le grand en-tête aligné à gauche, même sans surtitre.
+
+### D82. Logo sur l'écran « J'ai déjà un compte »
+- **Demande** : le logo aussi sur l'écran de connexion. L'écran qui se connecte vraiment (code, biométrie) l'a depuis D80 ; il est ajouté à l'écran « J'ai déjà un compte » (`/connexion`), en haut à gauche, au-dessus de « Se connecter » et du titre. L'illustration téléphone et cadenas reste : elle dit que le compte vit sur ce téléphone.
+- `Ecran` accepte `avantTitre`, posé au-dessus du surtitre et du grand titre.

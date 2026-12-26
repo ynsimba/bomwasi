@@ -18,6 +18,8 @@ export interface PropsEcran {
   intro?: string;
   /** Petit texte au-dessus du titre (étape, rubrique). */
   surtitre?: string;
+  /** Élément posé au-dessus du surtitre et du grand titre (logo). */
+  avantTitre?: ReactNode;
   onRetour?: () => void;
   /** Actions fixées en bas de l'écran. */
   pied?: ReactNode;
@@ -51,6 +53,7 @@ export function Ecran({
   titreVisuel,
   intro,
   surtitre,
+  avantTitre,
   onRetour,
   pied,
   actionEntete,
@@ -86,7 +89,7 @@ export function Ecran({
   ) : null;
 
   // Avec un surtitre (parcours de démarrage) ou un titre visuel (logo), le titre reste grand et aligné à gauche.
-  const enteteCompact = Boolean(titre) && !surtitre && !titreVisuel;
+  const enteteCompact = Boolean(titre) && !surtitre && !titreVisuel && !avantTitre;
 
   const entete = enteteCompact ? (
     <View className="gap-3 px-ecran pb-4 pt-2">
@@ -113,6 +116,7 @@ export function Ecran({
           {actionEntete}
         </View>
       ) : null}
+      {avantTitre ? <View className="pb-2 pt-2">{avantTitre}</View> : null}
       {surtitre ? (
         <Texte variante="petit" ton="encre-douce">
           {surtitre}

@@ -143,6 +143,7 @@ describe('compte', () => {
   it('connexion sans compte sur ce téléphone : explique et propose d’en créer un', async () => {
     await rendre(<Connexion />);
     expect(screen.getByText('Aucun compte sur ce téléphone')).toBeTruthy();
+    expect(screen.getByTestId('connexion-logo').props.accessibilityLabel).toBe('Bomwasi');
     await fireEvent.press(screen.getByTestId('connexion-creer'));
     expect(mockRouteur.replace).toHaveBeenLastCalledWith('/creer-compte');
   });

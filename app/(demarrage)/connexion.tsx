@@ -2,7 +2,7 @@ import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-import { Bandeau, Bouton, Degrade, Ecran, Icone, iconesInterface, iconesMetier, ombres } from '@/ui';
+import { Bandeau, Bouton, Degrade, Ecran, Icone, iconesInterface, iconesMetier, Logo, ombres } from '@/ui';
 
 /**
  * « J'ai déjà un compte » sans compte sur ce téléphone : le compte local ne
@@ -17,6 +17,7 @@ export default function Connexion() {
     <Ecran
       testID="ecran-connexion"
       onRetour={() => router.back()}
+      avantTitre={<Logo largeur={150} testID="connexion-logo" />}
       surtitre={t('demarrage.compte.existantTexte')}
       titre={t('demarrage.connexion.titre')}
       intro={t('demarrage.connexion.texte')}

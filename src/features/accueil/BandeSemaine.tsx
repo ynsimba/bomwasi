@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { Pressable, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Pressable, View, type LayoutChangeEvent } from 'react-native';
 import Animated, {
   Easing,
   FadeInDown,
@@ -15,7 +15,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { NatureJour } from '@/domain/cycle';
 import { ajouterJours, jourSemaine, type DateCivile } from '@/domain/dates';
-import { libelleJourSemaine, Texte, useCouleurs, usePression } from '@/ui';
+import { Degrade, libelleJourSemaine, ombres, Texte, useCouleurs, usePression } from '@/ui';
 
 export interface PropsBandeSemaine {
   jour: DateCivile;
@@ -88,6 +88,8 @@ function Jour({ date, decalage, note, nature, onChoisir }: PropsJour) {
   const estAujourdhui = decalage === 0;
   const futur = decalage > 0;
   const delai = Math.abs(decalage) * PAS_ONDE;
+  // Largeur de la capsule du jour : son dégradé garde des bouts parfaitement ronds.
+  const [largeur, setLargeur] = useState(48);
   const libelle = [
     libelleJourSemaine(t, date),
     estAujourdhui ? t('date.aujourdhui') : null,
@@ -102,7 +104,7 @@ function Jour({ date, decalage, note, nature, onChoisir }: PropsJour) {
     : FadeInDown.delay(delai).duration(320).reduceMotion(ReduceMotion.System);
 
   return (
-    <Animated.View entering={entree} style={estAujourdhui ? undefined : { flex: 1 }}>
+    <Animated.View entering={entree} style={{ flex: 1 }}>
       <Animated.View style={pression.style}>
         <Pressable
           testID={`semaine-${date}`}
@@ -113,10 +115,11 @@ function Jour({ date, decalage, note, nature, onChoisir }: PropsJour) {
           onPress={() => onChoisir(date)}
           onPressIn={pression.onPressIn}
           onPressOut={pression.onPressOut}
-          className={`min-h-20 items-center justify-center gap-1 rounded-full py-2.5 ${
-            estAujourdhui ? 'border border-encre/40 bg-citron px-3' : ''
-          }`}
+          onLayout={estAujourdhui ? (e: LayoutChangeEvent) => setLargeur(e.nativeEvent.layout.width) : undefined}
+          className={`min-h-20 items-center justify-center gap-1 rounded-full py-2.5 ${estAujourdhui ? 'mx-0.5 overflow-hidden' : ''}`}
+          style={estAujourdhui ? { boxShadow: ombres.pastille } : undefined}
         >
+          {estAujourdhui ? <Degrade arrets={[{ couleur: 'rose-pale' }, { couleur: 'lilas' }]} sens="vertical" rayon={largeur / 2} /> : null}
           {/* Jour noté : le chiffre passe dans un disque plein, qui surgit à l'enregistrement. */}
           <View className="h-9 w-9 items-center justify-center">
             {note ? (
@@ -136,7 +139,7 @@ function Jour({ date, decalage, note, nature, onChoisir }: PropsJour) {
             </Texte>
           </View>
           <Texte variante="petit" ton={estAujourdhui ? 'encre' : 'encre-douce'} maxFontSizeMultiplier={1.4}>
-            {estAujourdhui ? t('onglets.aujourdhui') : (initiales[jourSemaine(date)] ?? '')}
+            {initiales[jourSemaine(date)] ?? ''}
           </Texte>
           <Repere nature={nature} delai={delai + 200} />
         </Pressable>
@@ -147,7 +150,8 @@ function Jour({ date, decalage, note, nature, onChoisir }: PropsJour) {
 
 /**
  * Bande de la semaine (D41, D48) : trois jours avant et après aujourd'hui.
- * Les jours arrivent en onde depuis aujourd'hui, dont la pastille surgit ;
+ * Les jours arrivent en onde depuis aujourd'hui, dont la capsule en dégradé
+ * (même largeur que les autres jours) surgit ;
  * chaque jour porte le repère de sa nature dans le cycle, et la coche d'un
  * jour noté (chiffre dans un disque plein) surgit à l'enregistrement. Le lendemain, toute la bande se
  * renouvelle. Mouvement réduit : affichage direct.

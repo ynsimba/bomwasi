@@ -172,7 +172,7 @@ describe('composant BandeSemaine', () => {
     await rendre(<BandeSemaine jour="2026-12-10" aUneNote={(d) => d === '2026-12-09'} onChoisir={choisir} />);
     expect(screen.getByTestId('semaine-2026-12-07')).toBeTruthy();
     expect(screen.getByTestId('semaine-2026-12-13')).toBeTruthy();
-    expect(screen.getByText('Aujourd’hui')).toBeTruthy();
+    expect(screen.getByTestId('semaine-2026-12-10').props.accessibilityState).toMatchObject({ selected: true });
     expect(screen.getByTestId('semaine-note-2026-12-09')).toBeTruthy();
     expect(screen.getByTestId('semaine-2026-12-09').props.accessibilityLabel).toBe('mercredi 9 décembre, note enregistrée');
     await fireEvent.press(screen.getByTestId('semaine-2026-12-09'));

@@ -200,3 +200,11 @@ Les derniers éléments touchables reçoivent les états de D50 :
 - comprimés de la plaquette : voile sur la pastille (clair sur un comprimé pris), appui qui rétrécit, pastille qui monte de 2 dp au survol. Un comprimé futur, non touchable, n'a aucun état.
 
 Dans la carte « prochaines règles » du calendrier, la phrase de fiabilité (« Estimation peu sûre : il faut encore quelques cycles notés. ») glisse depuis la gauche (24 dp, fondu de 520 ms, après 260 ms pour laisser entrer la carte). Le glissement se rejoue à chaque retour sur l'onglet et quand la phrase change. `Apparition` accepte pour cela un point de départ (`depuis`) et une durée. Mouvement réduit : la phrase est affichée tout de suite.
+
+### D55. Points du code secret animés
+Les points de progression du code secret ne sont pas touchables : le survol et l'appui de D50 n'ont pas de sens pour eux. Ils reprennent les repères avant / actif / après de la barre d'onglets (D49) :
+- avant (chiffre saisi) : le disque indigo surgit avec un ressort et repart en fondu quand on efface ;
+- actif (prochain chiffre) : anneau `pervenche`, 25 % plus grand, qui glisse d'un point au suivant ;
+- après : anneau `encre-douce`.
+
+Quand une erreur arrive (code refusé, codes différents), la rangée tremble et les anneaux vides passent en `terre`. Le message d'erreur reste affiché : la couleur ne porte jamais seule l'information. Le libellé lu (« 2 chiffres saisis sur 6 ») ne change pas. Mouvement réduit : ni ressort, ni agrandissement, ni secousse ; les couleurs et le remplissage restent.

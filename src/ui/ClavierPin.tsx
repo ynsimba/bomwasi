@@ -1,6 +1,13 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
-import Animated from 'react-native-reanimated';
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withSequence,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 import { useTranslation } from 'react-i18next';
 
@@ -8,6 +15,7 @@ import { CoucheEtats, Decalage, useEtats } from './Etats';
 import { Icone } from './Icone';
 import { iconesInterface } from './icons';
 import { Texte } from './Texte';
+import { useCouleurs } from './theme';
 
 export interface PropsClavierPin {
   /** Appelé avec les chiffres saisis dès que la longueur est atteinte ; la saisie est alors vidée. */
@@ -70,6 +78,43 @@ function Touche({ libelle, onPress, onLongPress, aide, desactive, children, test
   );
 }
 
+type EtatPoint = 'rempli' | 'courant' | 'vide';
+
+const RESSORT_POINT = { damping: 11, stiffness: 340, mass: 0.6 };
+
+/**
+ * Point de progression (D55), mêmes repères que la barre d'onglets : avant
+ * (rempli, le disque indigo surgit avec un ressort), actif (le prochain
+ * chiffre : anneau pervenche, un peu plus grand) et après (vide). En erreur,
+ * l'anneau des points vides passe en terre. Mouvement réduit : pas de ressort
+ * ni de changement de taille, les états restent visibles.
+ */
+function Point({ index, etat, erreur }: { index: number; etat: EtatPoint; erreur: boolean }) {
+  const couleurs = useCouleurs();
+  const reduit = useReducedMotion();
+  const plein = useSharedValue(etat === 'rempli' ? 1 : 0);
+  const courant = useSharedValue(etat === 'courant' ? 1 : 0);
+  useEffect(() => {
+    const cible = etat === 'rempli' ? 1 : 0;
+    plein.set(reduit ? cible : cible === 1 ? withSpring(1, RESSORT_POINT) : withTiming(0, { duration: 140 }));
+    courant.set(reduit ? (etat === 'courant' ? 1 : 0) : withTiming(etat === 'courant' ? 1 : 0, { duration: 180 }));
+  }, [etat, reduit, plein, courant]);
+  const anneau = useAnimatedStyle(() => ({ transform: [{ scale: reduit ? 1 : 1 + 0.25 * courant.get() }] }));
+  const disque = useAnimatedStyle(() => ({ opacity: Math.min(1, plein.get() * 1.5), transform: [{ scale: plein.get() }] }));
+  const bord = etat === 'courant' ? couleurs.pervenche : erreur ? couleurs.terre : couleurs['encre-douce'];
+  return (
+    <Animated.View
+      testID={`pin-point-${index}`}
+      style={[{ width: 16, height: 16, borderRadius: 8, borderWidth: 2, borderColor: etat === 'rempli' ? couleurs.indigo : bord }, anneau]}
+    >
+      <Animated.View
+        testID={etat === 'rempli' ? `pin-point-${index}-rempli` : undefined}
+        style={[{ position: 'absolute', left: -2, top: -2, width: 16, height: 16, borderRadius: 8, backgroundColor: couleurs.indigo }, disque]}
+      />
+    </Animated.View>
+  );
+}
+
 /**
  * Clavier numérique pour un code à 6 chiffres. Les chiffres ne sont gardés
  * qu'en mémoire le temps de la saisie, jamais journalisés.
@@ -78,6 +123,22 @@ export function ClavierPin({ onComplet, longueur = 6, titre, erreur, onBiometrie
   const { t } = useTranslation();
   const chiffres = useRef('');
   const [compte, setCompte] = useState(0);
+  const reduit = useReducedMotion();
+  // Les points tremblent quand une erreur arrive (code refusé).
+  const secousse = useSharedValue(0);
+  useEffect(() => {
+    if (!erreur || reduit) return;
+    secousse.set(
+      withSequence(
+        withTiming(-10, { duration: 60 }),
+        withTiming(9, { duration: 70 }),
+        withTiming(-6, { duration: 70 }),
+        withTiming(4, { duration: 60 }),
+        withTiming(0, { duration: 60 }),
+      ),
+    );
+  }, [erreur, reduit, secousse]);
+  const styleSecousse = useAnimatedStyle(() => ({ transform: [{ translateX: secousse.get() }] }));
 
   const ajouter = (c: string) => {
     if (desactive) return;
@@ -109,17 +170,22 @@ export function ClavierPin({ onComplet, longueur = 6, titre, erreur, onBiometrie
         {titre ?? t('pin.titre')}
       </Texte>
 
-      <View
+      <Animated.View
         accessible
         accessibilityLabel={t('pin.progression', { n: compte, total: longueur })}
         accessibilityLiveRegion="polite"
-        className="flex-row gap-4"
+        style={[{ flexDirection: 'row', alignItems: 'center', gap: 16, minHeight: 20 }, styleSecousse]}
         testID="pin-progression"
       >
         {Array.from({ length: longueur }, (_, i) => (
-          <View key={i} className={`h-4 w-4 rounded-full ${i < compte ? 'bg-indigo' : 'border-2 border-encre-douce'}`} />
+          <Point
+            key={i}
+            index={i}
+            etat={i < compte ? 'rempli' : i === compte && !desactive ? 'courant' : 'vide'}
+            erreur={Boolean(erreur) && compte === 0}
+          />
         ))}
-      </View>
+      </Animated.View>
 
       {erreur ? (
         <View className="flex-row items-start gap-2 px-5" accessibilityLiveRegion="assertive">

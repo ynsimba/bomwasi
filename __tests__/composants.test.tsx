@@ -16,6 +16,7 @@ import {
   Texte,
   usePreferences,
 } from '@/ui';
+import { jetons } from '@/ui/jetons';
 import { classesTexte } from '@/ui/Texte';
 
 afterEach(async () => {
@@ -114,6 +115,26 @@ describe('ClavierPin', () => {
     await fireEvent.press(screen.getByTestId('pin-1'));
     expect(screen.getByTestId('pin-progression').props.accessibilityLabel).toBe('0 chiffres saisis sur 6');
     expect(screen.getByRole('button', { name: "Utiliser l'empreinte ou le visage" })).toBeTruthy();
+  });
+
+  it('les points suivent la saisie : remplis, point courant, vides', async () => {
+    await render(<ClavierPin onComplet={jest.fn()} />);
+    expect(screen.queryByTestId('pin-point-0-rempli')).toBeNull();
+    expect(screen.getByTestId('pin-point-0')).toHaveStyle({ borderColor: jetons.clair.pervenche });
+    await fireEvent.press(screen.getByTestId('pin-4'));
+    await fireEvent.press(screen.getByTestId('pin-2'));
+    expect(screen.getByTestId('pin-point-0-rempli')).toBeTruthy();
+    expect(screen.getByTestId('pin-point-1-rempli')).toBeTruthy();
+    expect(screen.getByTestId('pin-point-2')).toHaveStyle({ borderColor: jetons.clair.pervenche });
+    expect(screen.getByTestId('pin-point-3')).toHaveStyle({ borderColor: jetons.clair['encre-douce'] });
+    await fireEvent.press(screen.getByTestId('pin-effacer'));
+    expect(screen.queryByTestId('pin-point-1-rempli')).toBeNull();
+    expect(screen.getByTestId('pin-point-1')).toHaveStyle({ borderColor: jetons.clair.pervenche });
+  });
+
+  it('en erreur, les points vides passent en terre', async () => {
+    await render(<ClavierPin onComplet={jest.fn()} erreur="Code incorrect." />);
+    expect(screen.getByTestId('pin-point-3')).toHaveStyle({ borderColor: jetons.clair.terre });
   });
 });
 

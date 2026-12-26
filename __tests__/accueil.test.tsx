@@ -3,6 +3,7 @@ import { fireEvent, screen } from '@testing-library/react-native';
 import { predire } from '@/domain/cycle';
 import { ajouterJours, type DateCivile } from '@/domain/dates';
 import type { Flux, JourJournal } from '@/domain/types';
+import type { NatureJour } from '@/domain/cycle';
 import { AnneauCycle } from '@/features/accueil/AnneauCycle';
 import { anglesPlage, centreAnneau, cheminArc, cleSalutation, segmentsAnneau } from '@/features/accueil/anneau';
 import { BandeSemaine } from '@/features/accueil/BandeSemaine';
@@ -178,6 +179,22 @@ describe('composant BandeSemaine', () => {
     expect(choisir).toHaveBeenCalledWith('2026-12-09');
     await fireEvent.press(screen.getByTestId('semaine-2026-12-11'));
     expect(choisir).toHaveBeenCalledTimes(1);
+  });
+
+  it('chaque jour annonce sa nature dans le cycle', async () => {
+    const natures: Record<string, NatureJour> = { '2026-12-08': 'regles', '2026-12-12': 'regles_estimees', '2026-12-13': 'fertile_estimee' };
+    await rendre(
+      <BandeSemaine
+        jour="2026-12-10"
+        aUneNote={(d) => d === '2026-12-08'}
+        natureDe={(d) => natures[d] ?? 'autre'}
+        onChoisir={jest.fn()}
+      />,
+    );
+    // Jour de règles noté : la nature suffit, sans « note enregistrée » en double.
+    expect(screen.getByTestId('semaine-2026-12-08').props.accessibilityLabel).toBe('mardi 8 décembre, règles notées');
+    expect(screen.getByTestId('semaine-2026-12-12').props.accessibilityLabel).toBe('samedi 12 décembre, règles estimées');
+    expect(screen.getByTestId('semaine-2026-12-10').props.accessibilityLabel).toBe("jeudi 10 décembre, aujourd'hui");
   });
 });
 

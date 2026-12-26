@@ -3,7 +3,7 @@ import { Pressable, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-import { proposerTestApresRetard } from '@/domain/cycle';
+import { natureJour, proposerTestApresRetard } from '@/domain/cycle';
 import { depuisDateLocale, type DateCivile } from '@/domain/dates';
 import type { Flux } from '@/domain/types';
 import { AnneauCycle } from '@/features/accueil/AnneauCycle';
@@ -21,7 +21,7 @@ export default function Aujourdhui() {
   const session = useSession();
   const { jour, journal } = session;
   const [saisie, setSaisie] = useState<{ date: DateCivile; flux?: Flux } | null>(null);
-  // Chaque arrivée sur l'onglet retrace l'anneau ; hors de l'écran, sa pulsation s'arrête.
+  // Chaque arrivée sur l'onglet rejoue la bande et retrace l'anneau ; hors de l'écran, la pulsation s'arrête.
   const [passage, setPassage] = useState(0);
   const [visible, setVisible] = useState(true);
   useFocusEffect(
@@ -35,6 +35,7 @@ export default function Aujourdhui() {
   const prediction = useMemo(() => predictionDe(session, jour), [session, jour]);
   const hormonale = estHormonale(methodeCourante(session.methodes, jour));
   const avecNote = useMemo(() => new Set(journal.map((j) => j.date)), [journal]);
+  const flux = useMemo(() => new Map<DateCivile, Flux | null>(journal.map((j) => [j.date, j.flux])), [journal]);
   const prochain = useMemo(() => planSession(session, jour, new Date())[0] ?? null, [session, jour]);
 
   const libelleRappels = prochain
@@ -69,7 +70,13 @@ export default function Aujourdhui() {
           </Pressable>
         </View>
 
-        <BandeSemaine jour={jour} aUneNote={(d) => avecNote.has(d)} onChoisir={(date) => setSaisie({ date })} />
+        <BandeSemaine
+          key={passage}
+          jour={jour}
+          aUneNote={(d) => avecNote.has(d)}
+          natureDe={(d) => natureJour(d, flux, prediction)}
+          onChoisir={(date) => setSaisie({ date })}
+        />
 
         <AnneauCycle prediction={prediction} jour={jour} hormonale={hormonale} passage={passage} actif={visible && saisie === null} />
 

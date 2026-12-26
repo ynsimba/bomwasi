@@ -159,3 +159,7 @@ Mouvement commun, toujours sur `transform` et `opacity` et coupé en mouvement r
 
 ### D47. Fourchette des prochaines règles en bande pâle sur l'anneau
 Sur demande, les tirets de l'anneau sont retirés. La SPEC (§126) prévoit une zone pointillée pour les prochaines règles ; l'exigence de fond est gardée : la zone couvre toute la fourchette, jamais un point unique. Elle devient une bande pleine, de la largeur des arcs, en rose à 30 % d'opacité. L'information ne repose pas sur la couleur seule : le centre de l'anneau donne la fourchette en chiffres avec son niveau de confiance, et le lecteur d'écran la lit. Le calendrier garde son jour estimé en pointillés.
+
+### D48. Bande de la semaine vivante
+La bande montre le cycle : sous chaque jour, un repère aux couleurs de l'anneau (trait plein pour les règles notées, trait pâle pour les règles estimées, trait bleu pour la période fertile estimée, point pour des traces), annoncé aussi au lecteur d'écran (« règles notées », « période fertile estimée »…). Un jour noté a son chiffre dans un disque plein, qui remplace la coche : celle-ci masquait le chiffre sur les cases étroites. Les jours à venir ont un chiffre atténué.
+Mouvement : à chaque arrivée sur l'onglet, les jours apparaissent en onde depuis aujourd'hui, dont la pastille surgit avec un léger ressort ; les repères s'étirent, le disque d'un jour noté surgit à l'enregistrement, chaque jour rétrécit à l'appui. Mouvement réduit : affichage direct.

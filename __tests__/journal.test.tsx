@@ -32,8 +32,14 @@ describe('feuille « Noter »', () => {
     const enregistre = jest.fn();
     await rendre(<FeuilleNoter date="2026-12-10" onFermer={fermer} onEnregistre={enregistre} />);
     expect(screen.getByText('Noter : jeudi 10 décembre')).toBeTruthy();
+    expect(screen.queryByTestId('flux-abondant')).toBeNull();
+    await fireEvent.press(screen.getByTestId('liste-flux'));
     await fireEvent.press(screen.getByTestId('flux-abondant'));
+    expect(screen.queryByTestId('flux-abondant')).toBeNull();
+    expect(screen.getByTestId('liste-flux').props.accessibilityLabel).toBe('Flux, Abondant');
+    await fireEvent.press(screen.getByTestId('liste-douleur'));
     await fireEvent.press(screen.getByTestId('douleur-3'));
+    await fireEvent.press(screen.getByTestId('liste-symptomes'));
     await fireEvent.press(screen.getByTestId('symptome-crampes'));
     await fireEvent.press(screen.getByTestId('symptome-fatigue'));
     await fireEvent.press(screen.getByTestId('symptome-fatigue'));
@@ -51,6 +57,7 @@ describe('feuille « Noter »', () => {
     );
     const fermer = jest.fn();
     await rendre(<FeuilleNoter date="2026-12-10" onFermer={fermer} />);
+    await fireEvent.press(screen.getByTestId('liste-flux'));
     expect(screen.getByTestId('flux-leger').props.accessibilityState).toMatchObject({ checked: true });
     expect(screen.getByDisplayValue('ok')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('noter-supprimer'));
@@ -60,6 +67,7 @@ describe('feuille « Noter »', () => {
 
   it('flux présélectionné pour « Mes règles ont commencé » et note trop longue refusée', async () => {
     await rendre(<FeuilleNoter date="2026-12-10" fluxInitial="moyen" onFermer={jest.fn()} />);
+    await fireEvent.press(screen.getByTestId('liste-flux'));
     expect(screen.getByTestId('flux-moyen').props.accessibilityState).toMatchObject({ checked: true });
     await fireEvent.changeText(screen.getByLabelText('Note libre'), 'x'.repeat(501));
     expect(screen.getByText('500 caractères au maximum.')).toBeTruthy();

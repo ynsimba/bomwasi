@@ -20,7 +20,8 @@
     "jours_one": "Mokolo {{count}}",
     "jours_other": "Mikolo {{count}}",
     "diminuer": "Kokitisa",
-    "augmenter": "Kobakisa"
+    "augmenter": "Kobakisa",
+    "choisirListe": "Pona"
   },
   "theme": {
     "libelle": "Ndenge ya kolakisa",

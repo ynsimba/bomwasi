@@ -71,6 +71,7 @@ describe('écran Calendrier', () => {
     expect(screen.getByTestId('feuille-jour')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('jour-modifier'));
     expect(screen.getByTestId('noter-enregistrer')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('liste-flux'));
     await fireEvent.press(screen.getByTestId('flux-abondant'));
     await fireEvent.press(screen.getByTestId('noter-enregistrer'));
     expect(useSession.getState().journal[0]?.flux).toBe('abondant');

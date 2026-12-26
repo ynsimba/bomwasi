@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { useTranslation } from 'react-i18next';
 
@@ -15,10 +14,12 @@ import {
   type Symptome,
 } from '@/domain/types';
 import { useSession } from '@/features/session/session';
-import { Bandeau, Bouton, Champ, Feuille, libelleJourSemaine, Puce, Texte } from '@/ui';
+import { Bandeau, Bouton, Champ, Feuille, libelleJourSemaine, ListeDeroulante } from '@/ui';
 
 export const NOTE_MAX = 500;
 const douleurs: readonly Douleur[] = [0, 1, 2, 3, 4];
+/** Valeur de l'option « Aucun » du flux (enregistrée comme `null`). */
+const AUCUN = 'aucun';
 
 export interface PropsFeuilleNoter {
   date: DateCivile | null;
@@ -26,17 +27,6 @@ export interface PropsFeuilleNoter {
   onEnregistre?: () => void;
   /** Flux présélectionné (ex. « Mes règles ont commencé »). */
   fluxInitial?: Flux;
-}
-
-function Groupe({ titre, children, radio = true }: { titre: string; children: React.ReactNode; radio?: boolean }) {
-  return (
-    <View className="gap-2">
-      <Texte variante="etiquette">{titre}</Texte>
-      <View accessibilityRole={radio ? 'radiogroup' : undefined} accessibilityLabel={titre} className="flex-row flex-wrap gap-2">
-        {children}
-      </View>
-    </View>
-  );
 }
 
 function retourHaptique() {
@@ -102,53 +92,45 @@ function Formulaire({ date, onFermer, onEnregistre, fluxInitial }: PropsFeuilleN
 
   return (
     <>
-      <Groupe titre={t('journal.flux')}>
-        <Puce mode="radio" libelle={t('journal.aucunFlux')} selectionnee={flux === null} onPress={() => setFlux(null)} />
-        {choixFlux.map((f) => (
-          <Puce
-            key={f}
-            testID={`flux-${f}`}
-            mode="radio"
-            libelle={t(`journal.fluxValeurs.${f}`)}
-            selectionnee={flux === f}
-            onPress={() => setFlux(f)}
-          />
-        ))}
-      </Groupe>
-      <Groupe titre={t('journal.douleur')}>
-        {douleurs.map((d) => (
-          <Puce
-            key={d}
-            testID={`douleur-${d}`}
-            mode="radio"
-            libelle={t('journal.douleurs', { returnObjects: true })[d] ?? String(d)}
-            selectionnee={douleur === d}
-            onPress={() => setDouleur(douleur === d ? null : d)}
-          />
-        ))}
-      </Groupe>
-      <Groupe titre={t('journal.humeur')}>
-        {humeursPossibles.map((h) => (
-          <Puce
-            key={h}
-            mode="radio"
-            libelle={t(`journal.humeurs.${h}`)}
-            selectionnee={humeur === h}
-            onPress={() => setHumeur(humeur === h ? null : h)}
-          />
-        ))}
-      </Groupe>
-      <Groupe titre={t('journal.symptomes')} radio={false}>
-        {symptomesPossibles.map((s) => (
-          <Puce
-            key={s}
-            testID={`symptome-${s}`}
-            libelle={t(`journal.symptomesValeurs.${s}`)}
-            selectionnee={symptomes.has(s)}
-            onPress={() => basculer(s)}
-          />
-        ))}
-      </Groupe>
+      <ListeDeroulante
+        testID="liste-flux"
+        libelle={t('journal.flux')}
+        options={[
+          { valeur: AUCUN, libelle: t('journal.aucunFlux'), testID: 'flux-aucun' },
+          ...choixFlux.map((f) => ({ valeur: f, libelle: t(`journal.fluxValeurs.${f}`), testID: `flux-${f}` })),
+        ]}
+        selection={[flux ?? AUCUN]}
+        onChoisir={(v) => setFlux(v === AUCUN ? null : (v as Flux))}
+      />
+      <ListeDeroulante
+        testID="liste-douleur"
+        libelle={t('journal.douleur')}
+        options={douleurs.map((d) => ({
+          valeur: String(d),
+          libelle: t('journal.douleurs', { returnObjects: true })[d] ?? String(d),
+          testID: `douleur-${d}`,
+        }))}
+        selection={douleur === null ? [] : [String(douleur)]}
+        onChoisir={(v) => {
+          const d = Number(v) as Douleur;
+          setDouleur(douleur === d ? null : d);
+        }}
+      />
+      <ListeDeroulante
+        testID="liste-humeur"
+        libelle={t('journal.humeur')}
+        options={humeursPossibles.map((h) => ({ valeur: h, libelle: t(`journal.humeurs.${h}`), testID: `humeur-${h}` }))}
+        selection={humeur ? [humeur] : []}
+        onChoisir={(v) => setHumeur(humeur === v ? null : (v as Humeur))}
+      />
+      <ListeDeroulante
+        testID="liste-symptomes"
+        multiple
+        libelle={t('journal.symptomes')}
+        options={symptomesPossibles.map((sy) => ({ valeur: sy, libelle: t(`journal.symptomesValeurs.${sy}`), testID: `symptome-${sy}` }))}
+        selection={[...symptomes]}
+        onChoisir={(v) => basculer(v as Symptome)}
+      />
       <Champ
         libelle={t('journal.note')}
         aide={t('journal.noteAide')}

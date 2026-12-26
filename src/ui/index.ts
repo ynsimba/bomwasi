@@ -23,3 +23,4 @@ export { CarteAction } from './CarteAction';
 export { ombres } from './jetons';
 export { CarteListe } from './CarteListe';
 export { CarteVedette } from './CarteVedette';
+export { ListeDeroulante, type OptionListe } from './ListeDeroulante';

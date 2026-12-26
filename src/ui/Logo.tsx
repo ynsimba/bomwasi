@@ -24,6 +24,26 @@ export interface PropsLogo {
   testID?: string;
 }
 
+const anneau = require('../../assets/logo-anneau.png');
+
+/**
+ * Anneau du logo seul (le « o » de bomwasi), à la taille d'une icône : onglet Aujourd'hui (D84).
+ * Décoratif : l'élément qui le contient porte déjà son nom.
+ */
+export function AnneauLogo({ taille = 24, testID }: { taille?: number; testID?: string }) {
+  return (
+    <Image
+      testID={testID}
+      source={anneau}
+      style={{ width: taille, height: taille }}
+      resizeMode="contain"
+      accessible={false}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+    />
+  );
+}
+
 /** Logo Bomwasi (assets/logo.png), lu « Bomwasi » par le lecteur d'écran (D80). */
 export function Logo({ largeur = 200, hauteurTexte, masque = false, titre = false, testID = 'logo' }: PropsLogo) {
   const { t } = useTranslation();

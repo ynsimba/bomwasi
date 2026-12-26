@@ -422,3 +422,7 @@ L'état de chaque point de la section 12 est tenu dans `docs/TERMINE.md`.
 - **Aucun message** sans période fertile calculée : aucune règle notée, ou méthode hormonale déclarée (SPEC §192). Un « risque moins élevé » sans estimation derrière serait trompeur.
 - **Contenus médicaux** : les quatre textes sont dans `content/medical/aujourdhui.json`, en `brouillon`, source NHS « Fertility in the menstrual cycle » (même page que l'article du cycle, révision dépassée signalée à la validatrice). Ils bloquent le build de production jusqu'à validation, comme les autres. 32 contenus au total.
 - La distinction ne repose pas sur la couleur : titre différent, icône d'alerte (pêche) ou d'information (lilas).
+
+### D84. Anneau du logo pour l'onglet Aujourd'hui
+- **Demande** : remplacer l'icône de l'onglet Aujourd'hui par le logo. Le logo entier (texte « bomwasi ») est illisible à la taille d'une icône ; l'onglet reprend donc son anneau, comme l'icône de l'application (D80). Images `assets/logo-anneau.png` (et `@2x`, `@3x`), découpées dans `assets/logo.png`, affichées en 24 dp par `AnneauLogo`.
+- C'est une image de marque, pas une icône : elle garde ses couleurs, actif ou non, au lieu de passer de `encre` à `encre-douce` comme les icônes des autres onglets (seule exception à la règle « icônes depuis `icons.ts` »). L'onglet actif reste signalé par la pastille, le libellé en `encre` et le point, jamais la couleur seule. L'image est décorative : l'onglet garde son nom « Aujourd'hui » pour le lecteur d'écran.

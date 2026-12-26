@@ -14,13 +14,13 @@ import Animated, {
 import type { BottomTabBarProps } from 'expo-router/tabs';
 import { useTranslation } from 'react-i18next';
 
-import { focusClavier, Icone, iconesMetier, ombres, Texte, useCouleurs, usePression, type LucideIcon, useEntree } from '@/ui';
+import { AnneauLogo, focusClavier, Icone, iconesMetier, ombres, Texte, useCouleurs, usePression, type LucideIcon, useEntree } from '@/ui';
 
 export const ongletsPrincipaux = ['aujourdhui', 'calendrier', 'contraception', 'moi'] as const;
 export type Onglet = (typeof ongletsPrincipaux)[number];
 
-const icones: Record<Onglet, LucideIcon> = {
-  aujourdhui: iconesMetier.flux,
+/** Aujourd'hui porte l'anneau du logo (D84) ; les autres onglets, une icône. */
+const icones: Record<Exclude<Onglet, 'aujourdhui'>, LucideIcon> = {
   calendrier: iconesMetier.calendrier,
   contraception: iconesMetier.contraception,
   moi: iconesMetier.moi,
@@ -93,7 +93,11 @@ function EntreeOnglet({ nom, actif, onPress, onMesure }: PropsEntree) {
         />
         {focus ? <View pointerEvents="none" className="absolute inset-0.5 rounded-2xl border-2 border-pervenche" /> : null}
         <Animated.View style={styleIcone}>
-          <Icone icone={icones[nom]} taille={24} ton={actif ? 'encre' : 'encre-douce'} />
+          {nom === 'aujourdhui' ? (
+            <AnneauLogo taille={24} testID="onglet-aujourdhui-logo" />
+          ) : (
+            <Icone icone={icones[nom]} taille={24} ton={actif ? 'encre' : 'encre-douce'} />
+          )}
         </Animated.View>
         <Texte variante="petit" ton={actif ? 'encre' : 'encre-douce'} numberOfLines={1} maxFontSizeMultiplier={1.3}>
           {libelle}

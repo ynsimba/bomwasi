@@ -28,6 +28,9 @@ describe('BarreOnglets', () => {
     expect(screen.getByTestId('onglet-calendrier-point')).toBeTruthy();
     expect(screen.queryByTestId('onglet-moi-point')).toBeNull();
     expect(screen.getByTestId('onglet-pastille')).toBeTruthy();
+    // Aujourd'hui porte l'anneau du logo, décoratif : l'onglet garde son nom (D84).
+    expect(screen.getByTestId('onglet-aujourdhui-logo', { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByTestId('onglet-aujourdhui').props.accessibilityLabel).toBe('Aujourd’hui');
 
     await fireEvent.press(screen.getByTestId('onglet-calendrier'));
     expect(naviguer).not.toHaveBeenCalled();

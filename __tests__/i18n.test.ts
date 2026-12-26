@@ -1,8 +1,7 @@
 import fr from '@/i18n/fr.json';
 import ln from '@/i18n/ln.json';
 import { estLangue, langueAppareil } from '@/i18n';
-
-type Arbre = { [cle: string]: Arbre | string | string[] };
+import { COLONNES_RELECTURE, aplatir, appliquerRelecture, lireCsv, relectureVersCsv, variables, type Arbre } from '@/domain/relecture';
 
 function feuilles(arbre: Arbre, prefixe = ''): Map<string, string | string[]> {
   const resultat = new Map<string, string | string[]>();
@@ -54,5 +53,76 @@ describe('traductions', () => {
     expect(estLangue('en')).toBe(false);
     expect(estLangue(42)).toBe(false);
     expect(['fr', 'ln']).toContain(langueAppareil());
+  });
+});
+
+describe('relecture du lingala', () => {
+  const frMini: Arbre = { a: { b: 'Bonjour {{nom}}', c: '=1+1' }, liste: ['un', 'deux'] };
+  const lnMini: Arbre = { a: { b: 'Mbote {{nom}}', c: '=1+1' }, liste: ['moko', 'mibale'] };
+
+  it('aplatit les objets imbriqués et les listes', () => {
+    expect([...aplatir(frMini)]).toEqual([
+      ['a.b', 'Bonjour {{nom}}'],
+      ['a.c', '=1+1'],
+      ['liste#0', 'un'],
+      ['liste#1', 'deux'],
+    ]);
+    expect(variables('{{b}} et {{ a }}')).toEqual(['a', 'b']);
+  });
+
+  it('exporte une ligne par texte français, colonne corrigée vide', () => {
+    const lignes = lireCsv(relectureVersCsv(frMini, lnMini));
+    expect(lignes[0]).toEqual([...COLONNES_RELECTURE]);
+    expect(lignes[1]).toEqual(['a.b', 'Bonjour {{nom}}', 'Mbote {{nom}}', '', '']);
+    expect(lignes).toHaveLength(5);
+  });
+
+  it('le fichier réel couvre toutes les clés', () => {
+    const lignes = lireCsv(relectureVersCsv(fr as Arbre, ln as Arbre));
+    expect(lignes.length - 1).toBe(aplatir(fr as Arbre).size);
+    expect(lignes.slice(1).every((l) => l.length === COLONNES_RELECTURE.length && l[2] !== '')).toBe(true);
+  });
+
+  it('lit BOM, CRLF, LF, guillemets doublés et sauts de ligne entre guillemets', () => {
+    expect(lireCsv('\uFEFFx,y\r\n"a ""b""","c\nd"\ne,')).toEqual([
+      ['x', 'y'],
+      ['a "b"', 'c\nd'],
+      ['e', ''],
+    ]);
+    expect(lireCsv('')).toEqual([]);
+  });
+
+  it('applique les corrections sans toucher aux arbres reçus', () => {
+    const csv = [
+      'cle,francais,lingala_brouillon,lingala_corrige,remarque',
+      'a.b,,,"Mbote na yo {{nom}}",',
+      'liste#1,,,mibale ,',
+      "a.c,,,'=1+1,",
+      'a.b,,,,',
+      'inconnue,,,x,',
+      'a.b,,,Mbote {{prenom}},',
+    ].join('\n');
+    const avant = JSON.stringify(lnMini);
+    const r = appliquerRelecture(frMini, lnMini, csv);
+    expect(r.modifiees).toEqual(['a.b']);
+    expect(r.inconnues).toEqual(['inconnue']);
+    expect(r.erreurs).toEqual([{ cle: 'a.b', raison: 'variables' }]);
+    expect(r.ln).toEqual({ a: { b: 'Mbote na yo {{nom}}', c: '=1+1' }, liste: ['moko', 'mibale'] });
+    expect(JSON.stringify(lnMini)).toBe(avant);
+
+    const liste = appliquerRelecture(frMini, lnMini, 'cle,lingala_corrige\nliste#0,moko moko\n');
+    expect(liste.ln.liste).toEqual(['moko moko', 'mibale']);
+  });
+
+  it('refuse un fichier sans les colonnes attendues', () => {
+    const r = appliquerRelecture(frMini, lnMini, 'x,y\n1,2\n');
+    expect(r.erreurs).toEqual([{ cle: '', raison: 'entete' }]);
+    expect(r.ln).toBe(lnMini);
+    expect(appliquerRelecture(frMini, lnMini, '').erreurs).toHaveLength(1);
+  });
+
+  it('un aller-retour sans correction ne change rien', () => {
+    const r = appliquerRelecture(fr as Arbre, ln as Arbre, relectureVersCsv(fr as Arbre, ln as Arbre));
+    expect(r).toEqual({ ln, modifiees: [], inconnues: [], erreurs: [] });
   });
 });

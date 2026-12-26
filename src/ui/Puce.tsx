@@ -5,6 +5,7 @@ import { Icone } from './Icone';
 import { iconesInterface } from './icons';
 import { aria, CoucheEtats, useEtats } from './Etats';
 import { Texte } from './Texte';
+import { useEntree } from './Apparition';
 
 export interface PropsPuce {
   libelle: string;
@@ -20,6 +21,7 @@ export interface PropsPuce {
  * coche visible, et annoncé au lecteur d'écran.
  */
 export function Puce({ libelle, selectionnee, onPress, mode = 'case', testID }: PropsPuce) {
+  const siMouvement = useEntree();
   const etats = useEtats({ echelle: 0.95, montee: 1 });
   return (
     <Animated.View style={etats.style}>
@@ -37,7 +39,7 @@ export function Puce({ libelle, selectionnee, onPress, mode = 'case', testID }: 
     >
       <CoucheEtats etats={etats} rayon={999} sombre={selectionnee} />
       {selectionnee ? (
-        <Animated.View entering={ZoomIn.springify().damping(12).reduceMotion(ReduceMotion.System)}>
+        <Animated.View entering={siMouvement(ZoomIn.springify().damping(12).reduceMotion(ReduceMotion.System))}>
           <Icone icone={iconesInterface.valide} taille={22} ton="sur-indigo" />
         </Animated.View>
       ) : null}

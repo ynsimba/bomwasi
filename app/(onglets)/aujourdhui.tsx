@@ -15,8 +15,7 @@ import { FeuilleNoter } from '@/features/journal/FeuilleNoter';
 import { planSession } from '@/features/session/rappels-session';
 import { estHormonale, methodeCourante, predictionDe } from '@/features/session/selecteurs';
 import { useSession } from '@/features/session/session';
-import {
-  Bandeau,
+import { Bandeau,
   Bouton,
   CarteAction,
   CarteVedette,
@@ -28,10 +27,10 @@ import {
   iconesMetier,
   libelleJourSemaine,
   Texte,
-  useEtats,
-} from '@/ui';
+  useEtats, useEntree } from '@/ui';
 
 export default function Aujourdhui() {
+  const siMouvement = useEntree();
   const { t } = useTranslation();
   const router = useRouter();
   const session = useSession();
@@ -95,7 +94,7 @@ export default function Aujourdhui() {
         </View>
 
         {enCours ? (
-          <Animated.View entering={FadeInDown.duration(320).reduceMotion(ReduceMotion.System)}>
+          <Animated.View entering={siMouvement(FadeInDown.duration(320).reduceMotion(ReduceMotion.System))}>
             <View className="px-ecran">
               <CarteVedette
                 testID="carte-point-attend"

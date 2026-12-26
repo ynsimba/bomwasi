@@ -16,6 +16,7 @@ import type { Etats } from './Etats';
 import { Icone } from './Icone';
 import { iconesMetier } from './icons';
 import type { NomJeton } from './jetons';
+import { useEntree } from './Apparition';
 
 /** Balancement amorti d'une cloche, en degrés. */
 function secousse() {
@@ -49,6 +50,7 @@ export interface PropsCloche {
  * Mouvement réduit : immobile, le point reste.
  */
 export function Cloche({ active, etats, taille = 22, ton = 'encre', retraitPoint = 0 }: PropsCloche) {
+  const siMouvement = useEntree();
   const reduit = useReducedMotion();
   const angle = useSharedValue(0);
 
@@ -74,7 +76,7 @@ export function Cloche({ active, etats, taille = 22, ton = 'encre', retraitPoint
       </Animated.View>
       {active ? (
         <Animated.View
-          entering={ZoomIn.delay(350).springify().damping(12).reduceMotion(ReduceMotion.System)}
+          entering={siMouvement(ZoomIn.delay(350).springify().damping(12).reduceMotion(ReduceMotion.System))}
           style={{ position: 'absolute', top: retraitPoint, right: retraitPoint }}
           pointerEvents="none"
         >

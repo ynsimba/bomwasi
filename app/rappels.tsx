@@ -15,11 +15,12 @@ import {
 } from '@/features/contraception/notifications';
 import { texteNotification } from '@/features/contraception/textes-notifications';
 import { useSession } from '@/features/session/session';
-import { Apparition, Bandeau, Bouton, CarteListe, CarteReglage, ChoixHeure, Ecran, Icone, iconesInterface, iconesMetier, Interrupteur, ombres, Texte } from '@/ui';
+import { Apparition, Bandeau, Bouton, CarteListe, CarteReglage, ChoixHeure, Ecran, Icone, iconesInterface, iconesMetier, Interrupteur, ombres, Texte, useEntree } from '@/ui';
 
 type CleInterrupteur = 'quotidienActif' | 'relances' | 'renouvellement' | 'echeance';
 
 export default function EcranRappels() {
+  const siMouvement = useEntree();
   const { t } = useTranslation();
   const router = useRouter();
   const reglages = useSession((s) => s.reglages);
@@ -108,7 +109,7 @@ export default function EcranRappels() {
             onChange={(v) => void basculer('quotidienActif', v)}
           />
           {rappels.quotidienActif ? (
-            <Animated.View entering={FadeIn.duration(260).reduceMotion(ReduceMotion.System)}>
+            <Animated.View entering={siMouvement(FadeIn.duration(260).reduceMotion(ReduceMotion.System))}>
               <Interrupteur
                 testID="rappel-relances"
                 icone={iconesInterface.heure}
@@ -123,7 +124,7 @@ export default function EcranRappels() {
       </View>
 
       {rappels.quotidienActif ? (
-        <Animated.View entering={FadeInDown.duration(320).reduceMotion(ReduceMotion.System)}>
+        <Animated.View entering={siMouvement(FadeInDown.duration(320).reduceMotion(ReduceMotion.System))}>
           <CarteReglage icone={iconesInterface.heure} fond="bg-lilas" ton="indigo" titre={t('rappels.heure')} testID="rappels-section-heure">
             {/* L'heure choisie, en grand : elle glisse à chaque changement. */}
             <View className="items-center rounded-3xl bg-fond py-4" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">

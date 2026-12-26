@@ -14,7 +14,7 @@ import Svg, { Circle, Defs, LinearGradient, Path, Stop } from 'react-native-svg'
 import { useTranslation } from 'react-i18next';
 
 import { cheminArc, pointSurCercle } from '@/features/accueil/anneau';
-import { Apparition, ombres, Texte, useCouleurs, type NomJeton } from '@/ui';
+import { Apparition, libelleNombre, ombres, Texte, useCouleurs, type NomJeton } from '@/ui';
 
 const TAILLE = 280;
 const EPAISSEUR = 60;
@@ -171,10 +171,10 @@ function BulleAnimee({ part, seule, reduit }: { part: PartAnneau; seule: boolean
         style,
       ]}
     >
-      <Texte variante="corps-fort" className="text-center" maxFontSizeMultiplier={1}>
-        {part.jours}
+      <Texte variante="corps-fort" className="text-center" maxFontSizeMultiplier={1.25}>
+        {libelleNombre(part.jours)}
       </Texte>
-      <Texte variante="petit" className="-mt-0.5 text-center" maxFontSizeMultiplier={1}>
+      <Texte variante="petit" className="-mt-0.5 text-center" maxFontSizeMultiplier={1.25}>
         {t('accueil.anneau.jours', { count: part.jours })}
       </Texte>
     </Animated.View>
@@ -195,7 +195,7 @@ export function AnneauTendances({ valeurs }: { valeurs: ValeursTendances }) {
   const centre = TAILLE / 2;
   const parts = partsTendances(valeurs);
   const seule = parts.length === 1;
-  const jours = (n: number) => `${n} ${t('accueil.anneau.jours', { count: n })}`;
+  const jours = (n: number) => `${libelleNombre(n)} ${t('accueil.anneau.jours', { count: n })}`;
   const libelle = t('tendances.anneauResume', {
     cycle: jours(valeurs.cycle),
     regles: jours(valeurs.regles),

@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import type { Reglages } from '@/data/reglages';
 import { useSession } from '@/features/session/session';
 import { DUREE_CYCLE_INITIALE, DUREE_REGLES_INITIALE } from '@/features/session/demarrage';
-import { Apparition, Bandeau, CarteReglage, ChoixSegmente, Compteur, Ecran, iconesInterface, iconesMetier, Puce, Texte, type OptionSegment } from '@/ui';
+import { Apparition, Bandeau, CarteReglage, ChoixSegmente, Compteur, Ecran, iconesInterface, iconesMetier, Puce, Texte, type OptionSegment, useEntree } from '@/ui';
 
 const echelles = [1, 1.15, 1.3] as const;
 type Echelle = (typeof echelles)[number];
@@ -29,15 +29,16 @@ interface PropsDuree {
  * connue ; « Je ne sais pas » le remplace par le seul libellé.
  */
 function Duree({ testID, libelle, valeur, min, max, initiale, onChange }: PropsDuree) {
+  const siMouvement = useEntree();
   const { t } = useTranslation();
   return (
     <View className="gap-3">
       {valeur === null ? (
-        <Animated.View key="inconnue" entering={FadeIn.duration(220).reduceMotion(ReduceMotion.System)}>
+        <Animated.View key="inconnue" entering={siMouvement(FadeIn.duration(220).reduceMotion(ReduceMotion.System))}>
           <Texte variante="corps-fort">{libelle}</Texte>
         </Animated.View>
       ) : (
-        <Animated.View key="connue" entering={FadeInDown.duration(300).reduceMotion(ReduceMotion.System)}>
+        <Animated.View key="connue" entering={siMouvement(FadeInDown.duration(300).reduceMotion(ReduceMotion.System))}>
           <Compteur
             testID={testID}
             libelle={libelle}

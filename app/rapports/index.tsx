@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -19,12 +19,16 @@ function Pastille({ protege }: { protege: boolean }) {
   );
 }
 
+/** Mois affichés d'abord, puis à chaque appui sur « Mois précédents » : l'écran reste léger après des années. */
+const MOIS_PAR_PAGE = 12;
+
 /** Historique des rapports notés (D65) : date, heure, partenaire, protégé ou non ; regroupés par mois. */
 export default function HistoriqueRapports() {
   const { t } = useTranslation();
   const router = useRouter();
   const rapports = useSession((s) => s.rapports);
   const groupes = useMemo(() => grouperParMois(rapports), [rapports]);
+  const [nbMois, setNbMois] = useState(MOIS_PAR_PAGE);
 
   const ligne = (r: Rapport) => (
     <LigneListe
@@ -74,7 +78,7 @@ export default function HistoriqueRapports() {
         />
       ) : (
         <View className="gap-6 pt-2">
-          {groupes.map((g) => (
+          {groupes.slice(0, nbMois).map((g) => (
             <View key={g.mois} className="gap-3" testID={`historique-mois-${g.mois}`}>
               <View className="px-ecran">
                 <Texte variante="titre-3" accessibilityRole="header">
@@ -84,6 +88,16 @@ export default function HistoriqueRapports() {
               <CarteListe>{g.rapports.map(ligne)}</CarteListe>
             </View>
           ))}
+          {groupes.length > nbMois ? (
+            <View className="px-ecran">
+              <Bouton
+                testID="historique-plus-anciens"
+                variante="secondaire"
+                libelle={t('historique.plusAnciens')}
+                onPress={() => setNbMois((n) => n + MOIS_PAR_PAGE)}
+              />
+            </View>
+          ) : null}
         </View>
       )}
     </Ecran>

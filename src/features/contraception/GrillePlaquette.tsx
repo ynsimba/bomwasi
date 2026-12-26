@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { ajouterJours, type DateCivile } from '@/domain/dates';
 import { estComprimeActif, estPris, nombreComprimes, positionDuJour } from '@/domain/pilule';
 import type { Plaquette, Prise } from '@/domain/types';
-import { aria, Bouton, CoucheEtats, Decalage, Icone, iconesInterface, libelleJourSemaine, Texte, useEtats } from '@/ui';
+import { aria, Bouton, CoucheEtats, Decalage, Icone, iconesInterface, libelleJourSemaine, Texte, useEtats, useEntree } from '@/ui';
 
 export interface PropsGrillePlaquette {
   plaquette: Plaquette;
@@ -49,6 +49,7 @@ interface PropsComprime {
  * futur n'est pas touchable : aucun état.
  */
 function Comprime({ position, etat, actif, libelle, onPress }: PropsComprime) {
+  const siMouvement = useEntree();
   const etats = useEtats({ echelle: 0.88 });
   const futur = etat === 'futur';
   const pris = etat === 'pris';
@@ -56,7 +57,7 @@ function Comprime({ position, etat, actif, libelle, onPress }: PropsComprime) {
     <View className={`h-11 w-11 items-center justify-center ${actif ? 'rounded-full' : 'rounded-xl'} ${classesCase[etat]}`}>
       {futur ? null : <CoucheEtats etats={etats} rayon={actif ? 22 : 12} sombre={pris} />}
       {pris ? (
-        <Animated.View entering={ZoomIn.springify().damping(12).reduceMotion(ReduceMotion.System)}>
+        <Animated.View entering={siMouvement(ZoomIn.springify().damping(12).reduceMotion(ReduceMotion.System))}>
           <Icone icone={iconesInterface.valide} ton="sur-indigo" taille={22} />
         </Animated.View>
       ) : (

@@ -15,7 +15,7 @@ import {
 } from '@/domain/types';
 import { methodeCourante } from '@/features/session/selecteurs';
 import { useSession } from '@/features/session/session';
-import { Bandeau, Bouton, CarteReglage, ChoixSegmente, Compteur, Ecran, iconesInterface, iconesMetier, Puce, SelecteurDate } from '@/ui';
+import { Bandeau, Bouton, CarteReglage, ChoixSegmente, Compteur, Ecran, iconesInterface, iconesMetier, Puce, SelecteurDate, useEntree } from '@/ui';
 
 /** Injection : durée en mois ; implant et DIU : en années (stockée en mois). */
 function uniteDuree(type: TypeMethode): 'mois' | 'annees' {
@@ -23,6 +23,7 @@ function uniteDuree(type: TypeMethode): 'mois' | 'annees' {
 }
 
 export default function EcranMethode() {
+  const siMouvement = useEntree();
   const { t } = useTranslation();
   const router = useRouter();
   const { modifier } = useLocalSearchParams<{ modifier?: string }>();
@@ -95,7 +96,7 @@ export default function EcranMethode() {
       </CarteReglage>
 
       {type === 'pilule_progestative' ? (
-        <Animated.View key="sous-type" entering={FadeInDown.duration(320).reduceMotion(ReduceMotion.System)}>
+        <Animated.View key="sous-type" entering={siMouvement(FadeInDown.duration(320).reduceMotion(ReduceMotion.System))}>
           <CarteReglage
             icone={iconesMetier.contraception}
             fond="bg-rose-pale"
@@ -124,7 +125,7 @@ export default function EcranMethode() {
       ) : null}
 
       {type !== 'aucune' ? (
-        <Animated.View key="date" entering={FadeInDown.duration(320).reduceMotion(ReduceMotion.System)}>
+        <Animated.View key="date" entering={siMouvement(FadeInDown.duration(320).reduceMotion(ReduceMotion.System))}>
           <CarteReglage
             icone={iconesMetier.calendrier}
             fond="bg-peche"
@@ -138,7 +139,7 @@ export default function EcranMethode() {
       ) : null}
 
       {aEcheance ? (
-        <Animated.View key="duree" entering={FadeInDown.duration(320).reduceMotion(ReduceMotion.System)}>
+        <Animated.View key="duree" entering={siMouvement(FadeInDown.duration(320).reduceMotion(ReduceMotion.System))}>
           <CarteReglage
             icone={iconesInterface.heure}
             fond="bg-rose-pale"
@@ -148,7 +149,7 @@ export default function EcranMethode() {
             testID="methode-section-duree"
           >
             {dureeMois !== null ? (
-              <Animated.View entering={FadeInDown.duration(300).reduceMotion(ReduceMotion.System)}>
+              <Animated.View entering={siMouvement(FadeInDown.duration(300).reduceMotion(ReduceMotion.System))}>
                 <Compteur
                   testID="methode-duree"
                   libelle={t('methode.duree')}

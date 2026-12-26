@@ -463,6 +463,25 @@ describe('historique des rapports (D65)', () => {
     expect(mockRouteur.push).toHaveBeenCalledWith({ pathname: '/rapports/[id]', params: { id: 'b' } });
   });
 
+  it('des années de rapports : 12 mois d’abord, puis 12 de plus à chaque appui', async () => {
+    await useSession.getState().ecrire(async (d) => {
+      for (let i = 0; i < 30; i++) {
+        const mois = new Date(2026, 11 - i, 5);
+        const date = `${mois.getFullYear()}-${String(mois.getMonth() + 1).padStart(2, '0')}-05`;
+        await d.enregistrerRapport({ ...protege, id: `m${i}`, date }, []);
+      }
+    });
+    await rendre(<HistoriqueRapports />);
+    expect(screen.getByTestId('historique-mois-2026-01')).toBeTruthy();
+    expect(screen.queryByTestId('historique-mois-2025-12')).toBeNull();
+    await fireEvent.press(screen.getByTestId('historique-plus-anciens'));
+    expect(screen.getByTestId('historique-mois-2025-01')).toBeTruthy();
+    expect(screen.queryByTestId('historique-mois-2024-12')).toBeNull();
+    await fireEvent.press(screen.getByText('Mois précédents'));
+    expect(screen.getByTestId('historique-mois-2024-07')).toBeTruthy();
+    expect(screen.queryByTestId('historique-plus-anciens')).toBeNull();
+  });
+
   it('détail : modifier le partenaire garde les rappels, puis supprimer', async () => {
     await noter();
     mockParams = { id: 'b' };

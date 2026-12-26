@@ -17,6 +17,7 @@ import { Icone } from './Icone';
 import { iconesInterface } from './icons';
 import { aria, CoucheEtats, Decalage, useEtats } from './Etats';
 import { Texte } from './Texte';
+import { useEntree } from './Apparition';
 
 export interface OptionListe {
   valeur: string;
@@ -41,6 +42,7 @@ export interface PropsListeDeroulante {
  * surgit quand l'option est choisie.
  */
 function LigneOption({ option, choisie, multiple, onPress }: { option: OptionListe; choisie: boolean; multiple: boolean; onPress: () => void }) {
+  const siMouvement = useEntree();
   const etats = useEtats({ echelle: 0.985 });
   return (
     <Animated.View style={etats.style}>
@@ -65,7 +67,7 @@ function LigneOption({ option, choisie, multiple, onPress }: { option: OptionLis
             }`}
           >
             {choisie ? (
-              <Animated.View entering={ZoomIn.springify().damping(12).reduceMotion(ReduceMotion.System)}>
+              <Animated.View entering={siMouvement(ZoomIn.springify().damping(12).reduceMotion(ReduceMotion.System))}>
                 <Icone icone={iconesInterface.valide} taille={22} ton="sur-indigo" />
               </Animated.View>
             ) : null}
@@ -82,6 +84,7 @@ function LigneOption({ option, choisie, multiple, onPress }: { option: OptionLis
  * referme après un choix.
  */
 export function ListeDeroulante({ libelle, options, selection, onChoisir, multiple = false, testID }: PropsListeDeroulante) {
+  const siMouvement = useEntree();
   const { t } = useTranslation();
   const [ouverte, setOuverte] = useState(false);
   const choisies = options.filter((o) => selection.includes(o.valeur));
@@ -124,7 +127,7 @@ export function ListeDeroulante({ libelle, options, selection, onChoisir, multip
 
       {ouverte ? (
         <Animated.View
-          entering={FadeInDown.duration(220).reduceMotion(ReduceMotion.System)}
+          entering={siMouvement(FadeInDown.duration(220).reduceMotion(ReduceMotion.System))}
           exiting={FadeOut.duration(120).reduceMotion(ReduceMotion.System)}
         >
         <View

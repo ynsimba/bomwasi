@@ -127,7 +127,7 @@ export function SelecteurDate({
       >
         {joursCourts.map((initiale, i) => (
           <View key={i} className="flex-1 items-center">
-            <Texte variante="petit" ton="encre-douce" maxFontSizeMultiplier={1.5}>
+            <Texte variante="petit" ton="encre-douce">
               {initiale}
             </Texte>
           </View>

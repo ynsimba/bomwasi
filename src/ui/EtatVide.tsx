@@ -5,6 +5,7 @@ import { Bouton } from './Bouton';
 import { Icone } from './Icone';
 import type { LucideIcon } from './icons';
 import { Texte } from './Texte';
+import { useEntree } from './Apparition';
 
 export interface PropsEtatVide {
   icone: LucideIcon;
@@ -15,9 +16,10 @@ export interface PropsEtatVide {
 
 /** État vide : dit toujours ce qui se passe et quoi faire ensuite. */
 export function EtatVide({ icone, titre, message, action }: PropsEtatVide) {
+  const siMouvement = useEntree();
   return (
     <View className="items-center gap-3 px-5 py-8">
-      <Animated.View entering={ZoomIn.delay(150).springify().damping(14).reduceMotion(ReduceMotion.System)}>
+      <Animated.View entering={siMouvement(ZoomIn.delay(150).springify().damping(14).reduceMotion(ReduceMotion.System))}>
         <View className="h-20 w-20 items-center justify-center rounded-full bg-lilas">
           <Icone icone={icone} ton="encre" />
         </View>

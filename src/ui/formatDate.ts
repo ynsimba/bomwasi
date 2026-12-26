@@ -42,3 +42,8 @@ export function libelleJourSemaine(t: TFunction, d: DateCivile): string {
     mois: nomMois(t, moisDe(d).mois),
   });
 }
+
+/** « 28,5 » : virgule décimale, en français comme en lingala ; un entier reste tel quel. */
+export function libelleNombre(n: number): string {
+  return Number.isInteger(n) ? String(n) : String(n).replace('.', ',');
+}

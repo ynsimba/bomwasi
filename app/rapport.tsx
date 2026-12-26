@@ -11,8 +11,7 @@ import type { Rapport } from '@/domain/types';
 import { etatUrgence, heuresEcoulees } from '@/domain/urgence';
 import { CartePartenaire, CarteQuand } from '@/features/contraception/SaisieRapport';
 import { useSession } from '@/features/session/session';
-import {
-  Apparition,
+import { Apparition,
   Bandeau,
   Bouton,
   CarteReglage,
@@ -20,8 +19,7 @@ import {
   Icone,
   iconesInterface,
   iconesMetier,
-  Texte,
-} from '@/ui';
+  Texte, useEntree } from '@/ui';
 
 /** Même borne que la saisie d'urgence : au-delà, l'historique n'a plus besoin d'une saisie au jour près. */
 const JOURS_MAX_SAISIE = 60;
@@ -32,6 +30,7 @@ const JOURS_MAX_SAISIE = 60;
  * Non (ou doute) : parcours d'urgence, prérempli, qui enregistre le rapport et programme les rappels.
  */
 export default function EcranRapport() {
+  const siMouvement = useEntree();
   const { t } = useTranslation();
   const router = useRouter();
   const jour = useSession((s) => s.jour);
@@ -79,7 +78,7 @@ export default function EcranRapport() {
     return (
       <Ecran testID="ecran-rapport" onRetour={() => router.back()} titre={t('rapport.titre')}>
         <View className="items-center gap-5 px-ecran pt-10" testID="rapport-bravo" accessibilityLiveRegion="polite">
-          <Animated.View entering={ZoomIn.springify().damping(11).reduceMotion(ReduceMotion.System)}>
+          <Animated.View entering={siMouvement(ZoomIn.springify().damping(11).reduceMotion(ReduceMotion.System))}>
             <View className="h-24 w-24 items-center justify-center rounded-full bg-lilas">
               <Icone icone={iconesInterface.valide} taille={24} ton="indigo" />
             </View>

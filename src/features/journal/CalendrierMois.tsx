@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { NatureJour } from '@/domain/cycle';
 import { ajouterJours, comparerMois, decalerMois, grilleMois, type DateCivile, type MoisCivil } from '@/domain/dates';
-import { BoutonIcone, CoucheEtats, Decalage, Feuille, Icone, iconesInterface, iconesMetier, libelleDateLong, libelleMois, Puce, Texte, useEtats } from '@/ui';
+import { BoutonIcone, CoucheEtats, Decalage, Feuille, Icone, iconesInterface, iconesMetier, libelleDateLong, libelleMois, Puce, Texte, useEtats, useEntree } from '@/ui';
 
 export interface PropsCalendrierMois {
   mois: MoisCivil;
@@ -110,6 +110,7 @@ function CaseCalendrier({ date, horsMois, libelle, estAujourdhui, fond, ton, spo
 }
 
 export function CalendrierMois({ mois, onChangerMois, min, max, jour, natureDe, aUneNote, onChoisir }: PropsCalendrierMois) {
+  const siMouvement = useEntree();
   const { t } = useTranslation();
   const [choixMois, setChoixMois] = useState(false);
   const etatsMois = useEtats({ echelle: 0.96 });
@@ -173,14 +174,14 @@ export function CalendrierMois({ mois, onChangerMois, min, max, jour, natureDe, 
       <View className="flex-row" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {joursCourts.map((initiale, i) => (
           <View key={i} className="flex-1 items-center py-1">
-            <Texte variante="petit" ton="encre-douce" maxFontSizeMultiplier={1.5}>
+            <Texte variante="petit" ton="encre-douce">
               {initiale}
             </Texte>
           </View>
         ))}
       </View>
 
-      <Animated.View key={cleMois} entering={entreeGrille}>
+      <Animated.View key={cleMois} entering={siMouvement(entreeGrille)}>
       {grilleComplete(mois).map((semaine, i) => (
         <View key={i} className="flex-row">
           {semaine.map(({ date: d, horsMois }) => {

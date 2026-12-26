@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { View, type LayoutChangeEvent } from 'react-native';
+import { useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 import Animated, {
   cancelAnimation,
   Easing,
@@ -33,6 +33,11 @@ const DUREE_TRACE = 900;
 /** Passage d'un état à l'autre quand les données changent (jour noté, nouveau jour). */
 const DUREE_TRANSITION = 550;
 const DUREE_PULSATION = 1800;
+/**
+ * Le centre tient dans un cercle : ses textes s'agrandissent jusqu'à 125 %, et l'anneau grandit d'autant
+ * si la largeur le permet. L'anneau entier est lu d'un bloc au lecteur d'écran (D72).
+ */
+const AGRANDISSEMENT_CENTRE = 1.25;
 const SORTIE = Easing.out(Easing.cubic);
 const TRANSITION = Easing.inOut(Easing.cubic);
 const REBOND = Easing.out(Easing.back(2));
@@ -177,10 +182,10 @@ function Centre({ prediction, jour }: { prediction: Prediction | null; jour: Dat
   if (c.type === 'vide') {
     return (
       <View className="items-center gap-2 px-2">
-        <Texte variante="titre-3" className="text-center">
+        <Texte variante="titre-3" className="text-center" maxFontSizeMultiplier={AGRANDISSEMENT_CENTRE}>
           {t('fleuve.vide')}
         </Texte>
-        <Texte variante="petit" ton="encre-douce" className="text-center">
+        <Texte variante="petit" ton="encre-douce" className="text-center" maxFontSizeMultiplier={AGRANDISSEMENT_CENTRE}>
           {t('accueil.anneau.videDetail')}
         </Texte>
       </View>
@@ -192,20 +197,20 @@ function Centre({ prediction, jour }: { prediction: Prediction | null; jour: Dat
   const confiance = prediction ? t(`accueil.anneau.confiance.${prediction.confiance}`) : null;
   return (
     <View className="items-center gap-1 px-2">
-      <Texte variante="corps" className="text-center">
+      <Texte variante="corps" className="text-center" maxFontSizeMultiplier={AGRANDISSEMENT_CENTRE}>
         {etiquette}
       </Texte>
       <View className="flex-row flex-wrap items-baseline justify-center gap-x-2">
-        <Texte variante="grand" ton={c.type === 'retard' ? 'indigo' : 'encre'} maxFontSizeMultiplier={1.25} testID="anneau-valeur">
+        <Texte variante="grand" ton={c.type === 'retard' ? 'indigo' : 'encre'} maxFontSizeMultiplier={AGRANDISSEMENT_CENTRE} testID="anneau-valeur">
           {valeur}
         </Texte>
-        <Texte variante="titre-2" ton={c.type === 'retard' ? 'indigo' : 'encre'} maxFontSizeMultiplier={1.25}>
+        <Texte variante="titre-2" ton={c.type === 'retard' ? 'indigo' : 'encre'} maxFontSizeMultiplier={AGRANDISSEMENT_CENTRE}>
           {t('accueil.anneau.jours', { count: nombre })}
         </Texte>
       </View>
       {confiance ? (
         <View className="mt-1 rounded-full bg-lilas px-3 py-1">
-          <Texte variante="petit" maxFontSizeMultiplier={1.4}>
+          <Texte variante="petit" maxFontSizeMultiplier={AGRANDISSEMENT_CENTRE}>
             {confiance}
           </Texte>
         </View>
@@ -230,8 +235,9 @@ export function AnneauCycle({ prediction, jour, hormonale, passage = 0, actif = 
   const couleurs = useCouleurs();
   const reduit = useReducedMotion();
   const ids = useId().replace(/[^a-zA-Z0-9]/g, '');
+  const { fontScale } = useWindowDimensions();
   const [largeur, setLargeur] = useState(TAILLE_MAX);
-  const taille = Math.min(largeur - 40, TAILLE_MAX);
+  const taille = Math.min(largeur - 40, Math.round(TAILLE_MAX * Math.min(Math.max(fontScale, 1), AGRANDISSEMENT_CENTRE)));
   const centre = taille / 2;
   const rayon = centre - EPAISSEUR_PISTE / 2 - 4;
 
@@ -398,7 +404,7 @@ export function AnneauCycle({ prediction, jour, hormonale, passage = 0, actif = 
                 stylePastille,
               ]}
             >
-              <Texte variante="titre-2" maxFontSizeMultiplier={1}>
+              <Texte variante="titre-2" maxFontSizeMultiplier={AGRANDISSEMENT_CENTRE}>
                 {segments.aujourdhui}
               </Texte>
             </Animated.View>

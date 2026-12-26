@@ -15,7 +15,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { NatureJour } from '@/domain/cycle';
 import { ajouterJours, jourSemaine, type DateCivile } from '@/domain/dates';
-import { Degrade, libelleJourSemaine, ombres, Texte, useCouleurs, usePression } from '@/ui';
+import { Degrade, libelleJourSemaine, ombres, Texte, useCouleurs, usePression, useEntree } from '@/ui';
 
 export interface PropsBandeSemaine {
   jour: DateCivile;
@@ -82,6 +82,7 @@ interface PropsJour {
 }
 
 function Jour({ date, decalage, note, nature, onChoisir }: PropsJour) {
+  const siMouvement = useEntree();
   const { t } = useTranslation();
   const pression = usePression(0.92);
   const initiales = t('dates.joursCourts', { returnObjects: true });
@@ -104,7 +105,7 @@ function Jour({ date, decalage, note, nature, onChoisir }: PropsJour) {
     : FadeInDown.delay(delai).duration(320).reduceMotion(ReduceMotion.System);
 
   return (
-    <Animated.View entering={entree} style={{ flex: 1 }}>
+    <Animated.View entering={siMouvement(entree)} style={{ flex: 1 }}>
       <Animated.View style={pression.style}>
         <Pressable
           testID={`semaine-${date}`}
@@ -124,7 +125,7 @@ function Jour({ date, decalage, note, nature, onChoisir }: PropsJour) {
           <View className="h-9 w-9 items-center justify-center">
             {note ? (
               <Animated.View
-                entering={ZoomIn.delay(delai + 150).springify().damping(12).reduceMotion(ReduceMotion.System)}
+                entering={siMouvement(ZoomIn.delay(delai + 150).springify().damping(12).reduceMotion(ReduceMotion.System))}
                 style={{ position: 'absolute' }}
               >
                 <View testID={`semaine-note-${date}`} className="h-9 w-9 rounded-full bg-indigo" />

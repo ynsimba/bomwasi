@@ -63,8 +63,11 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "test": "jest",
-    "check": "tsc --noEmit && expo lint && jest",
-    "verifier-contenus": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/verifier-contenus.ts"
+    "check": "tsc --noEmit && expo lint && jest && npm run test:fuseaux",
+    "test:fuseaux": "for tz in Africa/Kinshasa Africa/Lubumbashi Europe/Paris America/New_York Pacific/Kiritimati Pacific/Pago_Pago; do TZ=$tz jest --coverage=false --silent __tests__/fuseau.test.ts || exit 1; done",
+    "verifier-contenus": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/verifier-contenus.ts",
+    "relecture:exporter": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/relecture-lingala.ts --exporter",
+    "relecture:importer": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/relecture-lingala.ts --importer"
   },
   "private": true
 }

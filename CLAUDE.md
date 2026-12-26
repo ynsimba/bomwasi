@@ -5,7 +5,7 @@ Application Expo (SDK 58) de suivi du cycle et de la contraception, RDC. Source 
 ## Commandes
 
 ```bash
-npm run check              # tsc --noEmit && expo lint && jest (obligatoire avant chaque commit)
+npm run check              # tsc --noEmit && expo lint && jest && test:fuseaux (obligatoire avant chaque commit)
 npx expo install <pkg>     # toujours pour les paquets natifs (versions choisies par le SDK)
 npx expo prebuild          # génère android/ et ios/ (jamais modifiés à la main)
 npx expo run:android       # build de développement (SQLCipher ne marche pas dans Expo Go)
@@ -37,7 +37,7 @@ __tests__/      tests jest
 - Typo : composant `Texte` uniquement (variantes de l'échelle 48/54, 32/38 … 14/20, rien sous 14). Le lingala utilise Noto Sans partout (Bricolage n'a pas ɛ/ɔ).
 - Icônes : seulement depuis `src/ui/icons.ts`, via `<Icone>` (trait 1,75, taille 22 ou 24).
 - Dates civiles en chaîne `YYYY-MM-DD`, jamais converties en UTC (`src/domain/dates.ts`).
-- Animations : seulement `transform`, `opacity` et propriétés SVG ; respecter `useReducedMotion()`. États interactifs (appui, survol, focus clavier) avec `useEtats` + `CoucheEtats` + `Decalage` (D50), `usePression` pour un simple appui ; entrée des écrans déjà faite par `Ecran` (cascade), fondu ponctuel avec `Apparition` (D46).
+- Animations : seulement `transform`, `opacity` et propriétés SVG ; respecter `useReducedMotion()`. États interactifs (appui, survol, focus clavier) avec `useEtats` + `CoucheEtats` + `Decalage` (D50), `usePression` pour un simple appui ; entrée des écrans déjà faite par `Ecran` (cascade), fondu ponctuel avec `Apparition` (D46). Toute prop `entering` passe par `useEntree()` : `entering={siMouvement(FadeIn…)}` (D72, vérifié par test).
 - Dégradés seulement avec `<Degrade>` et ombres seulement avec `ombres` de `src/ui/jetons.ts` (D41). Cibles tactiles >= 48 dp.
 - Pas de `TODO`, pas de bouton sans effet. Ce qui est hors périmètre n'est pas affiché.
 - Babel : `babel-preset-expo` reçoit `reanimated: false` car `nativewind/babel` déclare déjà le plugin Worklets (une seule déclaration).

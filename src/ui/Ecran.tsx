@@ -8,6 +8,7 @@ import { Icone } from './Icone';
 import { iconesInterface } from './icons';
 import { CoucheEtats, Decalage, useEtats } from './Etats';
 import { Texte } from './Texte';
+import { useEntree } from './Apparition';
 
 export interface PropsEcran {
   titre?: string;
@@ -55,10 +56,11 @@ export function Ecran({
   fixe,
   bords = ['top', 'bottom'],
 }: PropsEcran) {
+  const siMouvement = useEntree();
   const { t } = useTranslation();
   const etatsRetour = useEtats({ echelle: 0.9 });
   const blocs = Children.toArray(children).map((enfant, rang) => (
-    <Animated.View key={isValidElement(enfant) && enfant.key !== null ? enfant.key : rang} entering={entreeBloc(rang)}>
+    <Animated.View key={isValidElement(enfant) && enfant.key !== null ? enfant.key : rang} entering={siMouvement(entreeBloc(rang))}>
       {enfant}
     </Animated.View>
   ));
@@ -127,18 +129,18 @@ export function Ecran({
       {fixe ? (
         <View className="flex-1">
           {entete}
-          <Animated.View entering={FadeIn.delay(80).duration(DUREE_ENTREE).reduceMotion(ReduceMotion.System)} style={{ flex: 1 }}>
+          <Animated.View entering={siMouvement(FadeIn.delay(80).duration(DUREE_ENTREE).reduceMotion(ReduceMotion.System))} style={{ flex: 1 }}>
             {children}
           </Animated.View>
         </View>
       ) : (
         <ScrollView contentContainerClassName="pb-8" keyboardShouldPersistTaps="handled">
-          <Animated.View entering={FadeIn.duration(260).reduceMotion(ReduceMotion.System)}>{entete}</Animated.View>
+          <Animated.View entering={siMouvement(FadeIn.duration(260).reduceMotion(ReduceMotion.System))}>{entete}</Animated.View>
           {blocs}
         </ScrollView>
       )}
       {pied ? (
-        <Animated.View entering={entreeBloc(blocs.length)}>
+        <Animated.View entering={siMouvement(entreeBloc(blocs.length))}>
           <View className="gap-3 px-ecran pb-2 pt-3">{pied}</View>
         </Animated.View>
       ) : null}

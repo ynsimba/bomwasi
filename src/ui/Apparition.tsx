@@ -32,3 +32,13 @@ export function Apparition({ delai = 0, depuis, duree = 420, style, children }: 
   }));
   return <Animated.View style={[style, anime]}>{children}</Animated.View>;
 }
+
+/**
+ * Animation d'entrée (`entering`) à n'utiliser qu'avec ce filtre : en mouvement réduit, aucune.
+ * Reanimated, quand il saute une entrée réglée sur `ReduceMotion.System`, laisse parfois la vue
+ * à son état initial (opacité 0) : écran d'accueil vide sur Android avec « Supprimer les animations » (D72).
+ */
+export function useEntree() {
+  const reduit = useReducedMotion();
+  return <T,>(animation: T): T | undefined => (reduit ? undefined : animation);
+}

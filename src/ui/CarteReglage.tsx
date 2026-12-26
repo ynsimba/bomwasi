@@ -6,6 +6,7 @@ import { Icone } from './Icone';
 import type { LucideIcon } from './icons';
 import type { NomJeton } from './jetons';
 import { Texte } from './Texte';
+import { useEntree } from './Apparition';
 
 export interface PropsCarteReglage {
   icone: LucideIcon;
@@ -44,9 +45,10 @@ export interface PropsEnteteReglage {
 
 /** En-tête des cartes de réglage : pastille d'icône qui surgit avec un ressort, titre, aide. */
 export function EnteteReglage({ icone, fond, ton, titre, aide, marge = false, testID }: PropsEnteteReglage) {
+  const siMouvement = useEntree();
   return (
     <View className={`flex-row items-center gap-3 ${marge ? 'px-ecran' : ''}`} testID={testID}>
-      <Animated.View entering={ZoomIn.delay(160).springify().damping(13).reduceMotion(ReduceMotion.System)}>
+      <Animated.View entering={siMouvement(ZoomIn.delay(160).springify().damping(13).reduceMotion(ReduceMotion.System))}>
         <View className={`h-12 w-12 items-center justify-center rounded-full ${fond}`}>
           <Icone icone={icone} taille={22} ton={ton} />
         </View>

@@ -14,7 +14,7 @@ import Animated, {
 import type { BottomTabBarProps } from 'expo-router/tabs';
 import { useTranslation } from 'react-i18next';
 
-import { focusClavier, Icone, iconesMetier, ombres, Texte, useCouleurs, usePression, type LucideIcon } from '@/ui';
+import { focusClavier, Icone, iconesMetier, ombres, Texte, useCouleurs, usePression, type LucideIcon, useEntree } from '@/ui';
 
 export const ongletsPrincipaux = ['aujourdhui', 'calendrier', 'contraception', 'moi'] as const;
 export type Onglet = (typeof ongletsPrincipaux)[number];
@@ -48,6 +48,7 @@ interface PropsEntree {
  * à la sélection, point sous le libellé).
  */
 function EntreeOnglet({ nom, actif, onPress, onMesure }: PropsEntree) {
+  const siMouvement = useEntree();
   const { t } = useTranslation();
   const couleurs = useCouleurs();
   const reduit = useReducedMotion();
@@ -100,7 +101,7 @@ function EntreeOnglet({ nom, actif, onPress, onMesure }: PropsEntree) {
         {/* Actif : point sous le libellé, qui surgit à la sélection. */}
         <View className="h-1 items-center justify-center">
           {actif ? (
-            <Animated.View entering={ZoomIn.springify().damping(12).reduceMotion(ReduceMotion.System)}>
+            <Animated.View entering={siMouvement(ZoomIn.springify().damping(12).reduceMotion(ReduceMotion.System))}>
               <View testID={`onglet-${nom}-point`} className="h-1 w-1 rounded-full bg-terre" />
             </Animated.View>
           ) : null}

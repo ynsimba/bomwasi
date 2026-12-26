@@ -8,6 +8,7 @@ import { Icone } from './Icone';
 import { iconesInterface } from './icons';
 import { CoucheEtats, useEtats } from './Etats';
 import { Texte } from './Texte';
+import { useEntree } from './Apparition';
 
 export interface PropsFeuille {
   visible: boolean;
@@ -25,6 +26,7 @@ const DUREE_ENTREE = 260;
  * le bouton retour d'Android.
  */
 export function Feuille({ visible, titre, onFermer, children, testID }: PropsFeuille) {
+  const siMouvement = useEntree();
   const { t } = useTranslation();
   const marges = useSafeAreaInsets();
   const etatsFermer = useEtats({ echelle: 0.9 });
@@ -41,7 +43,7 @@ export function Feuille({ visible, titre, onFermer, children, testID }: PropsFeu
       <View className="flex-1 justify-end" testID={testID}>
         {/* Les vues animées ne reçoivent pas les classes NativeWind : la vue animée porte l'entrée, la vue interne le style. */}
         <Animated.View
-          entering={FadeIn.duration(DUREE_ENTREE).reduceMotion(ReduceMotion.System)}
+          entering={siMouvement(FadeIn.duration(DUREE_ENTREE).reduceMotion(ReduceMotion.System))}
           style={StyleSheet.absoluteFill}
         >
           <Pressable
@@ -52,7 +54,7 @@ export function Feuille({ visible, titre, onFermer, children, testID }: PropsFeu
           />
         </Animated.View>
         <Animated.View
-          entering={SlideInDown.duration(DUREE_ENTREE).reduceMotion(ReduceMotion.System)}
+          entering={siMouvement(SlideInDown.duration(DUREE_ENTREE).reduceMotion(ReduceMotion.System))}
           accessibilityViewIsModal
           style={{ maxHeight: '92%' }}
         >

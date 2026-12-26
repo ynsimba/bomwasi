@@ -275,6 +275,7 @@ describe('prénom dans l’application', () => {
   it('l’accueil salue par le prénom', async () => {
     await rendre(<Aujourdhui />);
     expect(screen.getByText(/^(Bonjour|Bonsoir), Amani !$/)).toBeTruthy();
+    expect(screen.getByTestId('accueil-logo').props.accessibilityLabel).toBe('Bomwasi');
   });
 
   it('le profil permet de le changer ou de l’effacer (facultatif)', async () => {

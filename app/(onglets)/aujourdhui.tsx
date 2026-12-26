@@ -26,6 +26,7 @@ import { Bandeau,
   iconesInterface,
   iconesMetier,
   libelleJourSemaine,
+  Logo,
   Texte,
   useEtats, useEntree, formatHeure } from '@/ui';
 
@@ -69,6 +70,9 @@ export default function Aujourdhui() {
   return (
     <Ecran testID="ecran-aujourdhui" bords={['top']}>
       <View className="gap-6 pt-2">
+        <View className="px-ecran">
+          <Logo largeur={120} testID="accueil-logo" />
+        </View>
         <View className="flex-row items-center gap-3 px-ecran">
           <View className="h-14 w-14 items-center justify-center rounded-full bg-rose-pale">
             <Icone icone={iconesMetier.flux} taille={24} ton="terre" />

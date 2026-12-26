@@ -412,3 +412,4 @@ L'état de chaque point de la section 12 est tenu dans `docs/TERMINE.md`.
 ### D82. Logo sur l'écran « J'ai déjà un compte »
 - **Demande** : le logo aussi sur l'écran de connexion. L'écran qui se connecte vraiment (code, biométrie) l'a depuis D80 ; il est ajouté à l'écran « J'ai déjà un compte » (`/connexion`), en haut à gauche, au-dessus de « Se connecter » et du titre. L'illustration téléphone et cadenas reste : elle dit que le compte vit sur ce téléphone.
 - `Ecran` accepte `avantTitre`, posé au-dessus du surtitre et du grand titre.
+- Sur demande, le logo est aussi en haut à gauche de l'accueil (« Aujourd'hui »), au-dessus de la salutation, largeur 120. La salutation, la date et la cloche des rappels ne bougent pas. Le réglage « Masquer aussi le nom Bomwasi » ne concerne que le texte des notifications : il ne retire pas le logo de l'intérieur de l'application, déjà protégé par le code.

@@ -211,7 +211,7 @@ describe('écran J’ai oublié une pilule', () => {
     expect(screen.getByText(/Pendant les 7 prochains jours/)).toBeTruthy();
     expect(screen.getByTestId('medical-oubli.combinee.derniereSemaine')).toBeTruthy();
     expect(screen.getByTestId('medical-oubli.urgence')).toHaveTextContent(/dans les 5 derniers jours/);
-    expect(screen.getByTestId('bandeau-non-valide')).toBeTruthy();
+    expect(screen.queryByTestId('bandeau-non-valide')).toBeNull();
     await fireEvent.press(screen.getByTestId('oubli-vers-urgence'));
     expect(mockRouteur.push).toHaveBeenCalledWith('/urgence');
   });
@@ -297,7 +297,7 @@ describe('parcours d’urgence', () => {
       expect(!!screen.queryByTestId('section-contraception')).toBe(attendu.contraception);
       expect(!!screen.queryByTestId('section-soignant')).toBe(!attendu.contraception);
       expect(screen.getByTestId('medical-urgence.ist')).toBeTruthy();
-      expect(screen.getAllByTestId('bandeau-non-valide', { includeHiddenElements: true })).toHaveLength(1);
+      expect(screen.queryAllByTestId('bandeau-non-valide', { includeHiddenElements: true })).toHaveLength(0);
       expect(screen.getByText(/test de grossesse à partir du jeudi 31 décembre 2026/)).toBeTruthy();
       expect(screen.getByTestId('lien-pas-voulu')).toBeTruthy();
     });

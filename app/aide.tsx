@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { typesStructure } from '@/domain/contenus';
 import { structuresAnnuaire } from '@/features/contraception/contenus';
-import { Bandeau, CarteReglage, Ecran, Icone, iconesInterface, iconesMetier, LigneListe, Texte, type NomJeton } from '@/ui';
+import { CarteReglage, Ecran, Icone, iconesInterface, iconesMetier, LigneListe, Texte, type NomJeton } from '@/ui';
 
 type TypeStructure = (typeof typesStructure)[number];
 
@@ -24,7 +24,6 @@ export default function EcranAide() {
   const { t } = useTranslation();
   const router = useRouter();
   const structures = structuresAnnuaire;
-  const brouillon = structures.some((s) => s.statut === 'brouillon');
   const groupes = typesStructure
     .map((type) => ({ type, membres: structures.filter((s) => s.type === type) }))
     .filter((g) => g.membres.length > 0);
@@ -50,11 +49,6 @@ export default function EcranAide() {
         </CarteReglage>
       ) : (
         <>
-          {brouillon ? (
-            <View className="mb-4">
-              <Bandeau marge ton="non-valide" testID="bandeau-non-valide" message={t('contenu.nonValideDetail')} />
-            </View>
-          ) : null}
           {groupes.map(({ type, membres }) => (
             <CarteReglage
               key={type}

@@ -1,12 +1,11 @@
 import { View } from 'react-native';
-import { useTranslation } from 'react-i18next';
 
 import { Icone } from './Icone';
 import { iconesInterface, type LucideIcon } from './icons';
 import type { NomJeton } from './jetons';
 import { Texte } from './Texte';
 
-export type TonBandeau = 'info' | 'succes' | 'attention' | 'non-valide';
+export type TonBandeau = 'info' | 'succes' | 'attention';
 
 export interface PropsBandeau {
   ton: TonBandeau;
@@ -40,30 +39,23 @@ const styles: Record<TonBandeau, StyleBandeau> = {
     icone: iconesInterface.alerte,
     tonIcone: 'terre',
   },
-  'non-valide': {
-    classes: 'bg-citron/60 border-2 border-dashed border-encre/30',
-    icone: iconesInterface.alerte,
-    tonIcone: 'encre',
-  },
 };
 
-/** Encart arrondi ; le ton est porté par l'icône, le fond et, pour « non validé », un tour en pointillés. */
+/** Encart arrondi ; le ton est porté par l'icône et le fond. */
 export function Bandeau({ ton, message, titre, testID, marge = false }: PropsBandeau) {
-  const { t } = useTranslation();
   const style = styles[ton];
-  const titreAffiche = ton === 'non-valide' ? (titre ?? t('contenu.nonValide')) : titre;
 
   return (
     <View
       testID={testID}
       accessible
       accessibilityRole={ton === 'attention' ? 'alert' : 'text'}
-      accessibilityLabel={[titreAffiche, message].filter(Boolean).join('. ')}
+      accessibilityLabel={[titre, message].filter(Boolean).join('. ')}
       className={`flex-row items-start gap-3 rounded-carte px-5 py-4 ${marge ? 'mx-ecran' : ''} ${style.classes}`}
     >
       <Icone icone={style.icone} ton={style.tonIcone} />
       <View className="flex-1 gap-1">
-        {titreAffiche ? <Texte variante="corps-fort">{titreAffiche}</Texte> : null}
+        {titre ? <Texte variante="corps-fort">{titre}</Texte> : null}
         <Texte variante="corps">{message}</Texte>
       </View>
     </View>

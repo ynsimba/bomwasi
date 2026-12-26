@@ -269,7 +269,7 @@ describe('Comprendre et articles', () => {
   it('recherche locale insensible aux accents, état vide puis effacement', async () => {
     await rendre(<EcranComprendre />);
     expect(screen.getByTestId('article-urgence')).toBeTruthy();
-    expect(screen.getByTestId('bandeau-non-valide')).toBeTruthy();
+    expect(screen.queryByTestId('bandeau-non-valide')).toBeNull();
     await fireEvent.changeText(screen.getByTestId('comprendre-recherche'), 'DESOGESTREL');
     expect(screen.getByTestId('article-oubli')).toBeTruthy();
     expect(screen.queryByTestId('article-urgence')).toBeNull();
@@ -281,13 +281,13 @@ describe('Comprendre et articles', () => {
     expect(mockRouteur.push).toHaveBeenCalledWith({ pathname: '/article/[id]', params: { id: 'injection' } });
   });
 
-  it('article : paragraphes et bandeau ; identifiant inconnu', async () => {
+  it('article : paragraphes sans bandeau (D78) ; identifiant inconnu', async () => {
     mockParams = { id: 'injection' };
     const r = await rendre(<EcranArticle />);
     expect(screen.getByText('Les injections : quand revenir')).toBeTruthy();
     expect(screen.getByText(/tous les 3 mois \(13 semaines\)/)).toBeTruthy();
     expect(screen.getByText(/jusqu’à 4 semaines/)).toBeTruthy();
-    expect(screen.getByTestId('bandeau-non-valide')).toBeTruthy();
+    expect(screen.queryByTestId('bandeau-non-valide')).toBeNull();
     await r.unmount();
     mockParams = { id: 'inconnu' };
     await rendre(<EcranArticle />);
@@ -350,7 +350,7 @@ describe('Trouver de l’aide et À propos', () => {
       expect(screen.getByTestId('aide-groupe-pharmacie')).toBeTruthy();
       expect(screen.getByText('Pharmacie')).toBeTruthy();
       expect(screen.getByText('Adresse test, Commune test, Ville test · Horaires test')).toBeTruthy();
-      expect(screen.getByTestId('bandeau-non-valide')).toBeTruthy();
+      expect(screen.queryByTestId('bandeau-non-valide')).toBeNull();
       expect(screen.queryByTestId('aide-groupe-hopital')).toBeNull();
     } finally {
       mockStructures = null;

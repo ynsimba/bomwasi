@@ -267,10 +267,10 @@ describe('SelecteurDate', () => {
 });
 
 describe('Bandeau, LigneListe, EtatVide, Feuille', () => {
-  it('le bandeau « non validé » porte toujours son titre', async () => {
-    await render(<Bandeau ton="non-valide" message="En attente de relecture." />);
-    expect(screen.getByText('Non validé')).toBeTruthy();
-    expect(screen.getByLabelText('Non validé. En attente de relecture.')).toBeTruthy();
+  it('le bandeau lit son titre puis son message', async () => {
+    await render(<Bandeau ton="info" titre="À savoir" message="Reste sur ce téléphone." />);
+    expect(screen.getByText('À savoir')).toBeTruthy();
+    expect(screen.getByLabelText('À savoir. Reste sur ce téléphone.')).toBeTruthy();
   });
 
   it('une ligne avec action est un bouton, sans action elle est informative', async () => {

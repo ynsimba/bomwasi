@@ -60,13 +60,6 @@ export default function UrgenceSituation() {
   const heures = heuresEcoulees(rapport, maintenant);
   const etat = etatUrgence(heures);
   const agir = etat === 'agir_et_pep' || etat === 'agir';
-  const ids: IdTexteMedical[] = [
-    ...(agir ? (['urgence.agir', 'urgence.pilule', 'urgence.diu', 'urgence.vomissements'] as const) : (['urgence.soignant'] as const)),
-    ...(etat === 'agir_et_pep' ? (['urgence.pep'] as const) : []),
-    'urgence.ist',
-    'urgence.pasAvortement',
-  ];
-  const brouillon = ids.some((i) => paragraphe(i).statut === 'brouillon');
   const p = (liste: IdTexteMedical[]) => liste.map((i) => paragraphe(i));
 
   /** Note (ou annule) la prise : les rappels toutes les 2 h sont recalculés, le test à 21 jours reste. */
@@ -89,11 +82,6 @@ export default function UrgenceSituation() {
       titre={t('urgence.titre')}
     >
       <View className="pt-2">
-        {brouillon ? (
-          <View className="mb-4">
-            <Bandeau marge ton="non-valide" testID="bandeau-non-valide" message={t('contenu.nonValideDetail')} />
-          </View>
-        ) : null}
 
         <View className="mx-ecran mb-4 gap-1 overflow-hidden rounded-carte px-5 py-5" accessibilityLiveRegion="polite">
           <Degrade
@@ -123,7 +111,6 @@ export default function UrgenceSituation() {
             {agir ? (
               <BlocMedical
                 testID="section-contraception"
-                bandeau={false}
                 marge={false}
                 paragraphes={p(['urgence.agir', 'urgence.pilule', 'urgence.diu', 'urgence.vomissements'])}
               />
@@ -153,18 +140,18 @@ export default function UrgenceSituation() {
 
         {agir ? null : (
           <CarteReglage icone={iconesMetier.soin} fond="bg-peche" ton="terre" titre={t('urgence.sectionSoignant')} testID="section-soignant">
-            <BlocMedical bandeau={false} marge={false} paragraphes={p(['urgence.soignant'])} />
+            <BlocMedical marge={false} paragraphes={p(['urgence.soignant'])} />
           </CarteReglage>
         )}
 
         {etat === 'agir_et_pep' ? (
           <CarteReglage icone={iconesInterface.protege} fond="bg-rose-pale" ton="indigo" titre={t('urgence.sectionVih')} testID="section-vih">
-            <BlocMedical bandeau={false} marge={false} paragraphes={p(['urgence.pep'])} />
+            <BlocMedical marge={false} paragraphes={p(['urgence.pep'])} />
           </CarteReglage>
         ) : null}
 
         <CarteReglage icone={iconesInterface.info} fond="bg-lilas" ton="indigo" titre={t('urgence.sectionSavoir')} testID="section-savoir">
-          <BlocMedical bandeau={false} marge={false} paragraphes={p(['urgence.ist', 'urgence.pasAvortement'])} />
+          <BlocMedical marge={false} paragraphes={p(['urgence.ist', 'urgence.pasAvortement'])} />
         </CarteReglage>
 
         <CarteReglage

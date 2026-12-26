@@ -1,4 +1,5 @@
 import { ajouterJours, versDateLocale, type DateCivile } from './dates';
+import type { RappelPonctuel } from './rappels';
 import type { Rapport } from './types';
 
 /** Seuils fixés par la SPEC §7. */
@@ -99,18 +100,30 @@ export function rappelsUrgence(r: Pick<Rapport, 'date' | 'heure' | 'priseUrgence
 }
 
 /**
- * Rapport pour lequel une action reste possible : moins de 120 h et aucune
- * prise notée. Le plus récent s'il y en a plusieurs.
+ * Rapport non protégé pour lequel une action reste possible : moins de 120 h
+ * et aucune prise notée. Le plus récent s'il y en a plusieurs.
  */
-export function urgenceEnCours<R extends Pick<Rapport, 'date' | 'heure' | 'priseUrgence'>>(
+export function urgenceEnCours<R extends Pick<Rapport, 'date' | 'heure' | 'priseUrgence' | 'protege'>>(
   rapports: readonly R[],
   maintenant: Date,
 ): R | null {
   let choisi: R | null = null;
   for (const r of rapports) {
     const etat = etatUrgence(heuresEcoulees(r, maintenant));
-    if (r.priseUrgence !== null || (etat !== 'agir_et_pep' && etat !== 'agir')) continue;
+    if (r.protege || r.priseUrgence !== null || (etat !== 'agir_et_pep' && etat !== 'agir')) continue;
     if (choisi === null || instantRapport(r).getTime() > instantRapport(choisi).getTime()) choisi = r;
   }
   return choisi;
+}
+
+/**
+ * Rappels ponctuels à enregistrer avec le rapport : aucun s'il est protégé,
+ * sinon ceux de `rappelsUrgence`, avec des identifiants stables par rapport.
+ */
+export function rappelsPonctuelsRapport(
+  r: Pick<Rapport, 'id' | 'date' | 'heure' | 'priseUrgence' | 'protege'>,
+  maintenant: Date,
+): RappelPonctuel[] {
+  if (r.protege) return [];
+  return rappelsUrgence(r, maintenant).map((rp, i) => ({ id: `urgence-${r.id}-${i}`, quand: rp.quand, type: rp.type }));
 }

@@ -5,6 +5,8 @@ import Contraception from '../app/(onglets)/contraception';
 import EcranMethode from '../app/methode';
 import EcranOubli from '../app/oubli';
 import EcranRapport from '../app/rapport';
+import DetailRapport from '../app/rapports/[id]';
+import HistoriqueRapports from '../app/rapports/index';
 import EcranRappels from '../app/rappels';
 import UrgenceSituation from '../app/urgence/[id]';
 import UrgenceSaisie from '../app/urgence/index';
@@ -260,7 +262,7 @@ describe('parcours d’urgence', () => {
     await fireEvent.press(screen.getByTestId('raison-preservatif'));
     await fireEvent.press(screen.getByTestId('urgence-continuer'));
     const { rapports, ponctuels } = useSession.getState();
-    expect(rapports).toMatchObject([{ date: JOUR, heure: '12:00', raison: 'preservatif', priseUrgence: null }]);
+    expect(rapports).toMatchObject([{ date: JOUR, heure: '12:00', raison: 'preservatif', priseUrgence: null, protege: false, partenaire: null }]);
     // Toutes les 2 h jusqu'à 120 h (pause la nuit), puis le test à 21 jours (D64).
     expect(ponctuels.at(-1)?.type).toBe('test');
     expect(ponctuels.filter((p) => p.type === 'point')).toHaveLength(39);
@@ -279,7 +281,7 @@ describe('parcours d’urgence', () => {
   });
 
   describe('limites 71 h 59, 72 h, 119 h 59 et 120 h', () => {
-    const rapport: Rapport = { id: 'r1', date: '2026-12-10', heure: '12:00', raison: null, priseUrgence: null };
+    const rapport: Rapport = { id: 'r1', date: '2026-12-10', heure: '12:00', raison: null, priseUrgence: null, protege: false, partenaire: null };
     const cas: [string, string, { vih: boolean; contraception: boolean }][] = [
       ['71 h 59', '2026-12-13T11:59:00', { vih: true, contraception: true }],
       ['72 h', '2026-12-13T12:00:00', { vih: false, contraception: true }],
@@ -304,7 +306,7 @@ describe('parcours d’urgence', () => {
   it('affiche le temps écoulé et restant, puis supprime le rapport en deux temps', async () => {
     await useSession
       .getState()
-      .ecrire((d) => d.enregistrerRapport({ id: 'r1', date: '2026-12-14', heure: '08:00', raison: null, priseUrgence: null }, []));
+      .ecrire((d) => d.enregistrerRapport({ id: 'r1', date: '2026-12-14', heure: '08:00', raison: null, priseUrgence: null, protege: false, partenaire: null }, []));
     mockParams = { id: 'r1' };
     figerHorloge('2026-12-14T10:30:00');
     await rendre(<UrgenceSituation />);
@@ -323,23 +325,59 @@ describe('parcours d’urgence', () => {
   });
 });
 
-describe('noter un rapport (D64)', () => {
-  it('« Oui » : félicitations et rien n’est enregistré', async () => {
+describe('noter un rapport (D64, D65)', () => {
+  it('« Oui » : le rapport protégé est gardé avec son partenaire, sans rappel', async () => {
+    figerHorloge('2026-12-14T21:47:00');
     await rendre(<EcranRapport />);
+    await fireEvent.changeText(screen.getByTestId('rapport-partenaire'), '  Jean   Paul ');
     await fireEvent.press(screen.getByTestId('rapport-oui'));
     expect(screen.getByTestId('rapport-bravo')).toBeTruthy();
     expect(screen.getByText('Félicitations !')).toBeTruthy();
-    expect(useSession.getState().rapports).toEqual([]);
+    expect(useSession.getState().rapports).toMatchObject([
+      { date: JOUR, heure: '21:45', raison: null, priseUrgence: null, protege: true, partenaire: 'Jean Paul' },
+    ]);
     expect(useSession.getState().ponctuels).toEqual([]);
+    await fireEvent.press(screen.getByTestId('rapport-voir-historique'));
+    expect(mockRouteur.replace).toHaveBeenCalledWith('/rapports');
     await fireEvent.press(screen.getByTestId('rapport-terminer'));
     expect(mockRouteur.back).toHaveBeenCalled();
   });
 
-  it('« Non » : ouvre le parcours d’urgence', async () => {
+  it('refuse une heure future', async () => {
+    figerHorloge('2026-12-14T12:02:00');
     await rendre(<EcranRapport />);
+    await fireEvent.press(screen.getByTestId('rapport-heure-heures-plus'));
+    await fireEvent.press(screen.getByTestId('rapport-oui'));
+    expect(screen.getByTestId('rapport-erreur')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('rapport-non'));
-    expect(mockRouteur.replace).toHaveBeenCalledWith('/urgence');
+    expect(mockRouteur.replace).not.toHaveBeenCalled();
     expect(useSession.getState().rapports).toEqual([]);
+  });
+
+  it('« Non » : ouvre le parcours d’urgence prérempli, qui garde le partenaire', async () => {
+    figerHorloge('2026-12-14T12:02:00');
+    await rendre(<EcranRapport />);
+    await fireEvent.press(screen.getByTestId('rapport-heure-heures-moins'));
+    await fireEvent.changeText(screen.getByTestId('rapport-partenaire'), 'Mado');
+    await fireEvent.press(screen.getByTestId('rapport-non'));
+    expect(useSession.getState().rapports).toEqual([]);
+    expect(mockRouteur.replace).toHaveBeenCalledWith({
+      pathname: '/urgence',
+      params: { date: JOUR, heure: '11:00', partenaire: 'Mado' },
+    });
+
+    mockParams = { date: JOUR, heure: '11:00', partenaire: 'Mado' };
+    await rendre(<UrgenceSaisie />);
+    await fireEvent.press(screen.getByTestId('urgence-continuer'));
+    expect(useSession.getState().rapports).toMatchObject([{ heure: '11:00', protege: false, partenaire: 'Mado' }]);
+  });
+
+  it('ignore des paramètres d’urgence invalides', async () => {
+    figerHorloge('2026-12-14T12:02:00');
+    mockParams = { date: '2020-01-01', heure: '99:99' };
+    await rendre(<UrgenceSaisie />);
+    await fireEvent.press(screen.getByTestId('urgence-continuer'));
+    expect(useSession.getState().rapports).toMatchObject([{ date: JOUR, heure: '12:00', partenaire: null }]);
   });
 
   it('noter la prise arrête les rappels toutes les 2 h ; annuler les rétablit', async () => {
@@ -366,7 +404,7 @@ describe('noter un rapport (D64)', () => {
   it('l’accueil propose « Un petit point t’attend » tant que la prise n’est pas notée', async () => {
     await useSession
       .getState()
-      .ecrire((d) => d.enregistrerRapport({ id: 'r1', date: JOUR, heure: '08:00', raison: 'sans_methode', priseUrgence: null }, []));
+      .ecrire((d) => d.enregistrerRapport({ id: 'r1', date: JOUR, heure: '08:00', raison: 'sans_methode', priseUrgence: null, protege: false, partenaire: null }, []));
     figerHorloge('2026-12-14T10:00:00');
     await rendre(<Aujourdhui />);
     await fireEvent.press(screen.getByTestId('carte-point-attend'));
@@ -376,13 +414,95 @@ describe('noter un rapport (D64)', () => {
   it('l’accueil ne la montre plus une fois la prise notée', async () => {
     await useSession.getState().ecrire((d) =>
       d.enregistrerRapport(
-        { id: 'r1', date: JOUR, heure: '08:00', raison: 'sans_methode', priseUrgence: '2026-12-14T09:00:00.000Z' },
+        { id: 'r1', date: JOUR, heure: '08:00', raison: 'sans_methode', priseUrgence: '2026-12-14T09:00:00.000Z', protege: false, partenaire: null },
         [],
       ),
     );
     figerHorloge('2026-12-14T10:00:00');
     await rendre(<Aujourdhui />);
     expect(screen.queryByTestId('carte-point-attend')).toBeNull();
+  });
+});
+
+describe('historique des rapports (D65)', () => {
+  const protege = { id: 'a', date: '2026-12-10', heure: '22:00', raison: null, priseUrgence: null, protege: true, partenaire: 'Jean' };
+  const nonProtege = { id: 'b', date: '2026-11-28', heure: '08:30', raison: null, priseUrgence: null, protege: false, partenaire: null };
+
+  async function noter() {
+    await useSession.getState().ecrire(async (d) => {
+      await d.enregistrerRapport(protege, []);
+      await d.enregistrerRapport(nonProtege, [{ id: 'urgence-b-0', quand: new Date(2026, 11, 18, 9), type: 'test' }]);
+    });
+  }
+
+  it('l’onglet Contraception mène à l’historique et résume les rapports', async () => {
+    await rendre(<Contraception />);
+    expect(screen.getByText('Dates, heures et partenaires des rapports notés')).toBeTruthy();
+    await noter();
+    expect(await screen.findByText('2 rapports notés, le dernier le 10 décembre')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('lien-historique-rapports'));
+    expect(mockRouteur.push).toHaveBeenCalledWith('/rapports');
+  });
+
+  it('vide : propose de noter un rapport', async () => {
+    await rendre(<HistoriqueRapports />);
+    expect(screen.getByText('Aucun rapport noté')).toBeTruthy();
+    await fireEvent.press(screen.getByText('Noter un rapport'));
+    expect(mockRouteur.push).toHaveBeenCalledWith('/rapport');
+  });
+
+  it('liste par mois, avec date, heure, partenaire et protection écrite', async () => {
+    await noter();
+    await rendre(<HistoriqueRapports />);
+    expect(screen.getByText('Décembre 2026')).toBeTruthy();
+    expect(screen.getByText('Novembre 2026')).toBeTruthy();
+    expect(screen.getByText('jeudi 10 décembre à 22 h')).toBeTruthy();
+    expect(screen.getByText('Protégé · Avec Jean')).toBeTruthy();
+    expect(screen.getByText('Non protégé')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('historique-b'));
+    expect(mockRouteur.push).toHaveBeenCalledWith({ pathname: '/rapports/[id]', params: { id: 'b' } });
+  });
+
+  it('détail : modifier le partenaire garde les rappels, puis supprimer', async () => {
+    await noter();
+    mockParams = { id: 'b' };
+    figerHorloge('2026-11-28T10:00:00');
+    await rendre(<DetailRapport />);
+    expect(screen.getByText('Non protégé')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('detail-voir-suivi'));
+    expect(mockRouteur.push).toHaveBeenCalledWith({ pathname: '/urgence/[id]', params: { id: 'b' } });
+
+    await fireEvent.changeText(screen.getByTestId('detail-partenaire'), 'Mado');
+    await fireEvent.press(screen.getByTestId('detail-enregistrer-partenaire'));
+    expect(useSession.getState().rapports.find((r) => r.id === 'b')?.partenaire).toBe('Mado');
+    expect(screen.getByTestId('detail-partenaire-enregistre', { includeHiddenElements: true })).toBeTruthy();
+    // Rappels recalculés : toutes les 2 h depuis 08:30, puis le test.
+    const ponctuels = useSession.getState().ponctuels;
+    expect(ponctuels[0]?.quand).toEqual(new Date(2026, 10, 28, 10, 30));
+    expect(ponctuels.at(-1)?.type).toBe('test');
+
+    await fireEvent.press(screen.getByTestId('detail-supprimer'));
+    await fireEvent.press(screen.getByTestId('detail-confirmer-suppression'));
+    expect(useSession.getState().rapports.map((r) => r.id)).toEqual(['a']);
+    expect(useSession.getState().ponctuels).toEqual([]);
+    expect(mockRouteur.back).toHaveBeenCalled();
+  });
+
+  it('détail d’un rapport protégé : pas de suivi d’urgence, partenaire effaçable', async () => {
+    await noter();
+    mockParams = { id: 'a' };
+    await rendre(<DetailRapport />);
+    expect(screen.getByText('Aucun rappel n’est programmé pour ce rapport.')).toBeTruthy();
+    expect(screen.queryByTestId('detail-voir-suivi')).toBeNull();
+    await fireEvent.changeText(screen.getByTestId('detail-partenaire'), '   ');
+    await fireEvent.press(screen.getByTestId('detail-enregistrer-partenaire'));
+    expect(useSession.getState().rapports.find((r) => r.id === 'a')?.partenaire).toBeNull();
+  });
+
+  it('détail introuvable', async () => {
+    mockParams = { id: 'zzz' };
+    await rendre(<DetailRapport />);
+    expect(screen.getByText('Rapport introuvable')).toBeTruthy();
   });
 });
 

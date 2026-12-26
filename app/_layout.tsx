@@ -103,6 +103,8 @@ function Contenu() {
             <Stack.Screen name="oubli" options={{ animation: 'slide_from_right' }} />
             <Stack.Screen name="rappels" options={{ animation: 'slide_from_right' }} />
             <Stack.Screen name="rapport" options={{ animation: 'slide_from_right' }} />
+            <Stack.Screen name="rapports/index" options={{ animation: 'slide_from_right' }} />
+            <Stack.Screen name="rapports/[id]" options={{ animation: 'slide_from_right' }} />
             <Stack.Screen name="urgence/index" options={{ animation: 'slide_from_right' }} />
             <Stack.Screen name="urgence/[id]" options={{ animation: 'slide_from_right' }} />
             <Stack.Screen name="urgence/pas-voulu" options={{ animation: 'slide_from_right' }} />

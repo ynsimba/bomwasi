@@ -21,6 +21,7 @@ import {
   FaceSlightlySmiling,
   Fingerprint,
   HeartHandshake,
+  History,
   Info,
   Languages,
   Library,
@@ -31,6 +32,8 @@ import {
   Pill,
   Plus,
   Search,
+  ShieldAlert,
+  ShieldCheck,
   SlidersHorizontal,
   Smartphone,
   Sun,
@@ -40,6 +43,7 @@ import {
   Timer,
   Trash2,
   UserRound,
+  UsersRound,
   X,
   type LucideIcon,
 } from 'lucide-react-native';
@@ -93,4 +97,8 @@ export const iconesInterface = {
   tailleTexte: ALargeSmall,
   reglages: SlidersHorizontal,
   informations: Library,
+  historique: History,
+  partenaire: UsersRound,
+  protege: ShieldCheck,
+  nonProtege: ShieldAlert,
 } as const satisfies Record<string, LucideIcon>;

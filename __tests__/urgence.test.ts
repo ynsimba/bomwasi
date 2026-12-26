@@ -1,3 +1,4 @@
+import { grouperParMois, LONGUEUR_MAX_PARTENAIRE, nettoyerPartenaire, trierRapports } from '@/domain/rapports';
 import {
   dateTestGrossesse,
   estHeure,
@@ -92,12 +93,35 @@ describe('rapport non protégé', () => {
   });
 
   it('urgence en cours : la plus récente sans prise et dans la fenêtre', () => {
-    const ancien = { id: 'a', date: '2026-11-20', heure: '10:00', priseUrgence: null };
-    const pris = { id: 'p', date: '2026-12-02', heure: '10:00', priseUrgence: '2026-12-02T12:00:00.000Z' };
-    const recent = { id: 'r', date: '2026-12-01', heure: '22:00', priseUrgence: null };
-    expect(urgenceEnCours([ancien, recent, pris], plus(5))?.id).toBe('r');
+    const ancien = { id: 'a', date: '2026-11-20', heure: '10:00', priseUrgence: null, protege: false };
+    const pris = { id: 'p', date: '2026-12-02', heure: '10:00', priseUrgence: '2026-12-02T12:00:00.000Z', protege: false };
+    const recent = { id: 'r', date: '2026-12-01', heure: '22:00', priseUrgence: null, protege: false };
+    const protege = { id: 'x', date: '2026-12-01', heure: '23:00', priseUrgence: null, protege: true };
+    expect(urgenceEnCours([ancien, recent, pris, protege], plus(5))?.id).toBe('r');
+    expect(urgenceEnCours([protege], plus(5))).toBeNull();
     expect(urgenceEnCours([ancien, pris], plus(5))).toBeNull();
     expect(urgenceEnCours([recent], plus(121))).toBeNull();
     expect(urgenceEnCours([recent], plus(-1))).toBeNull();
+  });
+});
+
+describe('historique des rapports (D65)', () => {
+  it('nettoie le nom du partenaire', () => {
+    expect(nettoyerPartenaire('  Jean   Paul ')).toBe('Jean Paul');
+    expect(nettoyerPartenaire('   ')).toBeNull();
+    expect(nettoyerPartenaire(null)).toBeNull();
+    expect(nettoyerPartenaire(undefined)).toBeNull();
+    expect(nettoyerPartenaire('a'.repeat(60))).toHaveLength(LONGUEUR_MAX_PARTENAIRE);
+  });
+
+  it('trie du plus récent au plus ancien et regroupe par mois', () => {
+    const r = (id: string, date: string, heure: string) => ({ id, date, heure });
+    const liste = [r('a', '2026-11-03', '10:00'), r('b', '2026-12-01', '08:00'), r('c', '2026-12-01', '22:00'), r('d', '2026-11-03', '10:00')];
+    expect(trierRapports(liste).map((x) => x.id)).toEqual(['c', 'b', 'a', 'd']);
+    expect(grouperParMois(liste).map((g) => [g.mois, g.rapports.map((x) => x.id)])).toEqual([
+      ['2026-12', ['c', 'b']],
+      ['2026-11', ['a', 'd']],
+    ]);
+    expect(grouperParMois([])).toEqual([]);
   });
 });

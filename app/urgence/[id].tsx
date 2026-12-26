@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { libelleHeure } from '@/domain/rappels';
 import { depuisDateLocale } from '@/domain/dates';
-import { dateTestGrossesse, etatUrgence, heuresEcoulees, heuresRestantes, rappelsUrgence } from '@/domain/urgence';
+import { dateTestGrossesse, etatUrgence, heuresEcoulees, heuresRestantes, rappelsPonctuelsRapport } from '@/domain/urgence';
 import { BlocMedical } from '@/features/contraception/BlocMedical';
 import { useParagraphesMedicaux, type IdTexteMedical } from '@/features/contraception/contenus';
 import { useSession } from '@/features/session/session';
@@ -86,7 +86,7 @@ export default function UrgenceSituation() {
   /** Note (ou annule) la prise : les rappels toutes les 2 h sont recalculés, le test à 21 jours reste. */
   const noterPrise = async (quand: Date | null) => {
     const maj = { ...rapport, priseUrgence: quand ? quand.toISOString() : null };
-    const ponctuels = rappelsUrgence(maj, new Date()).map((r, i) => ({ id: `urgence-${maj.id}-${i}`, quand: r.quand, type: r.type }));
+    const ponctuels = rappelsPonctuelsRapport(maj, new Date());
     await ecrire((d) => d.enregistrerRapport(maj, ponctuels));
   };
 

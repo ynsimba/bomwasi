@@ -277,3 +277,13 @@ Décision de l'utilisatrice du projet (2026-12-26) : on peut noter un rapport ; 
 - **Prise notée** : `Rapport.priseUrgence` (instant ISO), colonne `prise_urgence` (migration v2). Sur l'écran de la situation, « C'est fait » note la prise et ne garde que le rappel du test ; « Annuler » rétablit les rappels restants. Sans prise notée et tant qu'il est encore temps d'agir, l'accueil affiche « Un petit point t'attend », qui ouvre la situation.
 - **Notifications** : le texte reste neutre et inchangé (règle 3). La permission est demandée juste après l'enregistrement du rapport, quand des rappels sont programmés.
 - Les textes en lingala sont des brouillons à relire (D7).
+
+### D65. Historique des rapports, avec partenaire facultatif
+Décision de l'utilisatrice du projet (2026-12-26) : on peut consulter l'historique des rapports notés, avec leur date, leur heure et le nom du partenaire (facultatif). Les rapports protégés sont désormais enregistrés aussi, ce qui remplace le « rien n'est enregistré » de D64.
+- **Modèle** : `Rapport.protege` (booléen) et `Rapport.partenaire` (texte ou null), migration v3 (`protege INTEGER NOT NULL DEFAULT 0`, `partenaire TEXT`). Les rapports existants deviennent « non protégés » sans partenaire, ce qu'ils étaient. Le nom est nettoyé (espaces) et limité à 40 caractères (`nettoyerPartenaire`).
+- **Saisie** : « Noter un rapport » demande d'abord quand (date, heure) et avec qui (facultatif), puis la question. Oui : le rapport protégé est enregistré sans aucun rappel, puis félicitations (avec un lien vers l'historique). Non : le parcours d'urgence s'ouvre prérempli (date, heure, partenaire). La saisie d'urgence directe a aussi le champ partenaire. Une heure future est refusée dans les deux cas.
+- **Rapport protégé** : jamais de carte « Un petit point t'attend » ni de rappel (`urgenceEnCours`, `rappelsPonctuelsRapport`).
+- **Historique** (`/rapports`) : ouvert depuis l'onglet Contraception, où il remplace la liste des rapports des 30 derniers jours. Les rapports sont regroupés par mois, du plus récent au plus ancien. Chaque ligne donne la date et l'heure, « Protégé » ou « Non protégé » en toutes lettres (le bouclier et sa couleur ne sont pas seuls), et le partenaire s'il est noté.
+- **Détail** (`/rapports/[id]`) : état du rapport ; lien vers le suivi d'urgence s'il n'était pas protégé ; partenaire modifiable ou effaçable (les rappels sont recalculés à l'identique) ; suppression en deux temps.
+- **Confidentialité** : le nom reste sur le téléphone, dans la base chiffrée. Il n'apparaît jamais dans une notification. Il figure dans l’export JSON de « Mes données », comme les autres données (le CSV ne contient que le journal).
+- Les textes en lingala sont des brouillons à relire (D7).

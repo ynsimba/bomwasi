@@ -5,7 +5,7 @@ import { randomUUID } from 'expo-crypto';
 import { useTranslation } from 'react-i18next';
 
 import { ajouterJours, depuisDateLocale, type DateCivile } from '@/domain/dates';
-import { libelleHeure } from '@/domain/rappels';
+import { trierRapports } from '@/domain/rapports';
 import {
   alerteRenouvellement,
   dernierJourPlaquette,
@@ -293,9 +293,7 @@ export default function OngletContraception() {
   const historique = methodes
     .filter((m) => m !== courante && m.fin !== null && m.fin >= m.debut && m.fin < jour)
     .reverse();
-  const rapportsRecents = rapports
-    .filter((r) => r.date >= ajouterJours(jour, -30))
-    .sort((a, b) => (a.date + a.heure < b.date + b.heure ? 1 : -1));
+  const dernierRapport = trierRapports(rapports)[0] ?? null;
 
   return (
     <Ecran testID="ecran-contraception" bords={['top']} titre={t('onglets.contraception')}>
@@ -338,14 +336,17 @@ export default function OngletContraception() {
           onPress={() => router.push('/urgence')}
         />
         <CarteListe>
-          {rapportsRecents.map((r) => (
-            <LigneListe
-              key={r.id}
-              testID={`rapport-${r.id}`}
-              titre={t('contraception.rapportDu', { date: libelleJourMois(t, r.date), heure: libelleHeure(r.heure) })}
-              onPress={() => router.push({ pathname: '/urgence/[id]', params: { id: r.id } })}
-            />
-          ))}
+          <LigneListe
+            testID="lien-historique-rapports"
+            icone={iconesInterface.historique}
+            titre={t('historique.titre')}
+            sousTitre={
+              dernierRapport
+                ? t('historique.resume', { count: rapports.length, date: libelleJourMois(t, dernierRapport.date) })
+                : t('historique.resumeVide')
+            }
+            onPress={() => router.push('/rapports')}
+          />
         </CarteListe>
       </Section>
 

@@ -97,7 +97,7 @@ describe.each([
   });
 
   it('rapports et rappels ponctuels liés', async () => {
-    const r = { id: 'r1', date: '2026-12-01', heure: '22:00', raison: null, priseUrgence: null };
+    const r = { id: 'r1', date: '2026-12-01', heure: '22:00', raison: null, priseUrgence: null, protege: false, partenaire: null };
     const quand = new Date(2026, 11, 2, 0, 0);
     await depot.enregistrerRapport(r, [
       { id: 'r1-test', quand: new Date(2026, 11, 22, 9), type: 'test' },
@@ -113,8 +113,11 @@ describe.each([
     expect((await depot.lireRapports())[0]?.raison).toBe('preservatif');
 
     const prise = '2026-12-02T08:15:00.000Z';
-    await depot.enregistrerRapport({ ...r, priseUrgence: prise }, []);
+    await depot.enregistrerRapport({ ...r, priseUrgence: prise, protege: false, partenaire: null }, []);
     expect((await depot.lireRapports())[0]?.priseUrgence).toBe(prise);
+
+    await depot.enregistrerRapport({ ...r, protege: true, partenaire: 'Jean' }, []);
+    expect((await depot.lireRapports())[0]).toMatchObject({ protege: true, partenaire: 'Jean' });
 
     await depot.enregistrerRapport(r, [{ id: 'r1-p1', quand, type: 'point' }]);
     await depot.supprimerRapport('r1');
@@ -129,7 +132,7 @@ describe.each([
     await depot.enregistrerMethode(methode);
     await depot.enregistrerPlaquette(plaquette);
     await depot.enregistrerPrise({ plaquetteId: 'p1', jour: 1, prisLe: '2026-12-01T20:00' });
-    await depot.enregistrerRapport({ id: 'r1', date: '2026-12-01', heure: '22:00', raison: null, priseUrgence: null }, []);
+    await depot.enregistrerRapport({ id: 'r1', date: '2026-12-01', heure: '22:00', raison: null, priseUrgence: null, protege: false, partenaire: null }, []);
 
     const e = await depot.exporter();
     expect(e).toMatchObject({ format: 'bomwasi-export', version: 1, cyclesExclus: ['2026-09-01'] });

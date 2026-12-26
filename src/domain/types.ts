@@ -103,4 +103,8 @@ export interface Rapport {
   raison: RaisonRapport | null;
   /** Instant ISO où la prise d'une contraception d'urgence a été notée (arrête les rappels), sinon null. */
   priseUrgence: string | null;
+  /** Rapport protégé : gardé dans l'historique, sans parcours d'urgence ni rappel (D65). */
+  protege: boolean;
+  /** Nom ou surnom du partenaire, facultatif (D65). */
+  partenaire: string | null;
 }

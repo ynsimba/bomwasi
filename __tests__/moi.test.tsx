@@ -202,7 +202,7 @@ describe('Mes données', () => {
     await useSession.getState().ecrire(async (d) => {
       await d.enregistrerJour({ date: '2026-12-10', flux: 'moyen', douleur: 1, humeur: null, symptomes: ['crampes'], note: 'x' });
       await d.enregistrerMethode({ id: 'm', type: 'injection', sousType: null, debut: '2026-12-01', fin: null, dureeMois: 3 });
-      await d.enregistrerRapport({ id: 'r', date: '2026-12-12', heure: '10:00', raison: null, priseUrgence: null }, [
+      await d.enregistrerRapport({ id: 'r', date: '2026-12-12', heure: '10:00', raison: null, priseUrgence: null, protege: false, partenaire: null }, [
         { id: 'p', quand: new Date('2027-01-02T09:00:00'), type: 'test' },
       ]);
       await d.modifierReglages({ masquerNom: true });

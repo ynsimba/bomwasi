@@ -71,6 +71,14 @@ export const migrations: readonly Migration[] = [
     nom: 'prise_contraception_urgence',
     instructions: ['ALTER TABLE rapports ADD COLUMN prise_urgence TEXT'],
   },
+  {
+    version: 3,
+    nom: 'historique_rapports',
+    instructions: [
+      'ALTER TABLE rapports ADD COLUMN protege INTEGER NOT NULL DEFAULT 0',
+      'ALTER TABLE rapports ADD COLUMN partenaire TEXT',
+    ],
+  },
 ];
 
 export class ErreurVersionBase extends Error {

@@ -1,27 +1,23 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { randomUUID } from 'expo-crypto';
 import { useTranslation } from 'react-i18next';
 
-import { ajouterJours, type DateCivile } from '@/domain/dates';
+import { ajouterJours, estDateCivile, type DateCivile } from '@/domain/dates';
+import { heureArrondie, LONGUEUR_MAX_PARTENAIRE, nettoyerPartenaire } from '@/domain/rapports';
 import { raisonsRapport, type RaisonRapport, type Rapport } from '@/domain/types';
-import { etatUrgence, heuresEcoulees, rappelsUrgence } from '@/domain/urgence';
+import { estHeure, etatUrgence, heuresEcoulees, rappelsPonctuelsRapport } from '@/domain/urgence';
 import { demanderPermission } from '@/features/contraception/notifications';
 import { useSession } from '@/features/session/session';
-import { Bandeau, Bouton, CarteListe, ChoixHeure, Ecran, iconesMetier, LigneListe, SelecteurDate, Puce, Texte } from '@/ui';
+import { Bandeau, Bouton, CarteListe, Champ, ChoixHeure, Ecran, iconesMetier, LigneListe, SelecteurDate, Puce, Texte } from '@/ui';
 
 /** Au-delà, le parcours oriente de toute façon vers un soignant. */
 const JOURS_MAX_SAISIE = 60;
 
-const deux = (n: number) => String(n).padStart(2, '0');
-
-function heureActuelle(maintenant: Date): string {
-  return `${deux(maintenant.getHours())}:${deux(Math.floor(maintenant.getMinutes() / 5) * 5)}`;
-}
-
 /**
- * Rapport non protégé : date, heure et raison facultative. Aucun récit demandé.
+ * Rapport non protégé : date, heure, partenaire et raison facultatifs. Aucun récit demandé.
+ * Venant de « Noter un rapport », la date, l'heure et le partenaire sont préremplis (D65).
  * L'état est recalculé à chaque ouverture de l'écran suivant.
  */
 export default function UrgenceSaisie() {
@@ -29,24 +25,33 @@ export default function UrgenceSaisie() {
   const router = useRouter();
   const jour = useSession((s) => s.jour);
   const ecrire = useSession((s) => s.ecrire);
-  const [date, setDate] = useState<DateCivile>(jour);
-  const [heure, setHeure] = useState(() => heureActuelle(new Date()));
+  const params = useLocalSearchParams<{ date?: string; heure?: string; partenaire?: string }>();
+  const min = ajouterJours(jour, -JOURS_MAX_SAISIE);
+  const [date, setDate] = useState<DateCivile>(() =>
+    params.date && estDateCivile(params.date) && params.date >= min && params.date <= jour ? params.date : jour,
+  );
+  const [heure, setHeure] = useState(() => (params.heure && estHeure(params.heure) ? params.heure : heureArrondie(new Date())));
+  const [partenaire, setPartenaire] = useState(() => nettoyerPartenaire(params.partenaire) ?? '');
   const [raison, setRaison] = useState<RaisonRapport | null>(null);
   const [erreur, setErreur] = useState<'futur' | 'enregistrement' | null>(null);
 
   const continuer = async () => {
     const maintenant = new Date();
-    const rapport: Rapport = { id: randomUUID(), date, heure, raison, priseUrgence: null };
+    const rapport: Rapport = {
+      id: randomUUID(),
+      date,
+      heure,
+      raison,
+      priseUrgence: null,
+      protege: false,
+      partenaire: nettoyerPartenaire(partenaire),
+    };
     if (etatUrgence(heuresEcoulees(rapport, maintenant)) === 'invalide') {
       setErreur('futur');
       return;
     }
     setErreur(null);
-    const ponctuels = rappelsUrgence(rapport, maintenant).map((r, i) => ({
-      id: `urgence-${rapport.id}-${i}`,
-      quand: r.quand,
-      type: r.type,
-    }));
+    const ponctuels = rappelsPonctuelsRapport(rapport, maintenant);
     try {
       await ecrire((d) => d.enregistrerRapport(rapport, ponctuels));
       // Les rappels viennent d'être programmés : l'autorisation est demandée maintenant (SPEC §9), jamais avant.
@@ -72,13 +77,29 @@ export default function UrgenceSaisie() {
             testID="urgence-date"
             valeur={date}
             onChange={setDate}
-            min={ajouterJours(jour, -JOURS_MAX_SAISIE)}
+            min={min}
             max={jour}
             aujourdhui={jour}
           />
         </View>
 
         <ChoixHeure testID="urgence-heure" libelle={t('urgence.heure')} valeur={heure} onChange={setHeure} />
+
+        <View className="px-ecran">
+          <Champ
+            testID="urgence-partenaire"
+            libelle={t('rapport.partenaire')}
+            aide={t('rapport.partenaireAide')}
+            value={partenaire}
+            onChangeText={setPartenaire}
+            maxLength={LONGUEUR_MAX_PARTENAIRE}
+            autoCapitalize="words"
+            autoCorrect={false}
+            autoComplete="off"
+            importantForAutofill="no"
+            returnKeyType="done"
+          />
+        </View>
 
         <View className="gap-3 px-ecran">
           <View className="gap-1">

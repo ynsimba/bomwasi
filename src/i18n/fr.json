@@ -249,6 +249,7 @@
     "videDetail": "Note le premier jour de tes prochaines règles pour voir ton cycle se dessiner.",
     "attendues": "Règles attendues entre le {{debut}} et le {{fin}}",
     "enCours": "Règles en cours",
+    "suivantes": "Règles suivantes attendues entre le {{debut}} et le {{fin}}",
     "retard_one": "Tes règles ont {{count}} jour de retard sur la fourchette prévue.",
     "retard_other": "Tes règles ont {{count}} jours de retard sur la fourchette prévue.",
     "fiabiliteFaible": "Estimation peu sûre : il faut encore quelques cycles notés.",

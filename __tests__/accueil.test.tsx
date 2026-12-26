@@ -58,6 +58,14 @@ describe('géométrie de l’anneau', () => {
     expect(segmentsAnneau(p7).fertilite!.debut).toBe(8);
   });
 
+  it('règles estimées en fin de tour, même pendant les règles en cours, sans chevauchement (D88)', () => {
+    // 20 décembre + 28 jours ± 7 : règles estimées dès le 10 janvier (jour 22) ; la fertilité estimée, plus longue, s'arrête au jour 21.
+    const p = predire({ jours: regles(['2026-12-20']), aujourdhui: '2026-12-21' })!;
+    const s = segmentsAnneau(p);
+    expect(s.reglesEstimees).toEqual({ debut: 22, fin: 28 });
+    expect(s.fertilite).toEqual({ debut: 6, fin: 21 });
+  });
+
   it('méthode hormonale : aucune fertilité ; retard : le tour s’allonge', () => {
     const h = predire({ jours: historique, hormonale: true, aujourdhui: '2026-12-10' })!;
     expect(segmentsAnneau(h).fertilite).toBeNull();
@@ -186,7 +194,10 @@ describe('composant AnneauCycle', () => {
 
     await rendre(<AnneauCycle prediction={predire({ jours: historique, aujourdhui: '2026-11-25' })} jour="2026-11-25" hormonale={false} />);
     expect(screen.getByText('Règles en cours depuis')).toBeTruthy();
-    expect(screen.queryByTestId('anneau-estimees')).toBeNull();
+    expect(screen.getByTestId('anneau-estimees')).toBeTruthy();
+    expect(screen.getByTestId('anneau').props.accessibilityLabel).toBe(
+      'Jour 2. Règles en cours. Règles suivantes attendues entre le 18 décembre et le 26 décembre. Estimation moyenne, d’après 3 cycles.',
+    );
   });
 });
 

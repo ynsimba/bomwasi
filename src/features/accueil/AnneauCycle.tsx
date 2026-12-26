@@ -19,7 +19,7 @@ import { useTranslation } from 'react-i18next';
 import type { Prediction } from '@/domain/cycle';
 import type { DateCivile } from '@/domain/dates';
 import { resumeFleuve } from '@/features/fleuve/resume';
-import { Apparition, ombres, Texte, useCouleurs } from '@/ui';
+import { Apparition, libelleJourMois, ombres, Texte, useCouleurs } from '@/ui';
 
 import { anglesPlage, angleDuJour, centreAnneau, cheminArc, pointSurCercle, segmentsAnneau, type PlageJours } from './anneau';
 
@@ -242,8 +242,16 @@ export function AnneauCycle({ prediction, jour, hormonale, passage = 0, actif = 
   const rayon = centre - EPAISSEUR_PISTE / 2 - 4;
 
   const resume = resumeFleuve(t, prediction, hormonale);
-  const libelle = [resume.titre, resume.detail, resume.fiabilite].filter(Boolean).join('. ');
   const segments = prediction ? segmentsAnneau(prediction) : null;
+  // Pendant les règles, l'arc des règles suivantes est aussi dit au lecteur d'écran (D88).
+  const suivantes =
+    prediction?.reglesEnCours && segments?.reglesEstimees
+      ? t('fleuve.suivantes', {
+          debut: libelleJourMois(t, prediction.prochainesRegles.debut),
+          fin: libelleJourMois(t, prediction.prochainesRegles.fin),
+        })
+      : null;
+  const libelle = [resume.titre, resume.detail, suivantes, resume.fiabilite].filter(Boolean).join('. ');
   const vide = segments === null;
   const cleCentre = `${passage}-${JSON.stringify(centreAnneau(prediction, jour))}`;
 

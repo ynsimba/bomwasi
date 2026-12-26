@@ -249,6 +249,7 @@
     "videDetail": "Koma mokolo ya liboso ya sánzá na yo oyo ekoya mpo omona cycle na yo.",
     "attendues": "Sánzá ekoki koya kati na {{debut}} mpe {{fin}}",
     "enCours": "Sánzá ezali kotambola",
+    "suivantes": "Sánzá oyo ekolanda ekoki koya kati na {{debut}} mpe {{fin}}",
     "retard_one": "Sánzá na yo eleki mokolo {{count}} likolo ya ntango oyo ezalaki kozelama.",
     "retard_other": "Sánzá na yo eleki mikolo {{count}} likolo ya ntango oyo ezalaki kozelama.",
     "fiabiliteFaible": "Bosakoli ezali naino ya solo te : esengeli kokoma ba cycle mosusu.",

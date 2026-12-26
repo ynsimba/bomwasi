@@ -249,6 +249,7 @@
     "videDetail": "Note the first day of your next period to see your cycle take shape.",
     "attendues": "Period expected between {{debut}} and {{fin}}",
     "enCours": "Period in progress",
+    "suivantes": "Next period expected between {{debut}} and {{fin}}",
     "retard_one": "Your period is {{count}} day late compared with the predicted range.",
     "retard_other": "Your period is {{count}} days late compared with the predicted range.",
     "fiabiliteFaible": "Uncertain estimate: a few more cycles need to be noted.",

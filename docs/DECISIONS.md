@@ -447,3 +447,8 @@ L'état de chaque point de la section 12 est tenu dans `docs/TERMINE.md`.
 ### D87. Pastille « Estimation » au centre de l'anneau
 - **Demande** : remplacer « Estimation peu sûre » par « Estimation » dans la pastille au centre de l'anneau (« Estimate » en anglais, « Ekeke » en lingala, brouillon). « Estimation moyenne » et « Estimation fiable » ne changent pas.
 - Le niveau de confiance reste donné (SPEC §2.5) : le lecteur d'écran lit toujours « Estimation peu sûre : il faut encore quelques cycles notés. » sur l'anneau, et la carte des prochaines règles du calendrier l'écrit en toutes lettres. À l'écran d'accueil, une estimation sans qualificatif est la moins sûre des trois.
+
+### D88. Règles estimées sur l'anneau, même pendant les règles
+- **Demande** : afficher les règles estimées sur l'anneau. L'arc rose pâle des règles suivantes (fourchette, en fin de tour) était masqué pendant les règles en cours ; il est désormais toujours affiché, sauf après la fin de la fourchette (retard), où il n'a plus de sens.
+- **Sans chevauchement** : les règles notées passent avant les règles estimées, qui passent avant la période fertile estimée (même ordre que le calendrier et la bande de la semaine). L'arc des règles estimées commence après celui des règles ; l'arc de la période fertile s'arrête la veille des règles estimées.
+- **Lecteur d'écran** : pendant les règles, l'anneau ajoute « Règles suivantes attendues entre le … et le … » (`fleuve.suivantes`), pour que l'arc ne repose pas sur la couleur seule. Lingala en brouillon.

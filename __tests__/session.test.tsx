@@ -223,6 +223,7 @@ describe('écran de verrouillage', () => {
   it('se connecter : salue le compte par son prénom, sinon sans prénom', async () => {
     await preparer();
     await rendre(<Verrou />);
+    expect(screen.getByLabelText('Bomwasi')).toBeTruthy();
     expect(screen.getByText('Se connecter')).toBeTruthy();
     expect(screen.getByText('Bon retour')).toBeTruthy();
   });

@@ -96,6 +96,8 @@ describe('aiguillage (D74)', () => {
 describe('présentation', () => {
   it('quatre diapositives : Suivant avance, la dernière mène au compte', async () => {
     await rendre(<Presentation />);
+    // Le logo sert de titre à la première diapositive (D80).
+    expect(screen.getByRole('header', { name: 'Bomwasi' })).toBeTruthy();
     expect(screen.getByTestId('pagination').props.accessibilityLabel).toBe('Écran 1 sur 4');
     expect(screen.getByText('Ton cycle, en fourchettes', { includeHiddenElements: true })).toBeTruthy();
     for (const n of [2, 3, 4]) {

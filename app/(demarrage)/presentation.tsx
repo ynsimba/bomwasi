@@ -18,7 +18,6 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-import { Embleme } from '@/features/accueil/Embleme';
 import { useBrouillonDemarrage } from '@/features/session/demarrage';
 import { useSession } from '@/features/session/session';
 import {
@@ -30,6 +29,7 @@ import {
   Icone,
   iconesInterface,
   iconesMetier,
+  Logo,
   ombres,
   Texte,
   usePreferences,
@@ -112,7 +112,8 @@ interface PropsDiapo {
   largeur: number;
   active: boolean;
   visuel: ReactNode;
-  titre: string;
+  /** Absent quand le visuel sert de titre (le logo de la première diapositive). */
+  titre?: string;
   texte: string;
   children?: ReactNode;
 }
@@ -156,9 +157,11 @@ function Diapo({ index, defilement, largeur, active, visuel, titre, texte, child
         <Animated.View style={styleVisuel}>{visuel}</Animated.View>
         <Animated.View style={styleTexte}>
           <View className="gap-3">
-            <Texte variante="titre-1" accessibilityRole="header">
-              {titre}
-            </Texte>
+            {titre ? (
+              <Texte variante="titre-1" accessibilityRole="header">
+                {titre}
+              </Texte>
+            ) : null}
             <Texte variante="corps" ton="encre-douce">
               {texte}
             </Texte>
@@ -248,11 +251,10 @@ export default function Presentation() {
   const diapos = [
     {
       visuel: (
-        <View className="py-2">
-          <Embleme />
+        <View className="items-center py-10">
+          <Logo largeur={240} titre />
         </View>
       ),
-      titre: t('app.nom'),
       texte: t('demarrage.presentation.promesse'),
       contenu: (
         <View className="-mx-ecran gap-3 pt-2">

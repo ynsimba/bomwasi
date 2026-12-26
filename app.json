@@ -18,7 +18,7 @@
       "package": "cd.bomwasi.app",
       "allowBackup": false,
       "adaptiveIcon": {
-        "backgroundColor": "#1F4B6E",
+        "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -64,12 +64,12 @@
         "expo-splash-screen",
         {
           "image": "./assets/splash-icon.png",
-          "imageWidth": 160,
+          "imageWidth": 240,
           "resizeMode": "contain",
-          "backgroundColor": "#FBF6EE",
+          "backgroundColor": "#FFFFFF",
           "dark": {
             "image": "./assets/splash-icon-dark.png",
-            "backgroundColor": "#14202B"
+            "backgroundColor": "#14141E"
           }
         }
       ],

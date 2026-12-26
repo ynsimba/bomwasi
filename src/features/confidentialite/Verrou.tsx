@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { useSession } from '@/features/session/session';
-import { Bouton, ClavierPin, Icone, iconesMetier, Texte } from '@/ui';
+import { Bouton, ClavierPin, Logo, Texte } from '@/ui';
 
 import { authentifier, estVisage } from './biometrie';
 import { FeuilleEffacement } from './FeuilleEffacement';
@@ -110,9 +110,7 @@ export function Verrou() {
     <View style={StyleSheet.absoluteFill} className="bg-fond" testID="verrou" accessibilityViewIsModal>
       <SafeAreaView edges={['top', 'bottom']} className="flex-1 justify-center gap-6 px-ecran">
         <View className="items-center gap-3">
-          <View className="h-14 w-14 items-center justify-center rounded-full bg-lilas">
-            <Icone icone={iconesMetier.verrou} taille={24} ton="indigo" />
-          </View>
+          <Logo largeur={160} />
           <View className="items-center gap-1">
             <Texte variante="petit" ton="encre-douce">
               {t('verrou.seConnecter')}

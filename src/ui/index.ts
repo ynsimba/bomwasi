@@ -32,3 +32,4 @@ export { BoutonIcone } from './BoutonIcone';
 export { ChoixSegmente, type OptionSegment } from './ChoixSegmente';
 export { CarteReglage, EnteteReglage } from './CarteReglage';
 export { ChoixLangue } from './ChoixLangue';
+export { Logo } from './Logo';

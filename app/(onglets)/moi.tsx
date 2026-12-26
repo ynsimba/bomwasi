@@ -3,7 +3,8 @@ import { useRouter, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { useSession } from '@/features/session/session';
-import { CarteListe, Ecran, iconesInterface, iconesMetier, LigneListe, type LucideIcon, Texte } from '@/ui';
+import { CarteReglage, Ecran, iconesInterface, iconesMetier, LigneListe, type LucideIcon } from '@/ui';
+import type { NomJeton } from '@/ui/jetons';
 
 interface Entree {
   testID: string;
@@ -18,9 +19,12 @@ export default function OngletMoi() {
   const router = useRouter();
   const pinActif = useSession((s) => s.pinActif);
 
-  const sections: { titre: string; entrees: Entree[] }[] = [
+  const sections: { titre: string; icone: LucideIcon; fond: string; ton: NomJeton; entrees: Entree[] }[] = [
     {
       titre: t('moi.reglages'),
+      icone: iconesInterface.reglages,
+      fond: 'bg-lilas',
+      ton: 'indigo',
       entrees: [
         { testID: 'moi-profil', icone: iconesMetier.moi, titre: t('profil.titre'), sousTitre: t('moi.profilAide'), route: '/profil' },
         {
@@ -35,6 +39,9 @@ export default function OngletMoi() {
     },
     {
       titre: t('moi.informations'),
+      icone: iconesInterface.informations,
+      fond: 'bg-peche',
+      ton: 'terre',
       entrees: [
         {
           testID: 'moi-comprendre',
@@ -57,27 +64,26 @@ export default function OngletMoi() {
 
   return (
     <Ecran testID="ecran-moi" bords={['top']} titre={t('onglets.moi')}>
-      <View className="gap-8 pt-2">
-        {sections.map((s) => (
-          <View key={s.titre} className="gap-2">
-            <View className="px-ecran">
-              <Texte variante="titre-3">{s.titre}</Texte>
-            </View>
-            <CarteListe>
-              {s.entrees.map((e) => (
-                <LigneListe
-                  key={e.testID}
-                  testID={e.testID}
-                  icone={e.icone}
-                  titre={e.titre}
-                  sousTitre={e.sousTitre}
-                  onPress={() => router.push(e.route)}
-                />
-              ))}
-            </CarteListe>
-          </View>
-        ))}
-      </View>
+      <View className="h-2" />
+      {sections.map((s) => (
+        <CarteReglage
+          key={s.titre}
+          icone={s.icone}
+          fond={s.fond}
+          ton={s.ton}
+          titre={s.titre}
+          lignes={s.entrees.map((e) => (
+            <LigneListe
+              key={e.testID}
+              testID={e.testID}
+              icone={e.icone}
+              titre={e.titre}
+              sousTitre={e.sousTitre}
+              onPress={() => router.push(e.route)}
+            />
+          ))}
+        />
+      ))}
     </Ecran>
   );
 }

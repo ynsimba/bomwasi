@@ -23,6 +23,7 @@ import {
   HeartHandshake,
   Info,
   Languages,
+  Library,
   Lock,
   Minus,
   Moon,
@@ -30,6 +31,7 @@ import {
   Pill,
   Plus,
   Search,
+  SlidersHorizontal,
   Smartphone,
   Sun,
   SunMoon,
@@ -89,4 +91,6 @@ export const iconesInterface = {
   themeClair: Sun,
   themeSombre: Moon,
   tailleTexte: ALargeSmall,
+  reglages: SlidersHorizontal,
+  informations: Library,
 } as const satisfies Record<string, LucideIcon>;

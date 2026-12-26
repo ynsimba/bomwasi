@@ -9,6 +9,7 @@ import Animated, {
   useReducedMotion,
   useSharedValue,
   withTiming,
+  ZoomIn,
 } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 
@@ -32,6 +33,46 @@ export interface PropsListeDeroulante {
   /** Choix multiple : la liste reste ouverte et chaque option se coche. */
   multiple?: boolean;
   testID?: string;
+}
+
+/**
+ * Option de la liste, avec les états communs (D50, D53) : voile, appui,
+ * focus clavier ; au survol, la puce (rond ou case) grossit un peu ; la coche
+ * surgit quand l'option est choisie.
+ */
+function LigneOption({ option, choisie, multiple, onPress }: { option: OptionListe; choisie: boolean; multiple: boolean; onPress: () => void }) {
+  const etats = useEtats({ echelle: 0.985 });
+  return (
+    <Animated.View style={etats.style}>
+      <Pressable
+        testID={option.testID}
+        accessibilityRole={multiple ? 'checkbox' : 'radio'}
+        accessibilityLabel={option.libelle}
+        accessibilityState={{ checked: choisie }}
+        onPress={onPress}
+        {...etats.gestes}
+        className="min-h-12 flex-row items-center gap-3 px-5 py-3"
+      >
+        <CoucheEtats etats={etats} rayon={0} />
+        <View className="flex-1">
+          <Texte variante={choisie ? 'corps-fort' : 'corps'}>{option.libelle}</Texte>
+        </View>
+        <Decalage etats={etats} echelle={1.12}>
+          <View
+            className={`h-7 w-7 items-center justify-center ${multiple ? 'rounded-lg' : 'rounded-full'} ${
+              choisie ? 'bg-indigo' : 'border-2 border-encre/30'
+            }`}
+          >
+            {choisie ? (
+              <Animated.View entering={ZoomIn.springify().damping(12).reduceMotion(ReduceMotion.System)}>
+                <Icone icone={iconesInterface.valide} taille={22} ton="sur-indigo" />
+              </Animated.View>
+            ) : null}
+          </View>
+        </Decalage>
+      </Pressable>
+    </Animated.View>
+  );
 }
 
 /**
@@ -96,28 +137,15 @@ export function ListeDeroulante({ libelle, options, selection, onChoisir, multip
             return (
               <Fragment key={o.valeur}>
                 {i > 0 ? <View className="mx-5 h-px bg-encre/10" /> : null}
-                <Pressable
-                  testID={o.testID}
-                  accessibilityRole={multiple ? 'checkbox' : 'radio'}
-                  accessibilityLabel={o.libelle}
-                  accessibilityState={{ checked: choisie }}
+                <LigneOption
+                  option={o}
+                  choisie={choisie}
+                  multiple={multiple}
                   onPress={() => {
                     onChoisir(o.valeur);
                     if (!multiple) setOuverte(false);
                   }}
-                  className="min-h-12 flex-row items-center gap-3 px-5 py-3 active:bg-encre/5"
-                >
-                  <View className="flex-1">
-                    <Texte variante={choisie ? 'corps-fort' : 'corps'}>{o.libelle}</Texte>
-                  </View>
-                  <View
-                    className={`h-7 w-7 items-center justify-center ${multiple ? 'rounded-lg' : 'rounded-full'} ${
-                      choisie ? 'bg-indigo' : 'border-2 border-encre/30'
-                    }`}
-                  >
-                    {choisie ? <Icone icone={iconesInterface.valide} taille={22} ton="sur-indigo" /> : null}
-                  </View>
-                </Pressable>
+                />
               </Fragment>
             );
           })}

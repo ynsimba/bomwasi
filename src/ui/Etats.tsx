@@ -115,12 +115,25 @@ export function CoucheEtats({ etats, rayon, sombre = false }: PropsCoucheEtats) 
   );
 }
 
-/** Élément qui se déplace au survol (flèche, chevron, pastille d'icône). */
-export function Decalage({ etats, x = 0, y = 0, children }: { etats: Etats; x?: number; y?: number; children: ReactNode }) {
+export interface PropsDecalage {
+  etats: Etats;
+  x?: number;
+  y?: number;
+  /** Échelle atteinte au survol (puce qui grossit). */
+  echelle?: number;
+  children: ReactNode;
+}
+
+/** Élément qui réagit au survol : se déplace (flèche, chevron, pastille d'icône) ou grossit (puce). */
+export function Decalage({ etats, x = 0, y = 0, echelle = 1, children }: PropsDecalage) {
   const reduit = useReducedMotion();
   const { survol } = etats;
   const style = useAnimatedStyle(() => ({
-    transform: [{ translateX: reduit ? 0 : x * survol.get() }, { translateY: reduit ? 0 : y * survol.get() }],
+    transform: [
+      { translateX: reduit ? 0 : x * survol.get() },
+      { translateY: reduit ? 0 : y * survol.get() },
+      { scale: reduit ? 1 : 1 + (echelle - 1) * survol.get() },
+    ],
   }));
   return <Animated.View style={style}>{children}</Animated.View>;
 }

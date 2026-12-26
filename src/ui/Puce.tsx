@@ -1,5 +1,5 @@
 import { Pressable } from 'react-native';
-import Animated from 'react-native-reanimated';
+import Animated, { ReduceMotion, ZoomIn } from 'react-native-reanimated';
 
 import { Icone } from './Icone';
 import { iconesInterface } from './icons';
@@ -20,7 +20,7 @@ export interface PropsPuce {
  * coche visible, et annoncé au lecteur d'écran.
  */
 export function Puce({ libelle, selectionnee, onPress, mode = 'case', testID }: PropsPuce) {
-  const etats = useEtats({ echelle: 0.95 });
+  const etats = useEtats({ echelle: 0.95, montee: 1 });
   return (
     <Animated.View style={etats.style}>
     <Pressable
@@ -35,7 +35,11 @@ export function Puce({ libelle, selectionnee, onPress, mode = 'case', testID }: 
       }`}
     >
       <CoucheEtats etats={etats} rayon={999} sombre={selectionnee} />
-      {selectionnee ? <Icone icone={iconesInterface.valide} taille={22} ton="sur-indigo" /> : null}
+      {selectionnee ? (
+        <Animated.View entering={ZoomIn.springify().damping(12).reduceMotion(ReduceMotion.System)}>
+          <Icone icone={iconesInterface.valide} taille={22} ton="sur-indigo" />
+        </Animated.View>
+      ) : null}
       <Texte variante="etiquette" ton={selectionnee ? 'sur-indigo' : 'encre'}>
         {libelle}
       </Texte>

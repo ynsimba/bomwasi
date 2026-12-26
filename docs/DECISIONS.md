@@ -189,3 +189,6 @@ La cloche des rappels devient un composant (`src/ui/Cloche.tsx`), dans la ligne 
 
 ### D52. Flèches du calendrier avec les états communs
 Les flèches de mois du calendrier et du sélecteur de date passent par un bouton rond commun, `BoutonIcone` (48 dp, une icône, libellé pour le lecteur d'écran), qui porte les états de D50 : voile, appui qui rétrécit, focus clavier, et au survol la flèche glisse de 3 dp vers le mois où elle mène. Une flèche désactivée reste à 30 % d'opacité, sans état. Le bouton du mois (« Novembre ⌄ ») reçoit les mêmes états, son chevron descend au survol.
+
+### D53. Puces du formulaire avec les états communs
+Les options des listes déroulantes de la feuille « Noter » (et de toute `ListeDeroulante`) reçoivent les états de D50 : voile, appui, focus clavier ; au survol, la puce de fin (rond pour un choix unique, case pour un choix multiple) grossit légèrement (`Decalage` accepte désormais une échelle) ; la coche surgit avec un léger ressort quand l'option est choisie. Les puces `Puce` gagnent la même coche animée et montent de 1 dp au survol. Mouvement réduit : ni grossissement, ni montée, ni ressort ; voile, anneau et coche restent.

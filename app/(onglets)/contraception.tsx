@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { randomUUID } from 'expo-crypto';
 import { useTranslation } from 'react-i18next';
 
-import { ajouterJours, type DateCivile } from '@/domain/dates';
+import { ajouterJours, depuisDateLocale, type DateCivile } from '@/domain/dates';
 import { libelleHeure } from '@/domain/rappels';
 import {
   alerteRenouvellement,
@@ -17,9 +17,27 @@ import {
 } from '@/domain/pilule';
 import { formatsPlaquette, methodesAEcheance, type FormatPlaquette, type Methode, type Plaquette } from '@/domain/types';
 import { GrillePlaquette } from '@/features/contraception/GrillePlaquette';
+import { planSession } from '@/features/session/rappels-session';
 import { methodeCourante, plaquetteEnCours } from '@/features/session/selecteurs';
 import { useSession } from '@/features/session/session';
-import { Bandeau, Bouton, CarteListe, CarteVedette, Ecran, Feuille, iconesInterface, iconesMetier, libelleDateLong, libelleJourMois, LigneListe, Puce, SelecteurDate, Texte } from '@/ui';
+import {
+  Bandeau,
+  Bouton,
+  CarteListe,
+  CarteVedette,
+  Cloche,
+  Ecran,
+  Feuille,
+  iconesInterface,
+  iconesMetier,
+  libelleDateLong,
+  libelleJourMois,
+  libelleJourSemaine,
+  LigneListe,
+  Puce,
+  SelecteurDate,
+  Texte,
+} from '@/ui';
 
 /** Échéance proche : bandeau d'information à partir de 14 jours avant. */
 const JOURS_ECHEANCE_PROCHE = 14;
@@ -240,7 +258,16 @@ export default function OngletContraception() {
   const jour = useSession((s) => s.jour);
   const methodes = useSession((s) => s.methodes);
   const rapports = useSession((s) => s.rapports);
+  const session = useSession();
   const courante = methodeCourante(methodes, jour);
+  // Prochain rappel : la ligne « Mes rappels » le dit et sa cloche sonne.
+  const prochain = useMemo(() => planSession(session, jour, new Date())[0] ?? null, [session, jour]);
+  const resumeRappels = prochain
+    ? `${t('accueil.prochainRappel')} : ${t('accueil.rappelLe', {
+        date: libelleJourSemaine(t, depuisDateLocale(prochain.quand)),
+        heure: `${String(prochain.quand.getHours()).padStart(2, '0')}:${String(prochain.quand.getMinutes()).padStart(2, '0')}`,
+      })}`
+    : t('accueil.aucunRappel');
   const historique = methodes
     .filter((m) => m !== courante && m.fin !== null && m.fin >= m.debut && m.fin < jour)
     .reverse();
@@ -303,9 +330,9 @@ export default function OngletContraception() {
           <CarteListe>
             <LigneListe
               testID="lien-rappels"
-              icone={iconesMetier.rappel}
+              visuel={(etats) => <Cloche active={prochain !== null} etats={etats} />}
               titre={t('contraception.rappels')}
-              sousTitre={t('contraception.rappelsAide')}
+              sousTitre={resumeRappels}
               onPress={() => router.push('/rappels')}
             />
           </CarteListe>

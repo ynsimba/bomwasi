@@ -431,7 +431,6 @@
     "rapportDu": "Rapport du {{date}} à {{heure}}",
     "rappelsTitre": "Rappels",
     "rappels": "Mes rappels",
-    "rappelsAide": "Heure, relances, renouvellement, texte affiché",
     "historique": "Méthodes précédentes",
     "periode": "Du {{debut}} au {{fin}}"
   },

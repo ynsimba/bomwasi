@@ -101,6 +101,10 @@ describe('onglet Contraception', () => {
     expect(mockRouteur.push).toHaveBeenCalledWith('/urgence');
     await fireEvent.press(screen.getByTestId('changer-methode'));
     expect(mockRouteur.push).toHaveBeenCalledWith('/methode');
+    // Sans rappel programmé : la ligne le dit, la cloche n'a pas de point.
+    expect(screen.getByTestId('lien-rappels').props.accessibilityLabel).toBe('Mes rappels, Aucun rappel programmé');
+    expect(screen.getByTestId('cloche')).toBeTruthy();
+    expect(screen.queryByTestId('cloche-active')).toBeNull();
   });
 
   it('pilule combinée : commencer une plaquette, confirmer une prise puis l’annuler', async () => {

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 
 import {
@@ -13,6 +14,7 @@ import {
   type MoisCivil,
 } from '@/domain/dates';
 
+import { CoucheEtats, Decalage, useEtats } from './Etats';
 import { libelleDateLong, libelleMois } from './formatDate';
 import { Icone } from './Icone';
 import { iconesInterface } from './icons';
@@ -33,6 +35,47 @@ export interface PropsSelecteurDate {
  * (marges internes de 12 dp, DECISIONS D8). Le jour choisi est plein, le jour
  * courant cerclé : la forme distingue les états, pas seulement la couleur.
  */
+interface PropsCaseDate {
+  date: DateCivile;
+  libelle: string;
+  choisi: boolean;
+  estAujourdhui: boolean;
+  possible: boolean;
+  onChange: (date: DateCivile) => void;
+}
+
+/** Case du sélecteur, avec les états communs (D50, D51). */
+function CaseDate({ date, libelle, choisi, estAujourdhui, possible, onChange }: PropsCaseDate) {
+  const etats = useEtats({ echelle: 0.9 });
+  return (
+    <Animated.View style={[{ flex: 1 }, etats.style]}>
+      <Pressable
+        testID={`jour-${date}`}
+        accessibilityRole="button"
+        accessibilityLabel={libelle}
+        accessibilityState={{ selected: choisi, disabled: !possible }}
+        disabled={!possible}
+        onPress={() => onChange(date)}
+        {...etats.gestes}
+        className="min-h-12 items-center justify-center"
+      >
+        <Decalage etats={etats} y={-2}>
+          <View
+            className={`h-11 w-11 items-center justify-center rounded-full ${
+              choisi ? 'bg-indigo' : estAujourdhui ? 'border-2 border-pervenche bg-fond' : possible ? 'bg-fond' : ''
+            } ${possible ? '' : 'opacity-40'}`}
+          >
+            <CoucheEtats etats={etats} rayon={22} sombre={choisi} />
+            <Texte variante={choisi || estAujourdhui ? 'corps-fort' : 'corps'} ton={choisi ? 'sur-indigo' : 'encre'} maxFontSizeMultiplier={1.5}>
+              {Number(date.slice(8, 10))}
+            </Texte>
+          </View>
+        </Decalage>
+      </Pressable>
+    </Animated.View>
+  );
+}
+
 export function SelecteurDate({
   valeur,
   onChange,
@@ -110,36 +153,15 @@ export function SelecteurDate({
               .filter(Boolean)
               .join(', ');
             return (
-              <Pressable
+              <CaseDate
                 key={j}
-                testID={`jour-${d}`}
-                accessibilityRole="button"
-                accessibilityLabel={libelle}
-                accessibilityState={{ selected: choisi, disabled: !possible }}
-                disabled={!possible}
-                onPress={() => onChange(d)}
-                className="min-h-12 flex-1 items-center justify-center"
-              >
-                <View
-                  className={`h-11 w-11 items-center justify-center rounded-full ${
-                    choisi
-                      ? 'bg-indigo'
-                      : estAujourdhui
-                        ? 'border-2 border-pervenche bg-fond'
-                        : possible
-                          ? 'bg-fond'
-                          : ''
-                  } ${possible ? '' : 'opacity-40'}`}
-                >
-                  <Texte
-                    variante={choisi || estAujourdhui ? 'corps-fort' : 'corps'}
-                    ton={choisi ? 'sur-indigo' : 'encre'}
-                    maxFontSizeMultiplier={1.5}
-                  >
-                    {Number(d.slice(8, 10))}
-                  </Texte>
-                </View>
-              </Pressable>
+                date={d}
+                libelle={libelle}
+                choisi={choisi}
+                estAujourdhui={estAujourdhui}
+                possible={possible}
+                onChange={onChange}
+              />
             );
           })}
         </View>

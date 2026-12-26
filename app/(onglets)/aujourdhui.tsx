@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
@@ -13,7 +14,7 @@ import { FeuilleNoter } from '@/features/journal/FeuilleNoter';
 import { planSession } from '@/features/session/rappels-session';
 import { estHormonale, methodeCourante, predictionDe } from '@/features/session/selecteurs';
 import { useSession } from '@/features/session/session';
-import { Bandeau, Bouton, CarteAction, Ecran, Icone, iconesInterface, iconesMetier, libelleJourSemaine, Texte } from '@/ui';
+import { Bandeau, Bouton, CarteAction, Cloche, CoucheEtats, Ecran, Icone, iconesInterface, iconesMetier, libelleJourSemaine, Texte, useEtats } from '@/ui';
 
 export default function Aujourdhui() {
   const { t } = useTranslation();
@@ -36,6 +37,7 @@ export default function Aujourdhui() {
   const hormonale = estHormonale(methodeCourante(session.methodes, jour));
   const avecNote = useMemo(() => new Set(journal.map((j) => j.date)), [journal]);
   const flux = useMemo(() => new Map<DateCivile, Flux | null>(journal.map((j) => [j.date, j.flux])), [journal]);
+  const etatsCloche = useEtats({ echelle: 0.92 });
   const prochain = useMemo(() => planSession(session, jour, new Date())[0] ?? null, [session, jour]);
 
   const libelleRappels = prochain
@@ -58,16 +60,19 @@ export default function Aujourdhui() {
             </Texte>
             <Texte variante="titre-3">{libelleJourSemaine(t, jour)}</Texte>
           </View>
-          <Pressable
-            testID="bouton-rappels"
-            accessibilityRole="button"
-            accessibilityLabel={libelleRappels}
-            onPress={() => router.push('/rappels')}
-            className="h-14 w-14 items-center justify-center rounded-full bg-surface active:opacity-70"
-          >
-            <Icone icone={iconesMetier.rappel} taille={24} ton="encre" />
-            {prochain ? <View testID="rappel-actif" className="absolute right-3.5 top-3.5 h-2.5 w-2.5 rounded-full bg-terre" /> : null}
-          </Pressable>
+          <Animated.View style={etatsCloche.style}>
+            <Pressable
+              testID="bouton-rappels"
+              accessibilityRole="button"
+              accessibilityLabel={libelleRappels}
+              onPress={() => router.push('/rappels')}
+              {...etatsCloche.gestes}
+              className="h-14 w-14 items-center justify-center rounded-full bg-surface"
+            >
+              <CoucheEtats etats={etatsCloche} rayon={28} />
+              <Cloche active={prochain !== null} etats={etatsCloche} taille={24} retraitPoint={12} />
+            </Pressable>
+          </Animated.View>
         </View>
 
         <BandeSemaine

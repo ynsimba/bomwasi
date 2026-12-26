@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
-import { CoucheEtats, Decalage, useEtats } from './Etats';
+import { CoucheEtats, Decalage, useEtats, type Etats } from './Etats';
 import { Icone } from './Icone';
 import { iconesInterface, type LucideIcon } from './icons';
 import { Texte } from './Texte';
@@ -12,6 +12,8 @@ export interface PropsLigneListe {
   sousTitre?: string;
   valeur?: string;
   icone?: LucideIcon;
+  /** Visuel animé à la place de l'icône (reçoit les états de la ligne pour réagir au survol et à l'appui). */
+  visuel?: (etats: Etats) => ReactNode;
   /** Sans `onPress`, la ligne est informative et n'est pas interactive. */
   onPress?: () => void;
   aide?: string;
@@ -24,6 +26,7 @@ export function LigneListe({
   sousTitre,
   valeur,
   icone,
+  visuel,
   onPress,
   aide,
   testID,
@@ -31,9 +34,9 @@ export function LigneListe({
   const etats = useEtats({ echelle: 0.985 });
   const contenu: ReactNode = (
     <>
-      {icone ? (
+      {visuel || icone ? (
         <View className="h-10 w-10 items-center justify-center rounded-full bg-fond">
-          <Icone icone={icone} taille={22} ton="encre" />
+          {visuel ? visuel(etats) : icone ? <Icone icone={icone} taille={22} ton="encre" /> : null}
         </View>
       ) : null}
       <View className="flex-1 gap-0.5">

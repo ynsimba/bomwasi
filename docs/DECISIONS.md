@@ -182,3 +182,7 @@ Les états de la barre d'onglets (D49) sont généralisés dans `src/ui/Etats.ts
 - survol : les cartes montent de 2 dp, les boutons de 1 dp ;
 - focus clavier : anneau `pervenche` de 3 dp aux coins de l'élément, jamais après un clic.
 Mouvement réduit : ni rétrécissement, ni montée, ni déplacement ; voile et anneau restent.
+
+### D51. Cases du calendrier et cloche des rappels
+Les cases du calendrier et du sélecteur de date reçoivent les états communs (D50) : voile et anneau de focus clavier sur le disque, appui qui rétrécit la case, et au survol le disque monte de 2 dp pendant que le repère du dessous (trait, point) reste en place.
+La cloche des rappels devient un composant (`src/ui/Cloche.tsx`), dans la ligne « Mes rappels » de Contraception et dans l'en-tête d'Aujourd'hui. Elle est dynamique : la ligne affiche le prochain rappel (« Prochain rappel : samedi 26 décembre à 20:00 ») ou « Aucun rappel programmé », et un point `terre` surgit quand un rappel est programmé (l'information n'est donc jamais portée par le seul point). Elle est animée : avec un rappel programmé, elle sonne à l'arrivée (balancement amorti, pivot en haut) ; elle sonne aussi au survol et à l'appui de son conteneur. `LigneListe` accepte pour cela un `visuel` qui reçoit les états de la ligne. Mouvement réduit : cloche immobile, le point reste. La clé `contraception.rappelsAide`, devenue inutile, est retirée.

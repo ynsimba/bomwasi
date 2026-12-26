@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { NatureJour } from '@/domain/cycle';
 import { ajouterJours, comparerMois, decalerMois, grilleMois, type DateCivile, type MoisCivil } from '@/domain/dates';
-import { Feuille, Icone, iconesInterface, iconesMetier, libelleDateLong, libelleMois, Puce, Texte } from '@/ui';
+import { CoucheEtats, Decalage, Feuille, Icone, iconesInterface, iconesMetier, libelleDateLong, libelleMois, Puce, Texte, useEtats } from '@/ui';
 
 export interface PropsCalendrierMois {
   mois: MoisCivil;
@@ -58,6 +58,55 @@ function listeMois(min: MoisCivil, max: MoisCivil): MoisCivil[] {
   const liste: MoisCivil[] = [];
   for (let m = min; comparerMois(m, max) <= 0; m = decalerMois(m, 1)) liste.push(m);
   return liste;
+}
+
+interface PropsCase {
+  date: DateCivile;
+  horsMois: boolean;
+  libelle: string;
+  estAujourdhui: boolean;
+  fond: string;
+  ton: TonCase;
+  /** Traces notées : point sous le chiffre. */
+  spotting: boolean;
+  /** Autre note : trait sous le chiffre. */
+  trait: boolean;
+  onChoisir: (date: DateCivile) => void;
+}
+
+/**
+ * Case du calendrier, avec les états communs (D50, D51) : voile et anneau de
+ * focus sur le disque, appui qui rétrécit, disque qui monte au survol pendant
+ * que le repère reste en place.
+ */
+function CaseCalendrier({ date, horsMois, libelle, estAujourdhui, fond, ton, spotting, trait, onChoisir }: PropsCase) {
+  const etats = useEtats({ echelle: 0.9 });
+  return (
+    <Animated.View style={[{ flex: 1 }, etats.style]}>
+      <Pressable
+        testID={horsMois ? `cal-voisin-${date}` : `cal-${date}`}
+        accessibilityRole="button"
+        accessibilityLabel={libelle}
+        accessibilityState={{ selected: estAujourdhui }}
+        onPress={() => onChoisir(date)}
+        {...etats.gestes}
+        className={`min-h-14 items-center justify-center ${horsMois ? 'opacity-60' : ''}`}
+      >
+        <Decalage etats={etats} y={-2}>
+          <View className={`h-12 w-12 items-center justify-center rounded-full ${fond} ${estAujourdhui ? 'border-2 border-pervenche' : ''}`}>
+            <CoucheEtats etats={etats} rayon={24} />
+            <Texte variante={estAujourdhui ? 'corps-fort' : 'corps'} ton={ton} maxFontSizeMultiplier={1.4}>
+              {Number(date.slice(8, 10))}
+            </Texte>
+          </View>
+        </Decalage>
+        <View className="h-1.5 flex-row items-center justify-center">
+          {spotting ? <View className="h-1.5 w-1.5 rounded-full bg-terre" /> : null}
+          {trait ? <View className="h-0.5 w-4 rounded-full bg-indigo" /> : null}
+        </View>
+      </Pressable>
+    </Animated.View>
+  );
 }
 
 export function CalendrierMois({ mois, onChangerMois, min, max, jour, natureDe, aUneNote, onChoisir }: PropsCalendrierMois) {
@@ -144,27 +193,18 @@ export function CalendrierMois({ mois, onChangerMois, min, max, jour, natureDe, 
               .filter(Boolean)
               .join(', ');
             return (
-              <Pressable
+              <CaseCalendrier
                 key={d}
-                testID={horsMois ? `cal-voisin-${d}` : `cal-${d}`}
-                accessibilityRole="button"
-                accessibilityLabel={libelle}
-                accessibilityState={{ selected: estAujourdhui }}
-                onPress={() => onChoisir(d)}
-                className={`min-h-14 flex-1 items-center justify-center active:opacity-70 ${horsMois ? 'opacity-60' : ''}`}
-              >
-                <View
-                  className={`h-12 w-12 items-center justify-center rounded-full ${fond} ${estAujourdhui ? 'border-2 border-pervenche' : ''}`}
-                >
-                  <Texte variante={estAujourdhui ? 'corps-fort' : 'corps'} ton={ton} maxFontSizeMultiplier={1.4}>
-                    {Number(d.slice(8, 10))}
-                  </Texte>
-                </View>
-                <View className="h-1.5 flex-row items-center justify-center">
-                  {nature === 'spotting' ? <View className="h-1.5 w-1.5 rounded-full bg-terre" /> : null}
-                  {note && nature !== 'spotting' && nature !== 'regles' ? <View className="h-0.5 w-4 rounded-full bg-indigo" /> : null}
-                </View>
-              </Pressable>
+                date={d}
+                horsMois={horsMois}
+                libelle={libelle}
+                estAujourdhui={estAujourdhui}
+                fond={fond}
+                ton={ton}
+                spotting={nature === 'spotting'}
+                trait={note && nature !== 'spotting' && nature !== 'regles'}
+                onChoisir={onChoisir}
+              />
             );
           })}
         </View>

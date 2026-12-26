@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import type { Reglages } from '@/data/reglages';
 import { useSession } from '@/features/session/session';
 import { DUREE_CYCLE_INITIALE, DUREE_REGLES_INITIALE } from '@/features/session/demarrage';
-import { Apparition, Bandeau, CarteReglage, ChoixSegmente, Compteur, Ecran, iconesInterface, iconesMetier, Puce, Texte, type OptionSegment, useEntree } from '@/ui';
+import { Apparition, Bandeau, CarteReglage, ChoixLangue, ChoixSegmente, Compteur, Ecran, iconesInterface, iconesMetier, Puce, Texte, type OptionSegment, useEntree } from '@/ui';
 
 const echelles = [1, 1.15, 1.3] as const;
 type Echelle = (typeof echelles)[number];
@@ -74,11 +74,6 @@ export default function EcranProfil() {
     void modifierReglages(modifs).catch(() => setErreur(true));
   };
 
-  const langues: OptionSegment<'fr' | 'ln'>[] = (['fr', 'ln'] as const).map((l) => ({
-    valeur: l,
-    libelle: t(`langue.${l}`),
-    testID: `profil-langue-${l}`,
-  }));
   const themes: OptionSegment<Reglages['theme']>[] = [
     { valeur: 'system', libelle: t('theme.systeme'), icone: iconesInterface.themeTelephone, testID: 'profil-theme-system' },
     { valeur: 'light', libelle: t('theme.clair'), icone: iconesInterface.themeClair, testID: 'profil-theme-light' },
@@ -131,13 +126,7 @@ export default function EcranProfil() {
       </CarteReglage>
 
       <CarteReglage icone={iconesInterface.langue} fond="bg-lilas" ton="indigo" titre={t('langue.libelle')} testID="profil-section-langue">
-        <ChoixSegmente
-          testID="profil-langue"
-          libelle={t('langue.libelle')}
-          options={langues}
-          valeur={reglages.langue ?? 'fr'}
-          onChoisir={(l) => modifier({ langue: l })}
-        />
+        <ChoixLangue prefixe="profil-langue" dansCarte valeur={reglages.langue ?? 'fr'} onChoisir={(l) => modifier({ langue: l })} />
       </CarteReglage>
 
       <CarteReglage icone={iconesInterface.theme} fond="bg-peche" ton="terre" titre={t('theme.libelle')} testID="profil-section-theme">

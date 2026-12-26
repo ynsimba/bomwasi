@@ -4,11 +4,10 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { moisDe } from '@/domain/dates';
-import { libelleHeure } from '@/domain/rappels';
 import { grouperParMois } from '@/domain/rapports';
 import type { Rapport } from '@/domain/types';
 import { useSession } from '@/features/session/session';
-import { Bouton, CarteListe, Ecran, EtatVide, Icone, iconesInterface, libelleJourSemaine, libelleMois, LigneListe, Texte } from '@/ui';
+import { Bouton, CarteListe, Ecran, EtatVide, Icone, iconesInterface, libelleJourSemaine, libelleMois, LigneListe, Texte, formatHeure } from '@/ui';
 
 /** Pastille de la ligne : bouclier coché (protégé) ou bouclier d'alerte (non protégé) ; le libellé le dit aussi. */
 function Pastille({ protege }: { protege: boolean }) {
@@ -37,7 +36,7 @@ export default function HistoriqueRapports() {
       visuel={() => <Pastille protege={r.protege} />}
       titre={t('historique.ligne', {
         date: libelleJourSemaine(t, r.date),
-        heure: libelleHeure(r.heure),
+        heure: formatHeure(t, r.heure),
       })}
       sousTitre={[
         t(r.protege ? 'historique.protege' : 'historique.nonProtege'),

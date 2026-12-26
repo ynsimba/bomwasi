@@ -3,12 +3,10 @@ import { View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-import { libelleHeure } from '@/domain/rappels';
 import { LONGUEUR_MAX_PARTENAIRE, nettoyerPartenaire } from '@/domain/rapports';
 import { rappelsPonctuelsRapport } from '@/domain/urgence';
 import { useSession } from '@/features/session/session';
-import {
-  Apparition,
+import { Apparition,
   Bandeau,
   Bouton,
   CarteReglage,
@@ -19,8 +17,7 @@ import {
   iconesMetier,
   libelleDateLong,
   LigneListe,
-  Texte,
-} from '@/ui';
+  Texte, formatHeure } from '@/ui';
 
 /** Un rapport de l'historique (D65) : protégé ou non, partenaire modifiable, suppression en deux temps. */
 export default function DetailRapport() {
@@ -66,7 +63,7 @@ export default function DetailRapport() {
     <Ecran
       testID="ecran-detail-rapport"
       onRetour={() => router.back()}
-      surtitre={t('historique.ligne', { date: libelleDateLong(t, rapport.date), heure: libelleHeure(rapport.heure) })}
+      surtitre={t('historique.ligne', { date: libelleDateLong(t, rapport.date), heure: formatHeure(t, rapport.heure) })}
       titre={t('historique.detailTitre')}
     >
       <View className="gap-4 pt-2">

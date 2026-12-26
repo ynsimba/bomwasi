@@ -51,13 +51,6 @@ export interface EntreePlanification {
   ponctuels: readonly RappelPonctuel[];
 }
 
-/** « 20:00 » → « 20 h », « 07:30 » → « 7 h 30 ». */
-export function libelleHeure(heure: string): string {
-  if (!estHeure(heure)) throw new RangeError('Heure invalide');
-  const [h, m] = heure.split(':') as [string, string];
-  return m === '00' ? `${Number(h)} h` : `${Number(h)} h ${m}`;
-}
-
 export function aHeure(date: DateCivile, heure: string, decalageMinutes = 0): Date {
   const [h, m] = heure.split(':').map(Number) as [number, number];
   const d = versDateLocale(date);
@@ -78,7 +71,8 @@ export function positionPrevue(plaquette: Plaquette, date: DateCivile): number |
 function rappelsQuotidiens(e: EntreePlanification): RappelPlanifie[] {
   const { reglages, maintenant, plaquette, prises } = e;
   if (!reglages.quotidienActif || !estHeure(reglages.heure)) return [];
-  const heure = libelleHeure(reglages.heure);
+  // Heure brute (« 20:00 ») : le texte de la notification la met en forme dans la langue choisie.
+  const heure = reglages.heure;
   const jour0 = depuisDateLocale(maintenant);
   const rappels: RappelPlanifie[] = [];
   for (let i = 0; i < JOURS_PLANIFIES; i += 1) {

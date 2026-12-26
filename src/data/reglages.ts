@@ -11,7 +11,7 @@ export const schemaRappels = z.object({
 /** Chaque réglage a une valeur par défaut, la plus protectrice possible. */
 export const schemaReglages = z.object({
   demarrageTermine: z.boolean().default(false),
-  langue: z.enum(['fr', 'ln']).nullable().default(null),
+  langue: z.enum(['fr', 'ln', 'en']).nullable().default(null),
   theme: z.enum(['system', 'light', 'dark']).default('system'),
   /** null : « Je préfère ne pas répondre » ou non renseignée. */
   anneeNaissance: z.number().int().min(1900).max(2100).nullable().default(null),

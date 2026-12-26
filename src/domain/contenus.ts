@@ -7,7 +7,8 @@ import type { ParametresOubli } from './pilule';
  * scripts/verifier-contenus.ts l'exécute directement avec Node.
  */
 
-export const languesContenu = ['fr', 'ln'] as const;
+/** Le français fait foi ; un texte absent dans une autre langue s'affiche en français, avec une mention. */
+export const languesContenu = ['fr', 'ln', 'en'] as const;
 export type LangueContenu = (typeof languesContenu)[number];
 
 export const statutsContenu = ['brouillon', 'valide'] as const;

@@ -3,14 +3,12 @@ import { AppState, View } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-import { libelleHeure } from '@/domain/rappels';
 import { depuisDateLocale } from '@/domain/dates';
 import { dateTestGrossesse, etatUrgence, heuresEcoulees, heuresRestantes, rappelsPonctuelsRapport } from '@/domain/urgence';
 import { BlocMedical } from '@/features/contraception/BlocMedical';
 import { useParagraphesMedicaux, type IdTexteMedical } from '@/features/contraception/contenus';
 import { useSession } from '@/features/session/session';
-import {
-  Bandeau,
+import { Bandeau,
   Bouton,
   CarteListe,
   CarteReglage,
@@ -21,8 +19,7 @@ import {
   iconesMetier,
   libelleDateLong,
   LigneListe,
-  Texte,
-} from '@/ui';
+  Texte, formatHeure } from '@/ui';
 
 const deux = (n: number) => String(n).padStart(2, '0');
 const heureDe = (d: Date) => `${deux(d.getHours())}:${deux(d.getMinutes())}`;
@@ -88,7 +85,7 @@ export default function UrgenceSituation() {
     <Ecran
       testID="ecran-urgence-situation"
       onRetour={() => router.back()}
-      surtitre={t('urgence.rapportDu', { date: libelleDateLong(t, rapport.date), heure: libelleHeure(rapport.heure) })}
+      surtitre={t('urgence.rapportDu', { date: libelleDateLong(t, rapport.date), heure: formatHeure(t, rapport.heure) })}
       titre={t('urgence.titre')}
     >
       <View className="pt-2">
@@ -136,7 +133,7 @@ export default function UrgenceSituation() {
                 {rapport.priseUrgence
                   ? t('urgence.priseNotee', {
                       date: libelleDateLong(t, depuisDateLocale(new Date(rapport.priseUrgence))),
-                      heure: heureDe(new Date(rapport.priseUrgence)),
+                      heure: formatHeure(t, heureDe(new Date(rapport.priseUrgence))),
                     })
                   : t('urgence.priseAide')}
               </Texte>

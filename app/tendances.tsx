@@ -46,7 +46,7 @@ export default function Tendances() {
     const durees = episodes.filter((e) => debuts.has(e.debut)).map((e) => ecartJours(e.debut, e.fin) + 1);
     return durees.length > 0 ? Math.round(mediane(durees)) : null;
   }, [cycles, episodes]);
-  const jours = (n: number) => t('tendances.dureeValeur', { n: libelleNombre(n) });
+  const jours = (n: number) => t('tendances.dureeValeur', { n: libelleNombre(t, n) });
 
   const changer = async (debut: string, exclu: boolean) => {
     setErreur(false);

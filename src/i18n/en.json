@@ -1,0 +1,707 @@
+{
+  "app": {
+    "nom": "Bomwasi"
+  },
+  "commun": {
+    "fermer": "Close",
+    "valider": "Confirm",
+    "aucune": "None",
+    "chargement": "Loading",
+    "continuer": "Continue",
+    "retour": "Back",
+    "nsp": "I don’t know",
+    "annuler": "Cancel",
+    "enregistrer": "Save",
+    "modifier": "Edit",
+    "supprimer": "Delete",
+    "reessayer": "Try again",
+    "etape": "Step {{n}} of {{total}}",
+    "erreur": "Something went wrong. Try again.",
+    "jours_one": "{{count}} day",
+    "jours_other": "{{count}} days",
+    "diminuer": "Decrease",
+    "augmenter": "Increase",
+    "choisirListe": "Choose",
+    "separateurDecimal": "."
+  },
+  "theme": {
+    "libelle": "Theme",
+    "systeme": "Same as phone",
+    "clair": "Light",
+    "sombre": "Dark"
+  },
+  "langue": {
+    "libelle": "Language",
+    "fr": "Français",
+    "ln": "Lingála",
+    "en": "English",
+    "codes": {
+      "fr": "FR",
+      "ln": "LN",
+      "en": "EN"
+    },
+    "salutations": {
+      "fr": "Bonjour !",
+      "ln": "Mbote !",
+      "en": "Hello!"
+    }
+  },
+  "contenu": {
+    "nonValide": "Not reviewed",
+    "nonValideDetail": "This text is waiting to be reviewed by a qualified health professional. It will not be published as it is.",
+    "repliFrancais": "This text is not available in English yet: it is shown in French."
+  },
+  "champ": {
+    "erreur": "Error: {{message}}"
+  },
+  "pin": {
+    "titre": "Enter your code",
+    "progression": "{{n}} of {{total}} digits entered",
+    "effacer": "Delete the last digit",
+    "effacerAide": "Long press to delete everything",
+    "biometrie": "Use fingerprint or face"
+  },
+  "date": {
+    "moisPrecedent": "Previous month",
+    "moisSuivant": "Next month",
+    "aujourdhui": "today",
+    "indisponible": "unavailable",
+    "formatLong": "{{jour}}, {{mois}} {{date}}, {{annee}}",
+    "formatMois": "{{mois}} {{annee}}",
+    "formatJourMois": "{{mois}} {{date}}",
+    "formatJourSemaine": "{{jour}}, {{mois}} {{date}}"
+  },
+  "dates": {
+    "mois": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "jours": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "joursCourts": [
+      "M",
+      "T",
+      "W",
+      "T",
+      "F",
+      "S",
+      "S"
+    ]
+  },
+  "notifications": {
+    "rappelHeure": "Bomwasi: your {{heure}} reminder",
+    "rappelHeureSansNom": "Your {{heure}} reminder",
+    "petitPoint": "Bomwasi: a quick check-in is waiting for you",
+    "petitPointSansNom": "A quick check-in is waiting for you",
+    "canal": "Reminders"
+  },
+  "duree": {
+    "secondes": "{{n}} s",
+    "minutes": "{{n}} min",
+    "mois_one": "{{count}} month",
+    "mois_other": "{{count}} months",
+    "annees_one": "{{count}} year",
+    "annees_other": "{{count}} years"
+  },
+  "methodes": {
+    "aucune": "None",
+    "pilule_combinee": "Combined pill",
+    "pilule_progestative": "Progestogen-only pill",
+    "injection": "Injection",
+    "implant": "Implant",
+    "diu_cuivre": "Copper IUD",
+    "diu_hormonal": "Hormonal IUD",
+    "preservatif": "Condom",
+    "autre": "Other"
+  },
+  "demarrage": {
+    "bienvenue": {
+      "promesse": "Track your cycle and your contraception, privately, even offline.",
+      "langue": "Language",
+      "commencer": "Get started"
+    },
+    "confidentialite": {
+      "titre": "Your data stays on this phone",
+      "stocke": "Bomwasi keeps your cycle notes, your method and your reminders.",
+      "ou": "Everything is saved on this phone, in an encrypted database.",
+      "jamais": "No health data is sent. No account, no ads, no tracking.",
+      "controle": "You can export or delete everything at any time, from the Me tab.",
+      "apercuWeb": "Web preview: nothing is kept after the page is reloaded."
+    },
+    "naissance": {
+      "titre": "Your year of birth",
+      "aide": "It is only used to adapt the content.",
+      "champ": "Year of birth",
+      "erreur": "Enter a year between {{min}} and {{max}}.",
+      "refus": "I’d rather not say"
+    },
+    "regles": {
+      "titre": "The first day of your last period",
+      "aide": "An estimate is enough. You can correct it later.",
+      "choisir": "Choose the date",
+      "date": "Chosen date: {{date}}"
+    },
+    "durees": {
+      "titre": "Your usual lengths",
+      "aide": "Predictions will become more precise with your notes.",
+      "cycle": "Cycle length",
+      "cycleAide": "From the first day of one period to the first day of the next.",
+      "regles": "Period length"
+    },
+    "contraception": {
+      "titre": "Your current contraception",
+      "aide": "You can change it at any time."
+    },
+    "protection": {
+      "titre": "Protect access to Bomwasi",
+      "aide": "A 6-digit code will be asked for every time you open the app.",
+      "creer": "Create a code",
+      "sansCode": "Continue without a code",
+      "sansCodeExplication": "Without a code, anyone who uses your phone can open Bomwasi and read your notes. You can create one later in Me.",
+      "saisir": "Choose a 6-digit code",
+      "confirmer": "Enter it once more",
+      "different": "The two codes don’t match. Start again.",
+      "avertissement": "Remember this code: if you forget it, the only solution is to delete everything.",
+      "biometrieTitre": "Also unlock with fingerprint or face?",
+      "biometrieAide": "Your code will always work too.",
+      "activer": "Turn on",
+      "plusTard": "Not now",
+      "terminer": "Finish",
+      "pret": "Your code is saved."
+    }
+  },
+  "verrou": {
+    "titre": "Enter your code",
+    "incorrect": "Incorrect code.",
+    "attente": "Too many attempts. Try again in {{duree}}.",
+    "oublie": "Forgot your code?",
+    "oublieTitre": "Forgotten code",
+    "oublieTexte": "To protect your data, Bomwasi cannot recover your code. The only solution is to delete everything and start again.",
+    "effacer": "Delete everything",
+    "confirmerTitre": "Delete all data?",
+    "confirmerTexte": "Your notes, your method, your reminders and your code will be deleted from this phone. This cannot be undone.",
+    "confirmer": "Yes, delete everything permanently",
+    "biometriePrompt": "Unlock Bomwasi",
+    "masque": "Content hidden"
+  },
+  "erreurBase": {
+    "titre": "Unable to open your data",
+    "illisible": "This phone’s encryption key no longer matches your data. This can happen after the phone has been restored or reset.",
+    "version": "Your data was created by a newer version of Bomwasi. Update the app.",
+    "inconnue": "Something went wrong while opening. Try again.",
+    "effacer": "Delete everything and start again"
+  },
+  "onglets": {
+    "aujourdhui": "Today",
+    "calendrier": "Calendar",
+    "contraception": "Contraception",
+    "moi": "Me"
+  },
+  "fleuve": {
+    "titreJour": "Day {{n}}",
+    "vide": "Your cycle starts here",
+    "videDetail": "Note the first day of your next period to see your cycle take shape.",
+    "attendues": "Period expected between {{debut}} and {{fin}}",
+    "enCours": "Period in progress",
+    "retard_one": "Your period is {{count}} day late compared with the predicted range.",
+    "retard_other": "Your period is {{count}} days late compared with the predicted range.",
+    "fiabiliteFaible": "Uncertain estimate: a few more cycles need to be noted.",
+    "fiabiliteMoyenne": "Moderate estimate, based on {{n}} cycles.",
+    "fiabiliteBonne": "Reliable estimate, based on {{n}} cycles.",
+    "hormonale": "With your hormonal method, no fertile window is shown.",
+    "natures": {
+      "regles": "period noted",
+      "regles_estimees": "estimated period",
+      "fertile_estimee": "estimated fertile window",
+      "spotting": "spotting noted",
+      "autre": "nothing noted"
+    }
+  },
+  "accueil": {
+    "noter": "Note",
+    "reglesCommencees": "My period has started",
+    "retardTitre": "No need to worry",
+    "retardMessage": "A cycle can vary from one month to the next. Note your period as soon as it arrives: the predictions will adjust.",
+    "test": "Your period is more than 7 days late: you can take a pregnancy test, at a pharmacy or a health centre.",
+    "prochainRappel": "Next reminder",
+    "aucunRappel": "No reminder scheduled",
+    "rappelLe": "{{date}} at {{heure}}",
+    "bonjour": "Hello!",
+    "bonsoir": "Good evening!",
+    "carteNoter": "Note my day",
+    "carteTendances": "My trends",
+    "anneau": {
+      "videDetail": "Note the first day of your next period to see your cycle.",
+      "dans": "Next period in",
+      "dici": "Period expected within",
+      "enCours": "Period in progress for",
+      "retard": "Late compared with the range",
+      "jours_one": "day",
+      "jours_other": "days",
+      "confiance": {
+        "faible": "Uncertain estimate",
+        "moyenne": "Moderate estimate",
+        "bonne": "Reliable estimate"
+      }
+    },
+    "pointAttend": "A quick check-in is waiting for you",
+    "pointAttendAide": "Tap to see where you stand."
+  },
+  "journal": {
+    "titre": "Note: {{date}}",
+    "flux": "Flow",
+    "aucunFlux": "None",
+    "fluxValeurs": {
+      "spotting": "Spotting",
+      "leger": "Light",
+      "moyen": "Medium",
+      "abondant": "Heavy",
+      "indetermine": "Not specified"
+    },
+    "douleur": "Pain",
+    "douleurs": [
+      "None",
+      "Mild",
+      "Moderate",
+      "Strong",
+      "Very strong"
+    ],
+    "humeur": "Mood",
+    "humeurs": {
+      "calme": "Calm",
+      "joyeuse": "Happy",
+      "triste": "Sad",
+      "irritable": "Irritable",
+      "anxieuse": "Anxious",
+      "fatiguee": "Tired"
+    },
+    "symptomes": "Symptoms",
+    "symptomesValeurs": {
+      "crampes": "Cramps",
+      "maux_tete": "Headache",
+      "seins_sensibles": "Tender breasts",
+      "ballonnements": "Bloating",
+      "mal_dos": "Back pain",
+      "nausees": "Nausea",
+      "acne": "Acne",
+      "fatigue": "Fatigue"
+    },
+    "note": "Free note",
+    "noteAide": "Only visible on this phone.",
+    "noteTropLongue": "500 characters maximum.",
+    "enregistre": "Saved",
+    "supprimerJour": "Clear this day",
+    "noterRapport": "Note intercourse",
+    "noterRapportAide": "Bomwasi will ask whether you were protected."
+  },
+  "calendrier": {
+    "noteePresente": "note saved",
+    "tendances": "My trends",
+    "tendancesAide": "Average length, variability, recurring symptoms",
+    "choisirMois": "Choose a month",
+    "legendesCourtes": {
+      "regles": "Period",
+      "regles_estimees": "Estimated period",
+      "fertile_estimee": "Estimated fertility",
+      "spotting": "Spotting",
+      "aujourdhui": "Today"
+    },
+    "prochaines": "Your next period is expected between {{debut}} and {{fin}}.",
+    "dernieresRegles": "Last period",
+    "commencees": "Started on {{date}}",
+    "ilYa_one": "{{count}} day ago",
+    "ilYa_other": "{{count}} days ago",
+    "ilYaAujourdhui": "Today"
+  },
+  "jour": {
+    "estime": "An estimate, not a certainty.",
+    "aucuneNote": "Nothing noted that day.",
+    "futur": "This day hasn’t come yet.",
+    "noter": "Note this day",
+    "modifier": "Edit",
+    "supprimer": "Clear this day’s notes",
+    "confirmerSuppression": "Yes, clear this day",
+    "humeur": "Mood: {{humeur}}",
+    "natures": {
+      "regles": "Period noted",
+      "regles_estimees": "Estimated period",
+      "fertile_estimee": "Estimated fertile window",
+      "spotting": "Spotting noted",
+      "autre": "Nothing noted"
+    }
+  },
+  "tendances": {
+    "titre": "My trends",
+    "videTitre": "No trends yet",
+    "videMessage": "At least two complete cycles need to be noted. Keep noting the first day of your period.",
+    "resume": "Based on {{n}} complete cycles",
+    "moyenne": "Average length",
+    "mediane": "Median length",
+    "variabilite": "Variability",
+    "variabiliteValeur": "from {{min}} to {{max}} days (a difference of {{ecart}})",
+    "symptomes": "Recurring symptoms",
+    "symptomesAucun": "No symptom noted in at least half of the cycles.",
+    "symptomeCycles": "{{n}} of {{total}} cycles",
+    "cycles": "My cycles",
+    "cycle": "From {{debut}} to {{fin}}",
+    "atypique": "Unusual cycle: shorter than 21 or longer than 45 days.",
+    "exclu": "Excluded from calculations.",
+    "exclure": "Exclude from calculations",
+    "reintegrer": "Include in calculations again",
+    "confirmerTitre": "Exclude this cycle?",
+    "confirmerTexte": "This cycle will stay in your history, but will no longer count in predictions or trends. You can include it again.",
+    "confirmer": "Yes, exclude this cycle",
+    "dureeValeur": "{{n}} days",
+    "anneauResume": "Median cycle: {{cycle}}. Period: {{regles}}. Variation: {{variation}}. {{cycles}}.",
+    "dureeCycle": "Cycle length",
+    "surCycles_one": "Over {{count}} cycle",
+    "surCycles_other": "Over {{count}} cycles",
+    "legende": {
+      "cycle": "Cycle length",
+      "variation": "Variation",
+      "regles": "Period length"
+    },
+    "ressenti": "How are you feeling?",
+    "carteComprendre": "Understand my body",
+    "soignantTitre": "For your health worker",
+    "soignantTexte": "Export your notes to show them during a consultation.",
+    "chiffres": "My numbers"
+  },
+  "heure": {
+    "heures": "Hours",
+    "minutes": "Minutes",
+    "valeurHeures_one": "{{count}} h",
+    "valeurHeures_other": "{{count}} h",
+    "valeurMinutes_one": "{{count}} min",
+    "valeurMinutes_other": "{{count}} min",
+    "formatPile": "{{h}}:00",
+    "formatMinutes": "{{h}}:{{mm}}"
+  },
+  "plaquette": {
+    "titre": "My pack",
+    "comprime": "Tablet {{n}}",
+    "etats": {
+      "pris": "taken",
+      "aujourdhui": "to take today",
+      "manque": "not confirmed",
+      "futur": "upcoming"
+    },
+    "sansHormone": "hormone-free",
+    "pause": "21-tablet pack: a 7-day break before the next pack.",
+    "priseConfirmee": "Tablet {{n}} confirmed.",
+    "priseAnnulee": "Confirmation of tablet {{n}} cancelled.",
+    "nouvelle": "Start a pack",
+    "formatProgestative": "Pack of 28 tablets, taken every day without a break.",
+    "format": "Pack format",
+    "formats": {
+      "21": "21 tablets",
+      "24+4": "24 + 4 tablets",
+      "28": "28 tablets"
+    },
+    "debut": "First tablet taken on",
+    "commencer": "Start",
+    "periode": "From {{debut}} to {{fin}}",
+    "renouvellement": "This pack ends on {{date}}. Remember to have the next one.",
+    "suivante": "Start the next pack",
+    "terminee": "Your last pack is finished.",
+    "aucune": "No pack in progress. Note your pack to keep track of your tablets."
+  },
+  "contraception": {
+    "maMethode": "My method",
+    "aucuneMethode": "No method noted",
+    "aucuneAide": "You can note a method at any time.",
+    "depuis": "Since {{date}}",
+    "sousTypes": {
+      "classique": "Classic progestogen-only pill",
+      "desogestrel": "Desogestrel pill"
+    },
+    "changer": "Change method",
+    "choisir": "Note my method",
+    "echeanceInconnue": "Next date not provided",
+    "echeanceInconnueAide": "Enter the duration given by your health worker to calculate the next date.",
+    "echeance": "Next date: {{date}}",
+    "echeanceDans_one": "In {{count}} day",
+    "echeanceDans_other": "In {{count}} days",
+    "echeancePassee": "Date passed",
+    "echeanceDepassee": "The planned date has passed. See a health worker or go to a health centre as soon as possible.",
+    "echeanceProche": "The next date is coming up. Plan your appointment.",
+    "oubli": "I missed a pill",
+    "urgenceTitre": "Unprotected intercourse",
+    "urgence": "I had unprotected intercourse",
+    "urgenceAide": "What to do, and how much time you have",
+    "rappelsTitre": "Reminders",
+    "rappels": "My reminders",
+    "historique": "Previous methods",
+    "periode": "From {{debut}} to {{fin}}"
+  },
+  "methode": {
+    "titre": "Change method",
+    "titreModifier": "My method",
+    "intro": "The current method will move to your history.",
+    "type": "Method",
+    "sousType": "Type of progestogen-only pill",
+    "sousTypeAide": "It is written on the box or the leaflet. If you don’t know, Bomwasi uses the shortest time limit.",
+    "datePose": "Date of insertion or injection",
+    "dateDebut": "Start date",
+    "duree": "Planned duration",
+    "dureeAide": "Enter the duration given by your health worker or written on your card.",
+    "dureeInconnue": "I don’t know the duration"
+  },
+  "oubli": {
+    "titre": "I missed a pill",
+    "intro": "A few short questions, then what to do.",
+    "oui": "Yes",
+    "non": "No",
+    "sansPiluleTitre": "No pill noted",
+    "sansPilule": "First note your pill in “My method”.",
+    "combien": "How many tablets did you miss in a row?",
+    "comprimes_one": "{{count}} tablet",
+    "comprimes_other": "{{count}} tablets",
+    "position": "Number of the first missed tablet",
+    "positionAide": "Suggested from the unconfirmed tablets. Check on your pack.",
+    "dose": "Does your pill contain 20 µg of estrogen or less?",
+    "doseAide": "It is written on the box or the leaflet (ethinylestradiol 0.02 mg or less). If you don’t know, Bomwasi applies the most cautious rule.",
+    "doses": {
+      "faible": "Yes, 20 µg or less",
+      "normale": "No, more than 20 µg",
+      "nsp": "I don’t know"
+    },
+    "retard": "How many hours late are you compared with your usual time?",
+    "retardAide": "For your pill, a delay of {{heures}} h or more counts as a missed pill.",
+    "heures_one": "{{count}} hour",
+    "heures_other": "{{count}} hours",
+    "rapport": "Have you had intercourse in the last {{jours}} days?",
+    "voir": "See what to do",
+    "conduite": "What to do",
+    "versUrgence": "Open the emergency steps",
+    "soignant": "If in doubt, ask for advice at a pharmacy or health centre."
+  },
+  "urgence": {
+    "titre": "Unprotected intercourse",
+    "intro": "Say when it happened. Nothing else is asked.",
+    "voir": "See what to do now",
+    "raison": "Reason (optional)",
+    "raisonAide": "You can skip this question.",
+    "raisons": {
+      "oubli_methode": "I forgot my method",
+      "preservatif": "Condom broke or slipped",
+      "sans_methode": "No method",
+      "autre": "Other"
+    },
+    "heureFuture": "This time is in the future. Check the date and time.",
+    "pasVoulu": "This intercourse was not wanted",
+    "pasVouluAide": "Care and support, without saving anything",
+    "introuvableTitre": "Entry not found",
+    "introuvable": "This entry has been deleted.",
+    "rapportDu": "Intercourse on {{date}} at {{heure}}",
+    "ecouleMoinsUneHeure": "Less than an hour ago.",
+    "ecoule_one": "{{count}} hour ago.",
+    "ecoule_other": "{{count}} hours ago.",
+    "restant_one": "About {{count}} hour left for emergency contraception.",
+    "restant_other": "About {{count}} hours left for emergency contraception.",
+    "sectionContraception": "Emergency contraception",
+    "sectionSoignant": "Time limit passed",
+    "sectionVih": "HIV prevention",
+    "sectionSavoir": "Good to know",
+    "sectionTest": "Pregnancy test",
+    "test": "You can take a pregnancy test from {{date}}. A short neutral reminder is planned for that day if reminders are allowed.",
+    "supprimer": "Delete this entry",
+    "supprimerTexte": "The entry and its reminders will be deleted.",
+    "supprimerConfirmer": "Yes, delete",
+    "pasVouluTitre": "This intercourse was not wanted",
+    "rienEnregistre": "Nothing is saved on this screen.",
+    "priseAide": "As soon as it’s done, note it here: the reminders every 2 hours will stop.",
+    "priseFaite": "It’s done",
+    "priseNotee": "Noted on {{date}} at {{heure}}. The reminders have stopped."
+  },
+  "rappels": {
+    "titre": "My reminders",
+    "intro": "Notifications never say what they are about.",
+    "refuse": "Bomwasi notifications are blocked. You can allow them in the phone settings.",
+    "ouvrirReglages": "Open the phone settings",
+    "indisponible": "In this web preview, no reminders are sent. The settings are still saved.",
+    "heureApprochee": "Without the “exact alarms” permission, reminder times may vary by a few minutes.",
+    "autoriserAlarmes": "Allow exact alarms",
+    "quotidien": "Daily reminder",
+    "quotidienAide": "Every day at the chosen time, except during the break.",
+    "relances": "Follow-ups",
+    "relancesAide": "30 min then 2 h later, if the tablet isn’t confirmed.",
+    "heure": "Reminder time",
+    "renouvellement": "End of pack",
+    "renouvellementAide": "7 days before the end of the pack.",
+    "echeance": "Next date",
+    "echeanceAide": "7 days before and on the day of the next injection or replacement.",
+    "masquerNom": "Also hide the name Bomwasi",
+    "masquerNomAide": "The notification text no longer contains the app’s name.",
+    "apercu": "Preview",
+    "apercuAide": "This is exactly what will appear on your phone."
+  },
+  "moi": {
+    "reglages": "Settings",
+    "informations": "Information",
+    "profilAide": "Lengths, language, theme, text size",
+    "securiteActive": "Code on",
+    "securiteInactive": "No code: the app opens without protection",
+    "donneesAide": "Export or delete everything",
+    "comprendreAide": "Short articles, readable offline",
+    "aideAide": "Where to find care",
+    "aProposAide": "Limits, sources, versions"
+  },
+  "profil": {
+    "titre": "Profile",
+    "durees": "Reference lengths",
+    "dureesAide": "Used until your notes are enough to calculate your own.",
+    "taille": "Text size",
+    "tailleAide": "Added to the size chosen in the phone settings.",
+    "tailles": {
+      "normale": "Normal",
+      "grande": "Large",
+      "tresGrande": "Very large"
+    },
+    "exempleTaille": "Aa",
+    "apercu": "Preview: this is the text size in Bomwasi."
+  },
+  "securite": {
+    "titre": "Privacy",
+    "code": "Access code",
+    "creerCode": "Create a code",
+    "creerCodeAide": "A 6-digit code will be asked for when the app opens.",
+    "changerCode": "Change the code",
+    "supprimerCode": "Remove the code",
+    "supprimerCodeAide": "The app will open without protection.",
+    "parcours": {
+      "creer": "Create a code",
+      "changer": "Change the code",
+      "supprimer": "Remove the code"
+    },
+    "saisirActuel": "Enter your current code",
+    "codeIncorrect": "Incorrect code.",
+    "codeCree": "Code created.",
+    "codeChange": "Code changed.",
+    "codeSupprime": "Code removed.",
+    "biometrie": "Unlock with fingerprint or face",
+    "biometrieAide": "The code is still asked for if recognition fails.",
+    "biometriePrompt": "Confirm to turn on biometric unlock",
+    "oubliAvertissement": "A forgotten code cannot be recovered: you will have to delete everything.",
+    "delai": "Lock after",
+    "delais": {
+      "d0": "As soon as I leave the app",
+      "d60": "1 minute",
+      "d300": "5 minutes"
+    },
+    "captures": "Block screenshots",
+    "capturesAide": "Also hides the app preview in the list of open apps."
+  },
+  "donnees": {
+    "titre": "My data",
+    "intro": "Your data stays on this phone, encrypted. Only you can export or delete it.",
+    "exporter": "Export",
+    "json": "Export everything (JSON)",
+    "jsonAide": "Journal, methods, packs, entries and settings.",
+    "csv": "Export the journal (CSV)",
+    "csvAide_one": "{{count}} day noted, readable in a spreadsheet.",
+    "csvAide_other": "{{count}} days noted, readable in a spreadsheet.",
+    "avertissementTitre": "Before exporting",
+    "avertissement": "The exported file is not encrypted. Anyone who can access it will be able to read your health data. Choose carefully where you send it.",
+    "confirmer": "Export anyway",
+    "reussi": "Export complete. The temporary file has been deleted from the phone.",
+    "erreur": "The export did not work. Try again.",
+    "effacer": "Delete",
+    "effacerTout": "Delete everything",
+    "effacerAide": "Deletes all your data, your code and your reminders.",
+    "effacerExplication": "All your notes, methods, reminders, your code and the encryption key will be deleted from this phone. Nothing can be recovered."
+  },
+  "comprendre": {
+    "titre": "Understand",
+    "intro": "Short articles, available offline.",
+    "rechercher": "Search the articles",
+    "articles_one": "{{count}} article",
+    "articles_other": "{{count}} articles",
+    "aucunTitre": "No article found",
+    "aucun": "No article contains “{{requete}}”.",
+    "effacer": "Clear the search",
+    "introuvableTitre": "Article not found",
+    "introuvable": "This article doesn’t exist or no longer exists."
+  },
+  "aide": {
+    "titre": "Find help",
+    "videTitre": "No addresses yet",
+    "vide": "Bomwasi’s local directory doesn’t contain any verified addresses yet.",
+    "urgence": "If you need to, go to the health centre or pharmacy nearest to you.",
+    "types": {
+      "centre_sante": "Health centre",
+      "pharmacie": "Pharmacy",
+      "hopital": "Hospital",
+      "soutien": "Support"
+    }
+  },
+  "aPropos": {
+    "titre": "About",
+    "limites": "What Bomwasi doesn’t do",
+    "limite1": "Bomwasi does not replace medical advice. If in doubt or in pain, see a health worker.",
+    "limite2": "Predictions are estimates, always given as a range. They never say that a day carries no risk of pregnancy.",
+    "limite3": "Bomwasi protects neither against pregnancy nor against infections: only a contraceptive method does that, and only condoms protect against sexually transmitted infections.",
+    "limite4": "Your data never leaves this phone: no account, no ads, no measurement tools.",
+    "versions": "Versions",
+    "versionApp": "App",
+    "versionContenus": "Medical content, version {{version}}",
+    "etatContenus": "{{valides}} of {{total}} reviewed. The others are marked “Not reviewed”.",
+    "sources": "Sources",
+    "sourcesAide": "The content is written from these pages. Opening them requires a connection."
+  },
+  "rapport": {
+    "titre": "Note intercourse",
+    "question": "Were you protected this time?",
+    "questionAide": "If in doubt (condom slipped or broke, you forgot your method), answer “No”: Bomwasi will tell you what to do.",
+    "oui": "Yes, I was protected",
+    "non": "No, or I’m not sure",
+    "bravoTitre": "Well done!",
+    "bravo": "You thought about protecting yourself. This entry is saved in your history.",
+    "terminer": "Done",
+    "quandTitre": "When?",
+    "quandAide": "The date and approximate time.",
+    "heure": "Time",
+    "partenaireTitre": "With whom?",
+    "partenaireAide": "Optional. Only visible on this phone.",
+    "partenaire": "Partner’s first name or nickname",
+    "voirHistorique": "See the history"
+  },
+  "historique": {
+    "titre": "Intercourse history",
+    "intro": "Only visible on this phone.",
+    "videTitre": "Nothing noted yet",
+    "vide": "The entries you note will appear here, with their date and time.",
+    "noter": "Note intercourse",
+    "ligne": "{{date}} at {{heure}}",
+    "avec": "With {{nom}}",
+    "protege": "Protected",
+    "nonProtege": "Not protected",
+    "resume_one": "{{count}} entry noted, the last one on {{date}}",
+    "resume_other": "{{count}} entries noted, the last one on {{date}}",
+    "resumeVide": "Dates, times and partners of noted entries",
+    "detailTitre": "Entry",
+    "protegeAide": "No reminder is scheduled for this entry.",
+    "nonProtegeAide": "The time limits and reminders for emergency contraception are on the follow-up screen.",
+    "voirSuivi": "See where I stand",
+    "plusAnciens": "Earlier months",
+    "partenaireEnregistre": "Saved.",
+    "supprimerTexte": "This entry will be deleted from the history, along with its reminders."
+  }
+}

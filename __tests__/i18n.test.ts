@@ -1,3 +1,4 @@
+import en from '@/i18n/en.json';
 import fr from '@/i18n/fr.json';
 import ln from '@/i18n/ln.json';
 import { estLangue, langueAppareil } from '@/i18n';
@@ -16,11 +17,14 @@ function feuilles(arbre: Arbre, prefixe = ''): Map<string, string | string[]> {
   return resultat;
 }
 
-describe('traductions', () => {
+describe.each([
+  ['ln', ln],
+  ['en', en],
+])('traductions : %s.json face à fr.json', (_nom, traduction) => {
   const clesFr = feuilles(fr as Arbre);
-  const clesLn = feuilles(ln as Arbre);
+  const clesLn = feuilles(traduction as Arbre);
 
-  it('fr.json et ln.json ont exactement les mêmes clés', () => {
+  it('exactement les mêmes clés', () => {
     expect([...clesLn.keys()].sort()).toEqual([...clesFr.keys()].sort());
   });
 
@@ -46,13 +50,39 @@ describe('traductions', () => {
       }
     }
   });
+});
+
+describe('langues', () => {
+  it('les noms, codes et salutations des langues sont les mêmes partout', () => {
+    for (const t of [ln, en]) {
+      expect(t.langue.fr).toBe(fr.langue.fr);
+      expect(t.langue.ln).toBe(fr.langue.ln);
+      expect(t.langue.en).toBe(fr.langue.en);
+      expect(t.langue.codes).toEqual(fr.langue.codes);
+      expect(t.langue.salutations).toEqual(fr.langue.salutations);
+    }
+  });
 
   it('reconnaît les langues prises en charge', () => {
     expect(estLangue('fr')).toBe(true);
     expect(estLangue('ln')).toBe(true);
-    expect(estLangue('en')).toBe(false);
+    expect(estLangue('en')).toBe(true);
+    expect(estLangue('es')).toBe(false);
     expect(estLangue(42)).toBe(false);
-    expect(['fr', 'ln']).toContain(langueAppareil());
+    expect(['fr', 'ln', 'en']).toContain(langueAppareil());
+  });
+
+  it('suit la langue de l’appareil si Bomwasi la parle, sinon le français', () => {
+    const localisation = jest.requireMock<{ getLocales: () => { languageCode: string | null }[] }>('expo-localization');
+    const avant = localisation.getLocales;
+    try {
+      for (const [code, attendu] of [['en', 'en'], ['ln', 'ln'], ['fr', 'fr'], ['es', 'fr'], [null, 'fr']] as const) {
+        localisation.getLocales = () => [{ languageCode: code }];
+        expect(langueAppareil()).toBe(attendu);
+      }
+    } finally {
+      localisation.getLocales = avant;
+    }
   });
 });
 

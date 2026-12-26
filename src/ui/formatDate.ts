@@ -43,7 +43,15 @@ export function libelleJourSemaine(t: TFunction, d: DateCivile): string {
   });
 }
 
-/** « 28,5 » : virgule décimale, en français comme en lingala ; un entier reste tel quel. */
-export function libelleNombre(n: number): string {
-  return Number.isInteger(n) ? String(n) : String(n).replace('.', ',');
+/** « 28,5 » en français et en lingala, « 28.5 » en anglais (`commun.separateurDecimal`) ; un entier reste tel quel. */
+export function libelleNombre(t: TFunction, n: number): string {
+  return Number.isInteger(n) ? String(n) : String(n).replace('.', t('commun.separateurDecimal'));
+}
+
+/** « 20:00 » → « 20 h » / « 7 h 30 » (fr, ln), « 20:00 » / « 7:30 » (en). Heure invalide : rendue telle quelle. */
+export function formatHeure(t: TFunction, heure: string): string {
+  const m = /^(\d{2}):(\d{2})$/.exec(heure);
+  if (!m) return heure;
+  const h = Number(m[1]);
+  return m[2] === '00' ? t('heure.formatPile', { h }) : t('heure.formatMinutes', { h, mm: m[2] });
 }

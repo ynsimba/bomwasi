@@ -97,7 +97,7 @@ export function sourcesContenus(): { source: string; url: string }[] {
 }
 
 export function langueContenu(langue: string): LangueContenu {
-  return langue === 'ln' ? 'ln' : 'fr';
+  return langue === 'ln' || langue === 'en' ? langue : 'fr';
 }
 
 export interface ParagrapheMedical extends TexteResolu {

@@ -1,6 +1,7 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import * as Notifications from 'expo-notifications';
 
+import Bienvenue from '../app/(demarrage)/bienvenue';
 import OngletMoi from '../app/(onglets)/moi';
 import EcranAPropos from '../app/a-propos';
 import EcranAide from '../app/aide';
@@ -16,6 +17,7 @@ import { ouvrirBase } from '@/data/ouvrir';
 import { enregistrerNettoyage } from '@/features/confidentialite/effacement';
 import { definirPin } from '@/features/confidentialite/pin';
 import { partagerFichier } from '@/features/donnees/partage';
+import { useBrouillonDemarrage } from '@/features/session/demarrage';
 import { useSession } from '@/features/session/session';
 import i18n from '@/i18n';
 import { Texte, usePreferences } from '@/ui';
@@ -120,6 +122,33 @@ describe('Profil', () => {
     expect(useSession.getState().reglages.echelleTexte).toBe(1.3);
     await fireEvent.press(screen.getByTestId('profil-langue-ln'));
     expect(useSession.getState().reglages.langue).toBe('ln');
+    await fireEvent.press(screen.getByTestId('profil-langue-en'));
+    expect(useSession.getState().reglages.langue).toBe('en');
+    expect(screen.getByTestId('profil-langue-en').props.accessibilityState).toEqual({ checked: true });
+    expect(screen.getByTestId('profil-langue-ln').props.accessibilityState).toEqual({ checked: false });
+  });
+
+  it('bienvenue : trois langues, chacune écrite dans sa langue ; l’anglais traduit tout l’écran', async () => {
+    await rendre(<Bienvenue />);
+    expect(screen.getByLabelText('Langue').props.accessibilityRole).toBe('radiogroup');
+    for (const [id, nom, salut] of [
+      ['langue-fr', 'Français', 'Bonjour !'],
+      ['langue-ln', 'Lingála', 'Mbote !'],
+      ['langue-en', 'English', 'Hello!'],
+    ] as const) {
+      expect(screen.getByTestId(id).props.accessibilityLabel).toBe(nom);
+      expect(screen.getByText(salut)).toBeTruthy();
+    }
+    await fireEvent.press(screen.getByTestId('langue-en'));
+    expect(i18n.language).toBe('en');
+    expect(usePreferences.getState().langue).toBe('en');
+    expect(useBrouillonDemarrage.getState().langue).toBe('en');
+    expect(screen.getByText('Get started')).toBeTruthy();
+    expect(screen.getByTestId('langue-en').props.accessibilityState).toEqual({ checked: true });
+    await act(async () => {
+      usePreferences.getState().choisirLangue('fr');
+    });
+    useBrouillonDemarrage.getState().reinitialiser();
   });
 
   it('Texte applique la taille choisie sans dépasser 200 % au total', async () => {
@@ -262,6 +291,18 @@ describe('Comprendre et articles', () => {
     mockParams = { id: 'inconnu' };
     await rendre(<EcranArticle />);
     expect(screen.getByText('Article introuvable')).toBeTruthy();
+  });
+
+  it('en anglais, l’article s’affiche en français avec une mention', async () => {
+    await act(async () => {
+      await i18n.changeLanguage('en');
+    });
+    mockParams = { id: 'urgence' };
+    await rendre(<EcranArticle />);
+    expect(screen.getByText('This text is not available in English yet: it is shown in French.')).toBeTruthy();
+    await act(async () => {
+      await i18n.changeLanguage('fr');
+    });
   });
 
   it('en lingala, l’article s’affiche en français avec une mention', async () => {

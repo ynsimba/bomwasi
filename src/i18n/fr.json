@@ -21,7 +21,8 @@
     "jours_other": "{{count}} jours",
     "diminuer": "Diminuer",
     "augmenter": "Augmenter",
-    "choisirListe": "Choisir"
+    "choisirListe": "Choisir",
+    "separateurDecimal": ","
   },
   "theme": {
     "libelle": "Thème",
@@ -32,7 +33,18 @@
   "langue": {
     "libelle": "Langue",
     "fr": "Français",
-    "ln": "Lingála"
+    "ln": "Lingála",
+    "en": "English",
+    "codes": {
+      "fr": "FR",
+      "ln": "LN",
+      "en": "EN"
+    },
+    "salutations": {
+      "fr": "Bonjour !",
+      "ln": "Mbote !",
+      "en": "Hello!"
+    }
   },
   "contenu": {
     "nonValide": "Non validé",
@@ -378,7 +390,9 @@
     "valeurHeures_one": "{{count}} h",
     "valeurHeures_other": "{{count}} h",
     "valeurMinutes_one": "{{count}} min",
-    "valeurMinutes_other": "{{count}} min"
+    "valeurMinutes_other": "{{count}} min",
+    "formatPile": "{{h}} h",
+    "formatMinutes": "{{h}} h {{mm}}"
   },
   "plaquette": {
     "titre": "Ma plaquette",

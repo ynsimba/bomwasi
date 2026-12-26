@@ -172,7 +172,7 @@ function BulleAnimee({ part, seule, reduit }: { part: PartAnneau; seule: boolean
       ]}
     >
       <Texte variante="corps-fort" className="text-center" maxFontSizeMultiplier={1.25}>
-        {libelleNombre(part.jours)}
+        {libelleNombre(t, part.jours)}
       </Texte>
       <Texte variante="petit" className="-mt-0.5 text-center" maxFontSizeMultiplier={1.25}>
         {t('accueil.anneau.jours', { count: part.jours })}
@@ -195,7 +195,7 @@ export function AnneauTendances({ valeurs }: { valeurs: ValeursTendances }) {
   const centre = TAILLE / 2;
   const parts = partsTendances(valeurs);
   const seule = parts.length === 1;
-  const jours = (n: number) => `${libelleNombre(n)} ${t('accueil.anneau.jours', { count: n })}`;
+  const jours = (n: number) => `${libelleNombre(t, n)} ${t('accueil.anneau.jours', { count: n })}`;
   const libelle = t('tendances.anneauResume', {
     cycle: jours(valeurs.cycle),
     regles: jours(valeurs.regles),

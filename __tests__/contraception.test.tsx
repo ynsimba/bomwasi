@@ -393,7 +393,7 @@ describe('noter un rapport (D64, D65)', () => {
     const apres = useSession.getState();
     expect(apres.rapports[0]?.priseUrgence).toBe(new Date(2026, 11, 14, 15, 30).toISOString());
     expect(apres.ponctuels.map((p) => p.type)).toEqual(['test']);
-    expect(screen.getByText(/Notée le lundi 14 décembre 2026 à 15:30/)).toBeTruthy();
+    expect(screen.getByText(/Notée le lundi 14 décembre 2026 à 15 h 30/)).toBeTruthy();
     await fireEvent.press(screen.getByTestId('prise-annuler'));
     const retour = useSession.getState();
     expect(retour.rapports[0]?.priseUrgence).toBeNull();

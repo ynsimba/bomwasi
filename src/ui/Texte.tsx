@@ -81,7 +81,7 @@ export const AGRANDISSEMENT_MAX = 2;
 const titres: ReadonlySet<VarianteTexte> = new Set(['titre-1', 'titre-2', 'titre-3']);
 
 export function langueActive(code: string | undefined): Langue {
-  return code === 'ln' ? 'ln' : 'fr';
+  return code === 'ln' || code === 'en' ? code : 'fr';
 }
 
 /** Classes de taille et de famille, réutilisées par les champs de saisie. */

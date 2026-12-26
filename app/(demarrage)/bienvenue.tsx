@@ -4,8 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Embleme } from '@/features/accueil/Embleme';
 import { NB_ETAPES_DEMARRAGE, useBrouillonDemarrage } from '@/features/session/demarrage';
-import { langues } from '@/i18n';
-import { Bouton, Ecran, Puce, Texte, usePreferences } from '@/ui';
+import { Bouton, ChoixLangue, Ecran, Texte, usePreferences } from '@/ui';
 
 export default function Bienvenue() {
   const { t } = useTranslation();
@@ -31,23 +30,19 @@ export default function Bienvenue() {
       <View className="py-6">
         <Embleme />
       </View>
-      <View className="gap-3 px-ecran">
-        <Texte variante="etiquette">{t('demarrage.bienvenue.langue')}</Texte>
-        <View accessibilityRole="radiogroup" className="flex-row flex-wrap gap-2">
-          {langues.map((l) => (
-            <Puce
-              key={l}
-              testID={`langue-${l}`}
-              mode="radio"
-              libelle={t(`langue.${l}`)}
-              selectionnee={langue === l}
-              onPress={() => {
-                modifier({ langue: l });
-                choisirLangue(l);
-              }}
-            />
-          ))}
+      <View className="gap-3">
+        <View className="px-ecran">
+          <Texte variante="titre-3" accessibilityRole="header">
+            {t('demarrage.bienvenue.langue')}
+          </Texte>
         </View>
+        <ChoixLangue
+          valeur={langue}
+          onChoisir={(l) => {
+            modifier({ langue: l });
+            choisirLangue(l);
+          }}
+        />
       </View>
     </Ecran>
   );

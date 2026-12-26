@@ -4,7 +4,7 @@ import Animated, { FadeIn, FadeInDown, ReduceMotion } from 'react-native-reanima
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-import { libelleHeure, type ReglagesRappels } from '@/domain/rappels';
+import type { ReglagesRappels } from '@/domain/rappels';
 import {
   alarmesExactesAccordees,
   demanderAlarmesExactes,
@@ -15,7 +15,7 @@ import {
 } from '@/features/contraception/notifications';
 import { texteNotification } from '@/features/contraception/textes-notifications';
 import { useSession } from '@/features/session/session';
-import { Apparition, Bandeau, Bouton, CarteListe, CarteReglage, ChoixHeure, Ecran, Icone, iconesInterface, iconesMetier, Interrupteur, ombres, Texte, useEntree } from '@/ui';
+import { Apparition, Bandeau, Bouton, CarteListe, CarteReglage, ChoixHeure, Ecran, Icone, iconesInterface, iconesMetier, Interrupteur, ombres, Texte, useEntree, formatHeure } from '@/ui';
 
 type CleInterrupteur = 'quotidienActif' | 'relances' | 'renouvellement' | 'echeance';
 
@@ -64,7 +64,7 @@ export default function EcranRappels() {
 
   const unActif = rappels.quotidienActif || rappels.renouvellement || rappels.echeance;
   const apercus = [
-    texteNotification(t, { cle: 'rappelHeure', variables: { heure: libelleHeure(rappels.heure) } }, reglages.masquerNom),
+    texteNotification(t, { cle: 'rappelHeure', variables: { heure: rappels.heure } }, reglages.masquerNom),
     texteNotification(t, { cle: 'petitPoint', variables: {} }, reglages.masquerNom),
   ];
 
@@ -130,7 +130,7 @@ export default function EcranRappels() {
             <View className="items-center rounded-3xl bg-fond py-4" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
               <Apparition key={rappels.heure} depuis={{ y: 8 }} duree={260}>
                 <Texte variante="titre-1" testID="rappel-heure-affichee">
-                  {libelleHeure(rappels.heure)}
+                  {formatHeure(t, rappels.heure)}
                 </Texte>
               </Apparition>
             </View>

@@ -23,7 +23,7 @@ src/domain/     fonctions pures, sans React (couverture >= 95 %)
 src/data/       SQLite chiffrée, migrations, dépôts derrière des interfaces (*.web.ts : mémoire)
 src/features/   session (état racine), accueil, fleuve (résumé), journal, tendances, contraception, confidentialite, donnees, navigation (barre d'onglets)
 src/ui/         composants de base, icons.ts, jetons.ts, theme.ts
-src/i18n/       fr.json, ln.json (mêmes clés, vérifié par test)
+src/i18n/       fr.json, ln.json, en.json (mêmes clés, vérifié par test)
 content/medical/ contenus médicaux + statut de validation
 scripts/        verifier-contenus.ts
 __tests__/      tests jest
@@ -32,7 +32,7 @@ __tests__/      tests jest
 ## Conventions
 
 - Phase par phase (SPEC §11). Fin de phase : `npm run check`, commit, résumé de 5 lignes, attendre l'accord.
-- Aucun texte en dur dans les composants : tout passe par `t()` (fr par défaut, ln).
+- Aucun texte en dur dans les composants : tout passe par `t()` (fr par défaut, ln, en). Heures et décimales : `formatHeure(t, …)` et `libelleNombre(t, …)`.
 - Couleurs : classes Tailwind issues des variables de `global.css`. Aucun hexadécimal hors de `global.css`, `tailwind.config.js` et `src/ui/jetons.ts` (vérifié par test). Pour SVG/icônes : `useCouleurs()`.
 - Typo : composant `Texte` uniquement (variantes de l'échelle 48/54, 32/38 … 14/20, rien sous 14). Le lingala utilise Noto Sans partout (Bricolage n'a pas ɛ/ɔ).
 - Icônes : seulement depuis `src/ui/icons.ts`, via `<Icone>` (trait 1,75, taille 22 ou 24).

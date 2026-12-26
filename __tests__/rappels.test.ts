@@ -1,8 +1,10 @@
+import en from '@/i18n/en.json';
 import fr from '@/i18n/fr.json';
 import ln from '@/i18n/ln.json';
+import i18n from '@/i18n';
+import { formatHeure } from '@/ui/formatDate';
 import {
   PLAFOND_NOTIFICATIONS,
-  libelleHeure,
   planifierRappels,
   positionPrevue,
   prochainRappel,
@@ -31,7 +33,7 @@ const base: EntreePlanification = {
 const p21: Plaquette = { id: 'p1', methodeId: 'm1', format: '21', debut: '2026-12-01' };
 
 describe('textes des notifications', () => {
-  // Mots interdits (SPEC §2.3) et leurs équivalents lingala courants.
+  // Mots interdits (SPEC §2.3) et leurs équivalents lingala et anglais courants.
   const interdits = [
     'règle',
     'regle',
@@ -49,8 +51,17 @@ describe('textes des notifications', () => {
     'kobota',
     'makila',
     'mokɔlɔ ya sánzá',
+    'period',
+    'pill',
+    'tablet',
+    'intercourse',
+    'sex',
+    'fertil',
+    'pregnan',
+    'blood',
+    'menstru',
   ];
-  const textes = [...Object.values(fr.notifications), ...Object.values(ln.notifications)];
+  const textes = [...Object.values(fr.notifications), ...Object.values(ln.notifications), ...Object.values(en.notifications)];
 
   it.each(textes)('« %s » ne contient aucun mot sensible', (texte) => {
     const bas = texte.toLowerCase();
@@ -60,12 +71,17 @@ describe('textes des notifications', () => {
   it('variantes sans le nom de l’application', () => {
     expect(fr.notifications.rappelHeureSansNom).not.toContain('Bomwasi');
     expect(ln.notifications.petitPointSansNom).not.toContain('Bomwasi');
+    expect(en.notifications.rappelHeureSansNom).not.toContain('Bomwasi');
   });
 
-  it('heure lisible', () => {
-    expect(libelleHeure('20:00')).toBe('20 h');
-    expect(libelleHeure('07:30')).toBe('7 h 30');
-    expect(() => libelleHeure('7h')).toThrow(RangeError);
+  it('heure lisible dans chaque langue', () => {
+    const [tFr, tLn, tEn] = (['fr', 'ln', 'en'] as const).map((l) => i18n.getFixedT(l));
+    expect(formatHeure(tFr!, '20:00')).toBe('20 h');
+    expect(formatHeure(tFr!, '07:30')).toBe('7 h 30');
+    expect(formatHeure(tLn!, '07:30')).toBe('7 h 30');
+    expect(formatHeure(tEn!, '20:00')).toBe('20:00');
+    expect(formatHeure(tEn!, '07:30')).toBe('7:30');
+    expect(formatHeure(tFr!, '7h')).toBe('7h');
   });
 });
 
@@ -78,7 +94,7 @@ describe('planification', () => {
       quand: new Date(2026, 11, 10, 20, 0),
       nature: 'quotidien',
       cle: 'rappelHeure',
-      variables: { heure: '20 h' },
+      variables: { heure: '20:00' },
     });
     expect(plan[1]?.quand).toEqual(new Date(2026, 11, 10, 20, 30));
     expect(plan[2]?.quand).toEqual(new Date(2026, 11, 10, 22, 0));

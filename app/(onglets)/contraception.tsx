@@ -20,8 +20,7 @@ import { GrillePlaquette } from '@/features/contraception/GrillePlaquette';
 import { planSession } from '@/features/session/rappels-session';
 import { methodeCourante, plaquetteEnCours } from '@/features/session/selecteurs';
 import { useSession } from '@/features/session/session';
-import {
-  Bandeau,
+import { Bandeau,
   Bouton,
   CarteListe,
   CarteReglage,
@@ -38,8 +37,7 @@ import {
   LigneListe,
   Puce,
   SelecteurDate,
-  Texte,
-} from '@/ui';
+  Texte, formatHeure } from '@/ui';
 import type { LucideIcon } from '@/ui/icons';
 import type { NomJeton } from '@/ui/jetons';
 
@@ -287,7 +285,7 @@ export default function OngletContraception() {
   const resumeRappels = prochain
     ? `${t('accueil.prochainRappel')} : ${t('accueil.rappelLe', {
         date: libelleJourSemaine(t, depuisDateLocale(prochain.quand)),
-        heure: `${String(prochain.quand.getHours()).padStart(2, '0')}:${String(prochain.quand.getMinutes()).padStart(2, '0')}`,
+        heure: formatHeure(t, `${String(prochain.quand.getHours()).padStart(2, '0')}:${String(prochain.quand.getMinutes()).padStart(2, '0')}`),
       })}`
     : t('accueil.aucunRappel');
   const historique = methodes

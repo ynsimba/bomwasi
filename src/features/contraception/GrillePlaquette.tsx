@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { ajouterJours, type DateCivile } from '@/domain/dates';
 import { estComprimeActif, estPris, nombreComprimes, positionDuJour } from '@/domain/pilule';
 import type { Plaquette, Prise } from '@/domain/types';
-import { Bouton, Icone, iconesInterface, libelleJourSemaine, Texte } from '@/ui';
+import { Bouton, CoucheEtats, Decalage, Icone, iconesInterface, libelleJourSemaine, Texte, useEtats } from '@/ui';
 
 export interface PropsGrillePlaquette {
   plaquette: Plaquette;
@@ -32,6 +32,61 @@ const classesCase: Record<EtatComprime, string> = {
   manque: 'border-2 border-dashed border-terre bg-rose-pale',
   futur: 'bg-fond',
 };
+
+interface PropsComprime {
+  position: number;
+  etat: EtatComprime;
+  actif: boolean;
+  libelle: string;
+  onPress: () => void;
+}
+
+/**
+ * Un comprimé, avec les états communs (D50, D54) : voile sur la pastille,
+ * appui qui rétrécit, pastille qui monte au survol, focus clavier. Un comprimé
+ * futur n'est pas touchable : aucun état.
+ */
+function Comprime({ position, etat, actif, libelle, onPress }: PropsComprime) {
+  const etats = useEtats({ echelle: 0.88 });
+  const futur = etat === 'futur';
+  const pris = etat === 'pris';
+  const pastille = (
+    <View className={`h-11 w-11 items-center justify-center ${actif ? 'rounded-full' : 'rounded-xl'} ${classesCase[etat]}`}>
+      {futur ? null : <CoucheEtats etats={etats} rayon={actif ? 22 : 12} sombre={pris} />}
+      {pris ? (
+        <Animated.View entering={ZoomIn.springify().damping(12).reduceMotion(ReduceMotion.System)}>
+          <Icone icone={iconesInterface.valide} ton="sur-indigo" taille={22} />
+        </Animated.View>
+      ) : (
+        <Texte variante="etiquette" ton={futur ? 'encre-douce' : 'encre'}>
+          {String(position)}
+        </Texte>
+      )}
+    </View>
+  );
+  return (
+    <Animated.View style={[{ flex: 1 }, futur ? null : etats.style]}>
+      <Pressable
+        testID={`comprime-${position}`}
+        accessibilityRole="checkbox"
+        accessibilityLabel={libelle}
+        accessibilityState={{ checked: pris, disabled: futur }}
+        disabled={futur}
+        onPress={onPress}
+        {...(futur ? {} : etats.gestes)}
+        className="h-12 items-center justify-center"
+      >
+        {futur ? (
+          pastille
+        ) : (
+          <Decalage etats={etats} y={-2}>
+            {pastille}
+          </Decalage>
+        )}
+      </Pressable>
+    </Animated.View>
+  );
+}
 
 /**
  * Grille de la plaquette, 7 comprimés par ligne. Un toucher confirme la prise
@@ -75,30 +130,14 @@ export function GrillePlaquette({ plaquette, prises, jour, progestative, onBascu
                 .filter(Boolean)
                 .join(', ');
               return (
-                <Pressable
+                <Comprime
                   key={position}
-                  testID={`comprime-${position}`}
-                  accessibilityRole="checkbox"
-                  accessibilityLabel={libelle}
-                  accessibilityState={{ checked: pris, disabled: etat === 'futur' }}
-                  disabled={etat === 'futur'}
+                  position={position}
+                  etat={etat}
+                  actif={actif}
+                  libelle={libelle}
                   onPress={() => void basculer(position, !pris)}
-                  className="h-12 flex-1 items-center justify-center"
-                >
-                  <View
-                    className={`h-11 w-11 items-center justify-center ${actif ? 'rounded-full' : 'rounded-xl'} ${classesCase[etat]}`}
-                  >
-                    {pris ? (
-                      <Animated.View entering={ZoomIn.springify().damping(12).reduceMotion(ReduceMotion.System)}>
-                        <Icone icone={iconesInterface.valide} ton="sur-indigo" taille={22} />
-                      </Animated.View>
-                    ) : (
-                      <Texte variante="etiquette" ton={etat === 'futur' ? 'encre-douce' : 'encre'}>
-                        {String(position)}
-                      </Texte>
-                    )}
-                  </View>
-                </Pressable>
+                />
               );
             })}
           </View>

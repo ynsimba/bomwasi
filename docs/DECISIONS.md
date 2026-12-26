@@ -192,3 +192,11 @@ Les flèches de mois du calendrier et du sélecteur de date passent par un bouto
 
 ### D53. Puces du formulaire avec les états communs
 Les options des listes déroulantes de la feuille « Noter » (et de toute `ListeDeroulante`) reçoivent les états de D50 : voile, appui, focus clavier ; au survol, la puce de fin (rond pour un choix unique, case pour un choix multiple) grossit légèrement (`Decalage` accepte désormais une échelle) ; la coche surgit avec un léger ressort quand l'option est choisie. Les puces `Puce` gagnent la même coche animée et montent de 1 dp au survol. Mouvement réduit : ni grossissement, ni montée, ni ressort ; voile, anneau et coche restent.
+
+### D54. Compteur, clavier du code et comprimés avec les états communs ; phrase de fiabilité qui glisse
+Les derniers éléments touchables reçoivent les états de D50 :
+- boutons ± du compteur de durée : ils passent par `BoutonIcone` (nouvelles options `surface` et `echelleSurvol`) ; au survol, le signe grossit à 1,12 ; désactivés, 30 % d'opacité au lieu de 40 % ;
+- touches du clavier du code secret : voile, appui qui rétrécit la touche, chiffre ou icône qui grossit à 1,1 au survol, focus clavier ;
+- comprimés de la plaquette : voile sur la pastille (clair sur un comprimé pris), appui qui rétrécit, pastille qui monte de 2 dp au survol. Un comprimé futur, non touchable, n'a aucun état.
+
+Dans la carte « prochaines règles » du calendrier, la phrase de fiabilité (« Estimation peu sûre : il faut encore quelques cycles notés. ») glisse depuis la gauche (24 dp, fondu de 520 ms, après 260 ms pour laisser entrer la carte). Le glissement se rejoue à chaque retour sur l'onglet et quand la phrase change. `Apparition` accepte pour cela un point de départ (`depuis`) et une durée. Mouvement réduit : la phrase est affichée tout de suite.

@@ -1,8 +1,8 @@
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { Icone } from './Icone';
-import { iconesInterface, type LucideIcon } from './icons';
+import { BoutonIcone } from './BoutonIcone';
+import { iconesInterface } from './icons';
 import { Texte } from './Texte';
 
 export interface PropsCompteur {
@@ -18,34 +18,6 @@ export interface PropsCompteur {
   testID?: string;
 }
 
-function Touche({
-  libelle,
-  icone,
-  onPress,
-  desactive,
-  testID,
-}: {
-  libelle: string;
-  icone: LucideIcon;
-  onPress: () => void;
-  desactive: boolean;
-  testID?: string;
-}) {
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={libelle}
-      accessibilityState={{ disabled: desactive }}
-      disabled={desactive}
-      onPress={onPress}
-      className={`h-12 w-12 items-center justify-center rounded-full bg-surface active:bg-encre/10 ${desactive ? 'opacity-40' : ''}`}
-    >
-      <Icone icone={icone} taille={22} ton="indigo" />
-    </Pressable>
-  );
-}
-
 /** Valeur entière ajustable, utilisable au lecteur d'écran (gestes haut / bas). */
 export function Compteur({ libelle, aide, valeur, min, max, onChange, format, desactive = false, testID }: PropsCompteur) {
   const { t } = useTranslation();
@@ -59,10 +31,13 @@ export function Compteur({ libelle, aide, valeur, min, max, onChange, format, de
         </Texte>
       ) : null}
       <View className={`flex-row items-center gap-4 ${desactive ? 'opacity-50' : ''}`}>
-        <Touche
+        <BoutonIcone
           testID={testID ? `${testID}-moins` : undefined}
           libelle={`${t('commun.diminuer')} : ${libelle}`}
           icone={iconesInterface.moins}
+          ton="indigo"
+          surface
+          echelleSurvol={1.12}
           onPress={() => changer(valeur - 1)}
           desactive={desactive || valeur <= min}
         />
@@ -81,10 +56,13 @@ export function Compteur({ libelle, aide, valeur, min, max, onChange, format, de
         >
           <Texte variante="titre-3">{format(valeur)}</Texte>
         </View>
-        <Touche
+        <BoutonIcone
           testID={testID ? `${testID}-plus` : undefined}
           libelle={`${t('commun.augmenter')} : ${libelle}`}
           icone={iconesInterface.plus}
+          ton="indigo"
+          surface
+          echelleSurvol={1.12}
           onPress={() => changer(valeur + 1)}
           desactive={desactive || valeur >= max}
         />

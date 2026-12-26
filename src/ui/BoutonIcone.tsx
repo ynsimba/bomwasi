@@ -15,6 +15,10 @@ export interface PropsBoutonIcone {
   /** Déplacement de l'icône au survol, vers où mène le bouton (en dp). */
   decalage?: { x?: number; y?: number };
   ton?: NomJeton;
+  /** Échelle de l'icône au survol (compteur : 1,12). */
+  echelleSurvol?: number;
+  /** Fond `surface` (boutons ± du compteur). */
+  surface?: boolean;
   testID?: string;
 }
 
@@ -24,7 +28,17 @@ export interface PropsBoutonIcone {
  * vers où mène le bouton au survol, anneau de focus clavier. Désactivé : 30 %
  * d'opacité, aucun état.
  */
-export function BoutonIcone({ icone, libelle, onPress, desactive = false, decalage, ton = 'encre', testID }: PropsBoutonIcone) {
+export function BoutonIcone({
+  icone,
+  libelle,
+  onPress,
+  desactive = false,
+  decalage,
+  ton = 'encre',
+  echelleSurvol = 1,
+  surface = false,
+  testID,
+}: PropsBoutonIcone) {
   const etats = useEtats({ echelle: 0.88 });
   return (
     <Animated.View style={etats.style}>
@@ -36,10 +50,10 @@ export function BoutonIcone({ icone, libelle, onPress, desactive = false, decala
         disabled={desactive}
         onPress={onPress}
         {...etats.gestes}
-        className={`h-12 w-12 items-center justify-center rounded-full ${desactive ? 'opacity-30' : ''}`}
+        className={`h-12 w-12 items-center justify-center rounded-full ${surface ? 'bg-surface' : ''} ${desactive ? 'opacity-30' : ''}`}
       >
         <CoucheEtats etats={etats} rayon={24} />
-        <Decalage etats={etats} x={decalage?.x} y={decalage?.y}>
+        <Decalage etats={etats} x={decalage?.x} y={decalage?.y} echelle={echelleSurvol}>
           <Icone icone={icone} taille={22} ton={ton} />
         </Decalage>
       </Pressable>

@@ -1,8 +1,10 @@
-import { screen } from '@testing-library/react-native';
+import { fireEvent, screen } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 
 import { predire } from '@/domain/cycle';
 import { AnneauCycle } from '@/features/accueil/AnneauCycle';
 import { AnneauTendances } from '@/features/tendances/AnneauTendances';
+import { Apparition, Compteur, Texte } from '@/ui';
 import i18n from '@/i18n';
 
 import { rendre } from './outils/rendu';
@@ -41,4 +43,26 @@ it('mouvement réduit : l’anneau des tendances est complet d’emblée', async
   expect(screen.getByTestId('part-regles')).toBeTruthy();
   expect(screen.getByTestId('bulle-cycle')).toHaveTextContent('28jours');
   expect(screen.getByText('Durée du cycle')).toBeTruthy();
+});
+
+it('mouvement réduit : le glissement latéral est déjà terminé', async () => {
+  await rendre(
+    <Apparition depuis={{ x: -24 }} delai={260}>
+      <Texte testID="glisse">Estimation</Texte>
+    </Apparition>,
+  );
+  let noeud = screen.getByTestId('glisse').parent;
+  while (noeud && noeud.type !== 'View') noeud = noeud.parent;
+  expect(noeud).toHaveStyle({ opacity: 1 });
+  const style = StyleSheet.flatten(noeud?.props.style) as { transform: { translateX?: number }[] };
+  expect(Math.abs(style.transform[0]?.translateX ?? 1)).toBe(0);
+});
+
+it('mouvement réduit : les boutons du compteur restent utilisables', async () => {
+  await i18n.changeLanguage('fr');
+  const change = jest.fn();
+  await rendre(<Compteur testID="c" libelle="Durée" valeur={5} min={1} max={5} onChange={change} format={(v) => `${v} j`} />);
+  expect(screen.getByTestId('c-plus').props.accessibilityState).toMatchObject({ disabled: true });
+  await fireEvent.press(screen.getByTestId('c-moins'));
+  expect(change).toHaveBeenCalledWith(4);
 });

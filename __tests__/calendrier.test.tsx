@@ -17,7 +17,13 @@ jest.mock('@/data/ouvrir', () => ({ ouvrirBase: jest.fn(), effacerBase: jest.fn(
 
 const mockPousser = jest.fn();
 const mockRetour = jest.fn();
-jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPousser, back: mockRetour, replace: jest.fn() }) }));
+jest.mock('expo-router', () => {
+  const { useEffect } = jest.requireActual<typeof import('react')>('react');
+  return {
+    useRouter: () => ({ push: mockPousser, back: mockRetour, replace: jest.fn() }),
+    useFocusEffect: (cb: () => void) => useEffect(cb, [cb]),
+  };
+});
 
 async function noter(date: string, flux: Flux | null, symptomes: string[] = []) {
   await useSession.getState().ecrire((d) =>
@@ -99,6 +105,12 @@ describe('écran Calendrier', () => {
     expect(screen.getByTestId('carte-prochaines')).toHaveTextContent(/Tes prochaines règles sont attendues entre le \d+ \w+ et le \d+ \w+\./);
     expect(screen.getByText('Commencées le 10 décembre')).toBeTruthy();
     expect(screen.getByText('Il y a 4 jours')).toBeTruthy();
+  });
+
+  it('la phrase de fiabilité glisse dans la carte des prochaines règles', async () => {
+    await noter('2026-12-10', 'moyen');
+    await rendre(<Calendrier />);
+    expect(screen.getByTestId('fiabilite')).toHaveTextContent('Estimation peu sûre : il faut encore quelques cycles notés.');
   });
 });
 

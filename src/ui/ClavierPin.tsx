@@ -1,8 +1,10 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 import { useTranslation } from 'react-i18next';
 
+import { CoucheEtats, Decalage, useEtats } from './Etats';
 import { Icone } from './Icone';
 import { iconesInterface } from './icons';
 import { Texte } from './Texte';
@@ -42,21 +44,29 @@ interface PropsTouche {
   testID?: string;
 }
 
+/** Touche avec les états communs (D50) : voile, appui qui rétrécit, chiffre qui grossit au survol, focus clavier. */
 function Touche({ libelle, onPress, onLongPress, aide, desactive, children, testID }: PropsTouche) {
+  const etats = useEtats({ echelle: 0.92 });
   return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={libelle}
-      accessibilityHint={aide}
-      accessibilityState={{ disabled: desactive }}
-      disabled={desactive}
-      onPress={onPress}
-      onLongPress={onLongPress}
-      className="h-16 w-20 items-center justify-center rounded-full bg-surface active:bg-encre/10"
-    >
-      {children}
-    </Pressable>
+    <Animated.View style={etats.style}>
+      <Pressable
+        testID={testID}
+        accessibilityRole="button"
+        accessibilityLabel={libelle}
+        accessibilityHint={aide}
+        accessibilityState={{ disabled: desactive }}
+        disabled={desactive}
+        onPress={onPress}
+        onLongPress={onLongPress}
+        {...etats.gestes}
+        className="h-16 w-20 items-center justify-center rounded-full bg-surface"
+      >
+        <CoucheEtats etats={etats} rayon={32} />
+        <Decalage etats={etats} echelle={1.1}>
+          {children}
+        </Decalage>
+      </Pressable>
+    </Animated.View>
   );
 }
 
@@ -64,14 +74,7 @@ function Touche({ libelle, onPress, onLongPress, aide, desactive, children, test
  * Clavier numérique pour un code à 6 chiffres. Les chiffres ne sont gardés
  * qu'en mémoire le temps de la saisie, jamais journalisés.
  */
-export function ClavierPin({
-  onComplet,
-  longueur = 6,
-  titre,
-  erreur,
-  onBiometrie,
-  desactive = false,
-}: PropsClavierPin) {
+export function ClavierPin({ onComplet, longueur = 6, titre, erreur, onBiometrie, desactive = false }: PropsClavierPin) {
   const { t } = useTranslation();
   const chiffres = useRef('');
   const [compte, setCompte] = useState(0);
@@ -114,10 +117,7 @@ export function ClavierPin({
         testID="pin-progression"
       >
         {Array.from({ length: longueur }, (_, i) => (
-          <View
-            key={i}
-            className={`h-4 w-4 rounded-full ${i < compte ? 'bg-indigo' : 'border-2 border-encre-douce'}`}
-          />
+          <View key={i} className={`h-4 w-4 rounded-full ${i < compte ? 'bg-indigo' : 'border-2 border-encre-douce'}`} />
         ))}
       </View>
 

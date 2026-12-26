@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { natureJour } from '@/domain/cycle';
@@ -12,7 +12,7 @@ import { FeuilleJour } from '@/features/journal/FeuilleJour';
 import { FeuilleNoter } from '@/features/journal/FeuilleNoter';
 import { estHormonale, methodeCourante, predictionDe } from '@/features/session/selecteurs';
 import { useSession } from '@/features/session/session';
-import { Degrade, Ecran, Icone, iconesInterface, iconesMetier, libelleJourMois, LigneListe, ombres, Texte } from '@/ui';
+import { Apparition, Degrade, Ecran, Icone, iconesInterface, iconesMetier, libelleJourMois, LigneListe, ombres, Texte } from '@/ui';
 
 function Legende({ fertile }: { fertile: boolean }) {
   const { t } = useTranslation();
@@ -49,6 +49,9 @@ export default function Calendrier() {
   const [mois, setMois] = useState<MoisCivil>(() => moisDe(jour));
   const [detail, setDetail] = useState<DateCivile | null>(null);
   const [saisie, setSaisie] = useState<DateCivile | null>(null);
+  // Chaque retour sur l'onglet rejoue le glissement de la phrase de fiabilité.
+  const [passage, setPassage] = useState(0);
+  useFocusEffect(useCallback(() => setPassage((n) => n + 1), []));
 
   const prediction = useMemo(() => predictionDe(session, jour), [session, jour]);
   const hormonale = estHormonale(methodeCourante(session.methodes, jour));
@@ -94,7 +97,13 @@ export default function Calendrier() {
           <View className="mx-ecran gap-1 overflow-hidden rounded-carte px-5 py-5" testID="carte-prochaines">
             <Degrade arrets={[{ couleur: 'rose' }, { couleur: 'rose-pale' }]} sens="horizontal" rayon={28} />
             <Texte variante="titre-3">{messageProchaines}</Texte>
-            {resume.fiabilite ? <Texte variante="petit">{resume.fiabilite}</Texte> : null}
+            {resume.fiabilite ? (
+              <Apparition key={`${passage}-${resume.fiabilite}`} depuis={{ x: -24 }} delai={260} duree={520}>
+                <Texte variante="petit" testID="fiabilite">
+                  {resume.fiabilite}
+                </Texte>
+              </Apparition>
+            ) : null}
           </View>
         ) : null}
 

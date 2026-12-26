@@ -31,6 +31,38 @@ function aplatir(enfants: ReactNode): ReactNode[] {
   );
 }
 
+export interface PropsEnteteReglage {
+  icone: LucideIcon;
+  fond: string;
+  ton: NomJeton;
+  titre: string;
+  aide?: string;
+  /** Ajoute les marges de l'écran (en-tête posé hors d'une carte, D62). */
+  marge?: boolean;
+  testID?: string;
+}
+
+/** En-tête des cartes de réglage : pastille d'icône qui surgit avec un ressort, titre, aide. */
+export function EnteteReglage({ icone, fond, ton, titre, aide, marge = false, testID }: PropsEnteteReglage) {
+  return (
+    <View className={`flex-row items-center gap-3 ${marge ? 'px-ecran' : ''}`} testID={testID}>
+      <Animated.View entering={ZoomIn.delay(160).springify().damping(13).reduceMotion(ReduceMotion.System)}>
+        <View className={`h-12 w-12 items-center justify-center rounded-full ${fond}`}>
+          <Icone icone={icone} taille={22} ton={ton} />
+        </View>
+      </Animated.View>
+      <View className="flex-1 gap-0.5">
+        <Texte variante="titre-3">{titre}</Texte>
+        {aide ? (
+          <Texte variante="petit" ton="encre-douce">
+            {aide}
+          </Texte>
+        ) : null}
+      </View>
+    </View>
+  );
+}
+
 /**
  * Carte de réglage (D58, D59) : pastille d'icône colorée qui surgit avec un
  * ressort, titre, aide, puis le contenu et/ou des lignes pleine largeur.
@@ -41,21 +73,7 @@ export function CarteReglage({ icone, fond, ton, titre, aide, children, lignes, 
   return (
     <View className="mx-ecran mb-4 overflow-hidden rounded-carte bg-surface" testID={testID}>
       <View className={`gap-4 px-5 pt-5 ${rangees.length > 0 ? 'pb-2' : 'pb-5'}`}>
-        <View className="flex-row items-center gap-3">
-          <Animated.View entering={ZoomIn.delay(160).springify().damping(13).reduceMotion(ReduceMotion.System)}>
-            <View className={`h-12 w-12 items-center justify-center rounded-full ${fond}`}>
-              <Icone icone={icone} taille={22} ton={ton} />
-            </View>
-          </Animated.View>
-          <View className="flex-1 gap-0.5">
-            <Texte variante="titre-3">{titre}</Texte>
-            {aide ? (
-              <Texte variante="petit" ton="encre-douce">
-                {aide}
-              </Texte>
-            ) : null}
-          </View>
-        </View>
+        <EnteteReglage icone={icone} fond={fond} ton={ton} titre={titre} aide={aide} />
         {children}
       </View>
       {rangees.map((ligne, i) => (

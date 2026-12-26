@@ -15,6 +15,8 @@ export interface PropsGrillePlaquette {
   jour: DateCivile;
   progestative: boolean;
   onBasculer: (position: number, pris: boolean) => Promise<void>;
+  /** `false` en pleine largeur dans une carte (D62) : ni marges d'écran, ni fond propre. */
+  marge?: boolean;
 }
 
 type EtatComprime = 'pris' | 'aujourdhui' | 'manque' | 'futur';
@@ -93,7 +95,8 @@ function Comprime({ position, etat, actif, libelle, onPress }: PropsComprime) {
  * Grille de la plaquette, 7 comprimés par ligne. Un toucher confirme la prise
  * d'un comprimé du jour ou passé ; un second toucher l'annule.
  */
-export function GrillePlaquette({ plaquette, prises, jour, progestative, onBasculer }: PropsGrillePlaquette) {
+export function GrillePlaquette({ plaquette, prises, jour, progestative, onBasculer, marge = true }: PropsGrillePlaquette) {
+  const bord = marge ? 'px-ecran' : 'px-5';
   const { t } = useTranslation();
   const [dernier, setDernier] = useState<{ position: number; pris: boolean } | null>(null);
   const total = nombreComprimes(plaquette.format);
@@ -114,7 +117,7 @@ export function GrillePlaquette({ plaquette, prises, jour, progestative, onBascu
 
   return (
     <View className="gap-3" testID="grille-plaquette">
-      <View className="mx-ecran gap-2 rounded-carte bg-surface p-2">
+      <View className={`gap-2 p-2 ${marge ? 'mx-ecran rounded-carte bg-surface' : ''}`}>
         {lignes.map((ligne) => (
           <View key={ligne[0]} className="flex-row">
             {ligne.map((position) => {
@@ -145,14 +148,14 @@ export function GrillePlaquette({ plaquette, prises, jour, progestative, onBascu
         ))}
       </View>
       {plaquette.format === '21' ? (
-        <View className="px-ecran">
+        <View className={bord}>
           <Texte variante="petit" ton="encre-douce">
             {t('plaquette.pause')}
           </Texte>
         </View>
       ) : null}
       {dernier ? (
-        <View className="flex-row items-center justify-between gap-3 px-ecran" testID="annonce-prise">
+        <View className={`flex-row items-center justify-between gap-3 ${bord}`} testID="annonce-prise">
           <View className="flex-1">
             <Texte variante="petit">
               {t(dernier.pris ? 'plaquette.priseConfirmee' : 'plaquette.priseAnnulee', { n: dernier.position })}

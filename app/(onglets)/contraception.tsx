@@ -24,9 +24,11 @@ import {
   Bandeau,
   Bouton,
   CarteListe,
+  CarteReglage,
   CarteVedette,
   Cloche,
   Ecran,
+  EnteteReglage,
   Feuille,
   iconesInterface,
   iconesMetier,
@@ -38,6 +40,8 @@ import {
   SelecteurDate,
   Texte,
 } from '@/ui';
+import type { LucideIcon } from '@/ui/icons';
+import type { NomJeton } from '@/ui/jetons';
 
 /** Échéance proche : bandeau d'information à partir de 14 jours avant. */
 const JOURS_ECHEANCE_PROCHE = 14;
@@ -46,12 +50,19 @@ function estPilule(m: Methode | null): m is Methode {
   return m !== null && (m.type === 'pilule_combinee' || m.type === 'pilule_progestative');
 }
 
-function Section({ titre, children }: { titre: string; children: React.ReactNode }) {
+interface PropsSection {
+  titre: string;
+  icone: LucideIcon;
+  fond: string;
+  ton: NomJeton;
+  children: React.ReactNode;
+}
+
+/** Section autour d'une carte vedette : même en-tête à pastille que les cartes de réglage (D62). */
+function Section({ titre, icone, fond, ton, children }: PropsSection) {
   return (
-    <View className="gap-2">
-      <View className="px-ecran">
-        <Texte variante="titre-3">{titre}</Texte>
-      </View>
+    <View className="mb-6 gap-3">
+      <EnteteReglage marge icone={icone} fond={fond} ton={ton} titre={titre} />
       {children}
     </View>
   );
@@ -147,68 +158,79 @@ function SectionPilule({ methode, jour }: { methode: Methode; jour: DateCivile }
     );
   };
 
+  const enCours = plaquette !== null && !terminee;
+  const lienOubli = (
+    <LigneListe
+      testID="lien-oubli"
+      icone={iconesMetier.contraception}
+      titre={t('contraception.oubli')}
+      onPress={() => router.push('/oubli')}
+    />
+  );
+
   return (
-    <Section titre={t('plaquette.titre')}>
-      {plaquette && !terminee ? (
-        <View className="gap-3">
-          <View className="px-ecran">
-            <Texte variante="corps" ton="encre-douce">
-              {t('plaquette.periode', {
+    <>
+      <CarteReglage
+        icone={iconesMetier.contraception}
+        fond="bg-rose-pale"
+        ton="terre"
+        titre={t('plaquette.titre')}
+        aide={
+          enCours
+            ? t('plaquette.periode', {
                 debut: libelleJourMois(t, plaquette.debut),
                 fin: libelleJourMois(t, dernierJourPlaquette(plaquette)),
-              })}
-            </Texte>
-          </View>
-          {renouveler ? (
-            <Bandeau
-              marge
-              ton="info"
-              testID="alerte-renouvellement"
-              message={t('plaquette.renouvellement', { date: libelleJourMois(t, dernierJourPlaquette(plaquette)) })}
-            />
-          ) : null}
-          <GrillePlaquette
-            plaquette={plaquette}
-            prises={prises}
-            jour={jour}
-            progestative={progestative}
-            onBasculer={basculer}
-          />
-          {renouveler ? (
-            <View className="px-ecran">
-              <Bouton
-                testID="plaquette-suivante"
-                variante="secondaire"
-                libelle={t('plaquette.suivante')}
-                onPress={() => setFeuille(true)}
+              })
+            : t(terminee ? 'plaquette.terminee' : 'plaquette.aucune')
+        }
+        testID="section-plaquette"
+        lignes={
+          enCours ? (
+            <>
+              <GrillePlaquette
+                plaquette={plaquette}
+                prises={prises}
+                jour={jour}
+                progestative={progestative}
+                onBasculer={basculer}
+                marge={false}
               />
-            </View>
-          ) : null}
-        </View>
-      ) : (
-        <View className="gap-3 px-ecran">
-          <Texte variante="corps" ton="encre-douce">
-            {t(terminee ? 'plaquette.terminee' : 'plaquette.aucune')}
-          </Texte>
+              {renouveler ? (
+                <View className="px-5 py-3">
+                  <Bouton
+                    testID="plaquette-suivante"
+                    variante="secondaire"
+                    libelle={t('plaquette.suivante')}
+                    onPress={() => setFeuille(true)}
+                  />
+                </View>
+              ) : null}
+              {lienOubli}
+            </>
+          ) : (
+            lienOubli
+          )
+        }
+      >
+        {enCours && renouveler ? (
+          <Bandeau
+            ton="info"
+            testID="alerte-renouvellement"
+            message={t('plaquette.renouvellement', { date: libelleJourMois(t, dernierJourPlaquette(plaquette)) })}
+          />
+        ) : null}
+        {enCours ? null : (
           <Bouton
             testID="plaquette-ouvrir"
             libelle={t(terminee ? 'plaquette.suivante' : 'plaquette.nouvelle')}
             onPress={() => setFeuille(true)}
           />
-        </View>
-      )}
-      <CarteListe>
-        <LigneListe
-          testID="lien-oubli"
-          icone={iconesMetier.contraception}
-          titre={t('contraception.oubli')}
-          onPress={() => router.push('/oubli')}
-        />
-      </CarteListe>
+        )}
+      </CarteReglage>
       {feuille ? (
         <FeuillePlaquette methode={methode} precedente={plaquette} jour={jour} onFermer={() => setFeuille(false)} />
       ) : null}
-    </Section>
+    </>
   );
 }
 
@@ -277,84 +299,92 @@ export default function OngletContraception() {
 
   return (
     <Ecran testID="ecran-contraception" bords={['top']} titre={t('onglets.contraception')}>
-      <View className="gap-8 pt-2">
-        <Section titre={t('contraception.maMethode')}>
-          <CarteVedette
-            testID="changer-methode"
-            testIDTitre="methode-courante"
-            titre={courante ? t(`methodes.${courante.type}`) : t('contraception.aucuneMethode')}
-            texte={
-              courante
-                ? [
-                    t('contraception.depuis', { date: libelleDateLong(t, courante.debut) }),
-                    courante.type === 'pilule_progestative' && courante.sousType
-                      ? t(`contraception.sousTypes.${courante.sousType}`)
-                      : null,
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')
-                : t('contraception.aucuneAide')
-            }
-            arrets={[{ couleur: 'lilas' }, { couleur: 'bleu', opacite: 0.6 }]}
-            icone={iconesInterface.modifier}
-            libelleAction={t(courante && courante.type !== 'aucune' ? 'contraception.changer' : 'contraception.choisir')}
-            onPress={() => router.push('/methode')}
-          />
-          {courante && methodesAEcheance.has(courante.type) ? <EtatEcheance methode={courante} jour={jour} /> : null}
-        </Section>
+      <View className="h-2" />
 
-        {estPilule(courante) ? <SectionPilule methode={courante} jour={jour} /> : null}
+      <Section titre={t('contraception.maMethode')} icone={iconesMetier.contraception} fond="bg-lilas" ton="indigo">
+        <CarteVedette
+          testID="changer-methode"
+          testIDTitre="methode-courante"
+          titre={courante ? t(`methodes.${courante.type}`) : t('contraception.aucuneMethode')}
+          texte={
+            courante
+              ? [
+                  t('contraception.depuis', { date: libelleDateLong(t, courante.debut) }),
+                  courante.type === 'pilule_progestative' && courante.sousType
+                    ? t(`contraception.sousTypes.${courante.sousType}`)
+                    : null,
+                ]
+                  .filter(Boolean)
+                  .join(' · ')
+              : t('contraception.aucuneAide')
+          }
+          arrets={[{ couleur: 'lilas' }, { couleur: 'bleu', opacite: 0.6 }]}
+          icone={iconesInterface.modifier}
+          libelleAction={t(courante && courante.type !== 'aucune' ? 'contraception.changer' : 'contraception.choisir')}
+          onPress={() => router.push('/methode')}
+        />
+        {courante && methodesAEcheance.has(courante.type) ? <EtatEcheance methode={courante} jour={jour} /> : null}
+      </Section>
 
-        <Section titre={t('contraception.urgenceTitre')}>
-          <CarteVedette
-            testID="lien-urgence"
-            titre={t('contraception.urgence')}
-            texte={t('contraception.urgenceAide')}
-            arrets={[{ couleur: 'rose', opacite: 0.75 }, { couleur: 'peche' }]}
-            icone={iconesInterface.ouvrir}
-            onPress={() => router.push('/urgence')}
-          />
-          <CarteListe>
-            {rapportsRecents.map((r) => (
-              <LigneListe
-                key={r.id}
-                testID={`rapport-${r.id}`}
-                titre={t('contraception.rapportDu', { date: libelleJourMois(t, r.date), heure: libelleHeure(r.heure) })}
-                onPress={() => router.push({ pathname: '/urgence/[id]', params: { id: r.id } })}
-              />
-            ))}
-          </CarteListe>
-        </Section>
+      {estPilule(courante) ? <SectionPilule methode={courante} jour={jour} /> : null}
 
-        <Section titre={t('contraception.rappelsTitre')}>
-          <CarteListe>
+      <Section titre={t('contraception.urgenceTitre')} icone={iconesMetier.urgence} fond="bg-peche" ton="terre">
+        <CarteVedette
+          testID="lien-urgence"
+          titre={t('contraception.urgence')}
+          texte={t('contraception.urgenceAide')}
+          arrets={[{ couleur: 'rose', opacite: 0.75 }, { couleur: 'peche' }]}
+          icone={iconesInterface.ouvrir}
+          onPress={() => router.push('/urgence')}
+        />
+        <CarteListe>
+          {rapportsRecents.map((r) => (
             <LigneListe
-              testID="lien-rappels"
-              visuel={(etats) => <Cloche active={prochain !== null} etats={etats} />}
-              titre={t('contraception.rappels')}
-              sousTitre={resumeRappels}
-              onPress={() => router.push('/rappels')}
+              key={r.id}
+              testID={`rapport-${r.id}`}
+              titre={t('contraception.rapportDu', { date: libelleJourMois(t, r.date), heure: libelleHeure(r.heure) })}
+              onPress={() => router.push({ pathname: '/urgence/[id]', params: { id: r.id } })}
             />
-          </CarteListe>
-        </Section>
+          ))}
+        </CarteListe>
+      </Section>
 
-        {historique.length > 0 ? (
-          <Section titre={t('contraception.historique')}>
-            <CarteListe>
-              {historique.map((m) => (
-                <LigneListe
-                  key={m.id}
-                  titre={t(`methodes.${m.type}`)}
-                  sousTitre={t('contraception.periode', {
-                    debut: libelleJourMois(t, m.debut),
-                    fin: libelleJourMois(t, m.fin ?? m.debut),
-                  })}
-                />
-              ))}
-            </CarteListe>
-          </Section>
-        ) : null}
-      </View>
+      <CarteReglage
+        icone={iconesInterface.heure}
+        fond="bg-lilas"
+        ton="indigo"
+        titre={t('contraception.rappelsTitre')}
+        testID="section-rappels"
+        lignes={
+          <LigneListe
+            testID="lien-rappels"
+            visuel={(etats) => <Cloche active={prochain !== null} etats={etats} />}
+            titre={t('contraception.rappels')}
+            sousTitre={resumeRappels}
+            onPress={() => router.push('/rappels')}
+          />
+        }
+      />
+
+      {historique.length > 0 ? (
+        <CarteReglage
+          icone={iconesMetier.calendrier}
+          fond="bg-rose-pale"
+          ton="terre"
+          titre={t('contraception.historique')}
+          testID="section-historique"
+          lignes={historique.map((m) => (
+            <LigneListe
+              key={m.id}
+              titre={t(`methodes.${m.type}`)}
+              sousTitre={t('contraception.periode', {
+                debut: libelleJourMois(t, m.debut),
+                fin: libelleJourMois(t, m.fin ?? m.debut),
+              })}
+            />
+          ))}
+        />
+      ) : null}
     </Ecran>
   );
 }

@@ -258,3 +258,9 @@ L'écran Méthode (choisir ou modifier) reprend le langage de D58 à D60, sans n
 - **Durée** : carte à pastille rose pâle (horloge). Le compteur arrive en glissant quand la durée est connue ; la case « Je ne connais pas la durée » reste dessous.
 
 Les cartes qui dépendent du type choisi arrivent en glissant. Les identifiants de test et les libellés lus restent les mêmes. Le bouton « Enregistrer » reste fixé en pied d'écran.
+
+### D62. Onglet Contraception au design du Profil
+L'onglet Contraception reprend le langage de D58 à D61, sans nouvelle chaîne. Les deux cartes vedettes en dégradé (« Ma méthode », « Contraception d'urgence ») restent les points forts de l'écran.
+- Leurs titres de section reçoivent l'en-tête à pastille des cartes de réglage, extrait en `EnteteReglage` (`src/ui/CarteReglage.tsx`, option `marge` hors d'une carte).
+- **Ma plaquette** devient une `CarteReglage` (pastille rose pâle). La période, ou « aucune plaquette » / « terminée », passe en aide de la carte. Le bandeau de renouvellement et le bouton « Commencer une plaquette » sont dans la carte. La grille des comprimés, le bouton « plaquette suivante » et le lien « J'ai oublié une pilule » sont des lignes pleine largeur. `GrillePlaquette` accepte `marge={false}` : pleine largeur, sans fond propre. Ainsi les sept comprimés de 44 dp tiennent encore sur un écran de 360 dp.
+- **Mes rappels** et **Historique** deviennent des `CarteReglage` à lignes (pastilles horloge et calendrier). La cloche animée de la ligne des rappels est conservée.

@@ -153,6 +153,14 @@ describe('composant AnneauCycle', () => {
     expect(screen.getByTestId('anneau-estimees')).toBeTruthy();
   });
 
+  it('peu de données : pastille « Estimation », niveau de confiance lu en entier (D87)', async () => {
+    const p = predire({ jours: regles(['2026-12-01']), aujourdhui: '2026-12-10' });
+    await rendre(<AnneauCycle prediction={p} jour="2026-12-10" hormonale={false} />);
+    expect(screen.getByText('Estimation')).toBeTruthy();
+    expect(screen.queryByText('Estimation peu sûre')).toBeNull();
+    expect(screen.getByTestId('anneau').props.accessibilityLabel).toContain('Estimation peu sûre : il faut encore quelques cycles notés.');
+  });
+
   it('méthode hormonale : ni fertilité ni ovulation, et l’écran le dit', async () => {
     const p = predire({ jours: historique, hormonale: true, aujourdhui: '2026-12-10' });
     await rendre(<AnneauCycle prediction={p} jour="2026-12-10" hormonale />);

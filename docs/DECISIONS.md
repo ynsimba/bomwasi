@@ -443,3 +443,7 @@ L'état de chaque point de la section 12 est tenu dans `docs/TERMINE.md`.
 - **Constat** : avec la fourchette élargie de D85 (± 7 jours sans assez de cycles), la période fertile estimée peut commencer dès le 3e jour du cycle. Son arc, dessiné après celui des règles, cachait alors les jours de règles en cours.
 - **Correction** (`segmentsAnneau`) : l'arc des règles couvre la durée prévue, prolongée jusqu'au dernier jour noté si les règles durent plus longtemps (`finDernieresRegles` dans la prédiction) ; l'arc de la période fertile commence le lendemain de la fin des règles, jamais par-dessus.
 - La prédiction elle-même ne change pas : le calendrier, la bande de la semaine et le message du jour donnent déjà la priorité aux règles notées ou estimées sur la période fertile.
+
+### D87. Pastille « Estimation » au centre de l'anneau
+- **Demande** : remplacer « Estimation peu sûre » par « Estimation » dans la pastille au centre de l'anneau (« Estimate » en anglais, « Ekeke » en lingala, brouillon). « Estimation moyenne » et « Estimation fiable » ne changent pas.
+- Le niveau de confiance reste donné (SPEC §2.5) : le lecteur d'écran lit toujours « Estimation peu sûre : il faut encore quelques cycles notés. » sur l'anneau, et la carte des prochaines règles du calendrier l'écrit en toutes lettres. À l'écran d'accueil, une estimation sans qualificatif est la moins sûre des trois.

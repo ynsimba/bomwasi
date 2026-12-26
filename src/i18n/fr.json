@@ -287,7 +287,7 @@
       "jours_one": "jour",
       "jours_other": "jours",
       "confiance": {
-        "faible": "Estimation peu sûre",
+        "faible": "Estimation",
         "moyenne": "Estimation moyenne",
         "bonne": "Estimation fiable"
       }

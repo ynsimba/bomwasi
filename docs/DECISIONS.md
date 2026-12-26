@@ -407,3 +407,4 @@ L'état de chaque point de la section 12 est tenu dans `docs/TERMINE.md`.
 - `Ecran` accepte `titreVisuel`, affiché à la place du texte du titre ; `titre` reste le nom lu par le lecteur d'écran (« Ton compte Bomwasi »), et le logo y est masqué pour ne pas être lu deux fois.
 - L'ordre des mots dépend de la langue : une seule clé avec un emplacement pour le logo (`demarrage.compte.titreLogo` : « Ton compte {{logo}} », « Your {{logo}} account », « Compte na yo ya {{logo}} »).
 - Le logo grandit avec la taille de police choisie (`hauteurTexte` de `Logo`), comme le texte qu'il remplace.
+- Sur demande, le petit texte « Bomwasi » au-dessus de ce titre est retiré : il répétait le nom juste avant le logo. Un titre avec `titreVisuel` garde le grand en-tête aligné à gauche, même sans surtitre.

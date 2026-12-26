@@ -50,7 +50,6 @@ export default function Compte() {
     <Ecran
       testID="ecran-compte"
       onRetour={() => router.back()}
-      surtitre={t('app.nom')}
       titre={t('demarrage.compte.titre')}
       titreVisuel={<TitreAvecLogo modele={t('demarrage.compte.titreLogo', { logo: SEPARATEUR })} />}
       intro={t('demarrage.compte.intro')}

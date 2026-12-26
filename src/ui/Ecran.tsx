@@ -85,8 +85,8 @@ export function Ecran({
     </Animated.View>
   ) : null;
 
-  // Avec un surtitre (parcours de démarrage), le titre reste grand et aligné à gauche.
-  const enteteCompact = Boolean(titre) && !surtitre;
+  // Avec un surtitre (parcours de démarrage) ou un titre visuel (logo), le titre reste grand et aligné à gauche.
+  const enteteCompact = Boolean(titre) && !surtitre && !titreVisuel;
 
   const entete = enteteCompact ? (
     <View className="gap-3 px-ecran pb-4 pt-2">

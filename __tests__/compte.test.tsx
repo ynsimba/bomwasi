@@ -132,6 +132,7 @@ describe('compte', () => {
     // Le logo remplace le mot Bomwasi dans le titre, lu en entier par le lecteur d'écran (D81).
     expect(screen.getByRole('header', { name: 'Ton compte Bomwasi' })).toBeTruthy();
     expect(screen.getByText('Ton compte')).toBeTruthy();
+    expect(screen.queryByText('Bomwasi')).toBeNull();
     expect(screen.getByTestId('compte-logo', { includeHiddenElements: true })).toBeTruthy();
     await fireEvent.press(screen.getByTestId('compte-creer'));
     expect(mockRouteur.push).toHaveBeenLastCalledWith('/creer-compte');

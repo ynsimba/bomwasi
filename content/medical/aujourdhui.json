@@ -13,10 +13,10 @@
   {
     "id": "aujourdhui.fertile.texte",
     "langue": "fr",
-    "texte": "Tu es dans ta période fertile estimée. C’est autour de l’ovulation qu’une grossesse est le plus probable. Ce n’est qu’une estimation : la date de l’ovulation peut varier.",
+    "texte": "Période fertile estimée : une grossesse est plus probable ces jours-ci.",
     "source": "NHS, « Periods and fertility in the menstrual cycle » (page révisée le 5 janvier 2023), sections sur l’ovulation et la période fertile. À vérifier par la validatrice : la révision prévue de cette page (janvier 2026) est dépassée.",
     "url_source": "https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/",
-    "version": 1,
+    "version": 2,
     "statut": "brouillon",
     "valide_par": "",
     "valide_le": ""

@@ -417,7 +417,7 @@ L'état de chaque point de la section 12 est tenu dans `docs/TERMINE.md`.
 ### D83. Message du jour sur la grossesse dans « Aujourd'hui »
 - **Demande** : un petit message selon le jour, par exemple « zéro risque de grossesse aujourd'hui » ou « risque élevé de tomber enceinte ». « Zéro risque » est refusé : SPEC §2.4 interdit « jour sans risque » ou équivalent, et c'est faux (une grossesse reste possible, même juste après les règles). Choix validé par l'utilisatrice du projet : un message chaque jour, sans jamais dire qu'un jour est sûr.
 - **Messages** (carte sous l'anneau, `probabiliteGrossesseDuJour` dans `src/domain/cycle.ts`) :
-  - dans la période fertile estimée : « Risque de grossesse plus élevé » ; une grossesse est le plus probable autour de l'ovulation, la date n'est qu'une estimation ;
+  - dans la période fertile estimée : « Risque de grossesse plus élevé », puis « Période fertile estimée : une grossesse est plus probable ces jours-ci. » (raccourci sur demande, version 2 du texte) ;
   - les autres jours : « Risque de grossesse moins élevé, jamais nul » ; moins probable mais possible, l'ovulation peut arriver plus tôt ou plus tard, compter les jours ne suffit pas pour éviter une grossesse.
 - **Aucun message** sans période fertile calculée : aucune règle notée, ou méthode hormonale déclarée (SPEC §192). Un « risque moins élevé » sans estimation derrière serait trompeur.
 - **Contenus médicaux** : les quatre textes sont dans `content/medical/aujourdhui.json`, en `brouillon`, source NHS « Fertility in the menstrual cycle » (même page que l'article du cycle, révision dépassée signalée à la validatrice). Ils bloquent le build de production jusqu'à validation, comme les autres. 32 contenus au total.

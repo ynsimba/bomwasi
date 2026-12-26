@@ -23,6 +23,16 @@ import { Texte, usePreferences } from '@/ui';
 import { rendre } from './outils/rendu';
 
 jest.mock('@/data/ouvrir', () => ({ ouvrirBase: jest.fn(), effacerBase: jest.fn() }));
+// Annuaire vide en production ; un test le remplit avec une structure fictive (jamais livrée).
+let mockStructures: unknown[] | null = null;
+jest.mock('@/features/contraception/contenus', () => {
+  const reel = jest.requireActual<typeof import('@/features/contraception/contenus')>('@/features/contraception/contenus');
+  // defineProperty : un accesseur dans un littéral avec « ... » serait lu une seule fois par Babel.
+  return Object.defineProperty({ ...reel, __esModule: true }, 'structuresAnnuaire', {
+    get: () => mockStructures ?? reel.structuresAnnuaire,
+    enumerable: true,
+  });
+});
 jest.mock('@/features/donnees/partage', () => ({
   partagerFichier: jest.fn(async () => undefined),
   partageDisponible: jest.fn(async () => true),
@@ -272,6 +282,37 @@ describe('Trouver de l’aide et À propos', () => {
     await rendre(<EcranAide />);
     expect(screen.getByTestId('aide-vide')).toBeTruthy();
     expect(screen.getByText(/centre de santé ou à la pharmacie la plus proche/)).toBeTruthy();
+  });
+
+  it('annuaire rempli : une carte par type, adresse et numéro tels que fournis', async () => {
+    mockStructures = [
+      {
+        id: 's1',
+        nom: 'Structure fictive de test',
+        type: 'pharmacie',
+        ville: 'Ville test',
+        commune: 'Commune test',
+        adresse: 'Adresse test',
+        telephone: null,
+        horaires: 'Horaires test',
+        source: 'test',
+        url_source: 'https://exemple.test',
+        version: 1,
+        statut: 'brouillon',
+        valide_par: '',
+        valide_le: '',
+      },
+    ];
+    try {
+      await rendre(<EcranAide />);
+      expect(screen.getByTestId('aide-groupe-pharmacie')).toBeTruthy();
+      expect(screen.getByText('Pharmacie')).toBeTruthy();
+      expect(screen.getByText('Adresse test, Commune test, Ville test · Horaires test')).toBeTruthy();
+      expect(screen.getByTestId('bandeau-non-valide')).toBeTruthy();
+      expect(screen.queryByTestId('aide-groupe-hopital')).toBeNull();
+    } finally {
+      mockStructures = null;
+    }
   });
 
   it('limites, version des contenus et sources', async () => {

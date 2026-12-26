@@ -302,3 +302,10 @@ L'écran Comprendre reprend le langage de D58 à D66 :
 - Le bandeau « Non validé » reste entre les deux cartes. Sans résultat, l'état vide remplace la carte des articles.
 
 Les identifiants de test et la recherche locale ne changent pas. Le projet n'a pas de configuration Prettier : `app/rapports/index.tsx`, qu'un formatage par défaut avait passé en guillemets doubles, revient au style du projet (guillemets simples).
+
+### D68. Écran Trouver de l'aide au design du Profil
+L'écran Aide reprend le langage de D58 à D67, sans nouvelle chaîne :
+- **Annuaire vide** (cas actuel, `content/annuaire/structures.json` est vide) : une `CarteReglage` à pastille lilas (soin) dit qu'aucune adresse vérifiée n'existe encore. Le conseil « rends-toi au centre de santé ou à la pharmacie la plus proche » est mis en avant dans la carte, dans un encart pêche avec l'icône info.
+- **Annuaire rempli** : une carte par type de structure (centre de santé, pharmacie, hôpital, soutien), dans cet ordre, sans carte pour un type absent. La pharmacie a le comprimé sur fond pêche ; les autres types ont le soin sur fond lilas ou rose pâle. Chaque structure est une ligne : nom, puis adresse, numéro et horaires tels que fournis par l'annuaire. Le type n'y est plus répété, puisque la carte le nomme. Le bandeau « Non validé » reste au-dessus.
+
+Rien n'est inventé : le test du cas rempli utilise une structure fictive, déclarée dans le test seulement.

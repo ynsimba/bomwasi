@@ -72,7 +72,8 @@ interface PropsArc {
   delai: number;
   stroke: string;
   strokeWidth: number;
-  strokeDasharray?: string;
+  /** Opacité du trait : la fourchette estimée est une bande pâle. */
+  strokeOpacity?: number;
   /** Gros point au début de l'arc (règles, période fertile). */
   depart?: { couleur: string; bord: string };
   testID?: string;
@@ -82,7 +83,7 @@ interface PropsArc {
  * Arc qui se trace depuis son début à chaque passage et glisse vers ses
  * nouvelles bornes quand les données changent.
  */
-function ArcAnime({ centre, rayon, angles: [debut, fin], passage, reduit, delai, stroke, strokeWidth, strokeDasharray, depart, testID }: PropsArc) {
+function ArcAnime({ centre, rayon, angles: [debut, fin], passage, reduit, delai, stroke, strokeWidth, strokeOpacity = 1, depart, testID }: PropsArc) {
   const a = useSharedValue(debut);
   const b = useSharedValue(reduit ? fin : debut);
   const point = useSharedValue(reduit ? 1 : 0);
@@ -121,7 +122,7 @@ function ArcAnime({ centre, rayon, angles: [debut, fin], passage, reduit, delai,
         animatedProps={proprietesArc}
         stroke={stroke}
         strokeWidth={strokeWidth}
-        strokeDasharray={strokeDasharray}
+        strokeOpacity={strokeOpacity}
         strokeLinecap="round"
         fill="none"
       />
@@ -217,7 +218,7 @@ function Centre({ prediction, jour }: { prediction: Prediction | null; jour: Dat
  * Anneau du cycle (D41, D44) : le tour complet est le cycle en cours, midi le
  * premier jour des règles. Règles en rose, période fertile estimée en bleu
  * (jamais avec une méthode hormonale), début possible des règles suivantes
- * en pointillés, pastille du jour. Le centre donne une fourchette.
+ * en bande pâle, pastille du jour. Le centre donne une fourchette.
  *
  * À chaque arrivée sur l'écran, les arcs se tracent et la pastille du jour
  * parcourt le cycle depuis midi ; quand les données changent, tout glisse vers
@@ -244,7 +245,7 @@ export function AnneauCycle({ prediction, jour, hormonale, passage = 0, actif = 
     p && segments ? anglesPlage(p, segments.total, r, epaisseur) : null;
   const regles = angles(segments?.regles ?? null, EPAISSEUR_ARC, rayon);
   const fertile = angles(segments?.fertilite ?? null, EPAISSEUR_ARC, rayon);
-  const estimees = angles(segments?.reglesEstimees ?? null, 10, rayon);
+  const estimees = angles(segments?.reglesEstimees ?? null, EPAISSEUR_ARC, rayon);
   const angleAujourdhui = segments ? angleDuJour(segments.aujourdhui + 0.5, segments.total) : 0;
 
   // Pastille du jour : parcourt le cycle depuis midi, puis suit les changements.
@@ -336,8 +337,8 @@ export function AnneauCycle({ prediction, jour, hormonale, passage = 0, actif = 
                 angles={estimees}
                 delai={450}
                 stroke={couleurs.rose}
-                strokeWidth={6}
-                strokeDasharray="8 8"
+                strokeWidth={EPAISSEUR_ARC}
+                strokeOpacity={0.3}
               />
             ) : null}
             {regles ? (

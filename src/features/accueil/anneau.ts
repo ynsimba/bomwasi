@@ -81,11 +81,11 @@ export function cheminArc(centre: number, rayon: number, debut: number, fin: num
 }
 
 /**
- * Angles d'une plage de jours, raccourcis de la demi-épaisseur du trait
- * pour que les bouts arrondis restent dans la plage.
+ * Angles d'une plage de jours, raccourcis de chaque côté de la moitié de `ecart`
+ * (en dp, le long du cercle) : les parties, à bouts droits, restent séparées (D89).
  */
-export function anglesPlage(p: PlageJours, total: number, rayon: number, epaisseur: number): [number, number] {
-  const marge = ((epaisseur / 2) / rayon) * (180 / Math.PI);
+export function anglesPlage(p: PlageJours, total: number, rayon: number, ecart: number): [number, number] {
+  const marge = ((ecart / 2) / rayon) * (180 / Math.PI);
   const debut = angleDuJour(p.debut, total);
   const fin = angleDuJour(p.fin + 1, total);
   if (fin - debut <= 2 * marge) {

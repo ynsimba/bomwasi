@@ -82,11 +82,12 @@ describe('géométrie de l’anneau', () => {
     expect(centreAnneau(predire({ jours: historique, aujourdhui: '2026-11-25' }), '2026-11-25')).toEqual({ type: 'enCours', jours: 2 });
   });
 
-  it('arcs : bouts arrondis gardés dans la plage, plage trop courte réduite à un point', () => {
-    const [a, b] = anglesPlage({ debut: 1, fin: 5 }, 28, 100, 28);
-    expect(a).toBeGreaterThan(0);
-    expect(b).toBeLessThan((5 / 28) * 360);
-    const [c, d] = anglesPlage({ debut: 1, fin: 1 }, 28, 100, 28);
+  it('arcs : bouts droits séparés par un petit espace, plage trop courte réduite à un point (D89)', () => {
+    const [a, b] = anglesPlage({ debut: 1, fin: 5 }, 28, 100, 4);
+    // 4 dp sur un rayon de 100 : 2 dp de chaque côté, soit environ 1,15°.
+    expect(a).toBeCloseTo(1.146, 2);
+    expect(b).toBeCloseTo((5 / 28) * 360 - 1.146, 2);
+    const [c, d] = anglesPlage({ debut: 1, fin: 1 }, 28, 100, 40);
     expect(c).toBe(d);
     expect(cheminArc(100, 50, 0, 360)).toMatch(/^M 100\.00 50\.00 A 50\.00 50\.00 0 1 1 /);
     expect(cheminArc(100, 50, 0, 90)).toContain(' 0 0 1 150.00 100.00');

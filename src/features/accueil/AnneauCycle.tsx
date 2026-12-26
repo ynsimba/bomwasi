@@ -26,6 +26,8 @@ import { anglesPlage, angleDuJour, centreAnneau, cheminArc, pointSurCercle, segm
 const TAILLE_MAX = 320;
 const EPAISSEUR_PISTE = 40;
 const EPAISSEUR_ARC = 28;
+/** Espace entre deux parties de l'anneau, en dp le long du cercle (D89). */
+const ECART_PARTIES = 4;
 const TAILLE_PASTILLE = 56;
 const TAILLE_DEPART = 30;
 /** Tracé des arcs à l'arrivée sur l'écran. */
@@ -43,7 +45,6 @@ const TRANSITION = Easing.inOut(Easing.cubic);
 const REBOND = Easing.out(Easing.back(2));
 
 const PathAnime = Animated.createAnimatedComponent(Path);
-const CercleAnime = Animated.createAnimatedComponent(Circle);
 
 export interface PropsAnneauCycle {
   prediction: Prediction | null;
@@ -79,8 +80,6 @@ interface PropsArc {
   strokeWidth: number;
   /** Opacité du trait : la fourchette estimée est une bande pâle. */
   strokeOpacity?: number;
-  /** Gros point au début de l'arc (règles, période fertile). */
-  depart?: { couleur: string; bord: string };
   testID?: string;
 }
 
@@ -88,10 +87,9 @@ interface PropsArc {
  * Arc qui se trace depuis son début à chaque passage et glisse vers ses
  * nouvelles bornes quand les données changent.
  */
-function ArcAnime({ centre, rayon, angles: [debut, fin], passage, reduit, delai, stroke, strokeWidth, strokeOpacity = 1, depart, testID }: PropsArc) {
+function ArcAnime({ centre, rayon, angles: [debut, fin], passage, reduit, delai, stroke, strokeWidth, strokeOpacity = 1, testID }: PropsArc) {
   const a = useSharedValue(debut);
   const b = useSharedValue(reduit ? fin : debut);
-  const point = useSharedValue(reduit ? 1 : 0);
   const nouveauPassage = useNouveauPassage(passage);
 
   useEffect(() => {
@@ -99,40 +97,31 @@ function ArcAnime({ centre, rayon, angles: [debut, fin], passage, reduit, delai,
     if (reduit) {
       a.set(debut);
       b.set(fin);
-      point.set(1);
     } else if (nouveau) {
       a.set(debut);
       b.set(debut);
-      point.set(0);
       b.set(withDelay(delai, withTiming(fin, { duration: DUREE_TRACE, easing: SORTIE })));
-      point.set(withDelay(delai, withTiming(1, { duration: 320, easing: REBOND })));
     } else {
       a.set(withTiming(debut, { duration: DUREE_TRANSITION, easing: TRANSITION }));
       b.set(withTiming(fin, { duration: DUREE_TRANSITION, easing: TRANSITION }));
     }
     // nouveauPassage lit une ref : seul le changement de `passage` compte.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debut, fin, passage, reduit, delai, a, b, point]);
+  }, [debut, fin, passage, reduit, delai, a, b]);
 
   const proprietesArc = useAnimatedProps(() => ({ d: cheminArc(centre, rayon, a.get(), b.get()) }));
-  const proprietesDepart = useAnimatedProps(() => {
-    const p = pointSurCercle(centre, rayon, a.get());
-    return { cx: p.x, cy: p.y, r: 15 * point.get() };
-  });
 
+  // Bouts droits : les parties de l'anneau n'ont pas de bords arrondis (D89).
   return (
-    <>
-      <PathAnime
-        testID={testID}
-        animatedProps={proprietesArc}
-        stroke={stroke}
-        strokeWidth={strokeWidth}
-        strokeOpacity={strokeOpacity}
-        strokeLinecap="round"
-        fill="none"
-      />
-      {depart ? <CercleAnime animatedProps={proprietesDepart} fill={depart.couleur} stroke={depart.bord} strokeWidth={4} /> : null}
-    </>
+    <PathAnime
+      testID={testID}
+      animatedProps={proprietesArc}
+      stroke={stroke}
+      strokeWidth={strokeWidth}
+      strokeOpacity={strokeOpacity}
+      strokeLinecap="butt"
+      fill="none"
+    />
   );
 }
 
@@ -255,11 +244,11 @@ export function AnneauCycle({ prediction, jour, hormonale, passage = 0, actif = 
   const vide = segments === null;
   const cleCentre = `${passage}-${JSON.stringify(centreAnneau(prediction, jour))}`;
 
-  const angles = (p: PlageJours | null, epaisseur: number, r: number): [number, number] | null =>
-    p && segments ? anglesPlage(p, segments.total, r, epaisseur) : null;
-  const regles = angles(segments?.regles ?? null, EPAISSEUR_ARC, rayon);
-  const fertile = angles(segments?.fertilite ?? null, EPAISSEUR_ARC, rayon);
-  const estimees = angles(segments?.reglesEstimees ?? null, EPAISSEUR_ARC, rayon);
+  const angles = (p: PlageJours | null, r: number): [number, number] | null =>
+    p && segments ? anglesPlage(p, segments.total, r, ECART_PARTIES) : null;
+  const regles = angles(segments?.regles ?? null, rayon);
+  const fertile = angles(segments?.fertilite ?? null, rayon);
+  const estimees = angles(segments?.reglesEstimees ?? null, rayon);
   const angleAujourdhui = segments ? angleDuJour(segments.aujourdhui + 0.5, segments.total) : 0;
 
   // Pastille du jour : parcourt le cycle depuis midi, puis suit les changements.
@@ -339,7 +328,7 @@ export function AnneauCycle({ prediction, jour, hormonale, passage = 0, actif = 
                 animatedProps={proprietesBalayage}
                 stroke={`url(#rose${ids})`}
                 strokeWidth={EPAISSEUR_ARC}
-                strokeLinecap="round"
+                strokeLinecap="butt"
                 fill="none"
               />
             ) : null}
@@ -364,7 +353,6 @@ export function AnneauCycle({ prediction, jour, hormonale, passage = 0, actif = 
                 delai={0}
                 stroke={`url(#rose${ids})`}
                 strokeWidth={EPAISSEUR_ARC}
-                depart={{ couleur: couleurs.terre, bord: couleurs.fond }}
               />
             ) : null}
             {fertile ? (
@@ -376,7 +364,6 @@ export function AnneauCycle({ prediction, jour, hormonale, passage = 0, actif = 
                 delai={250}
                 stroke={`url(#bleu${ids})`}
                 strokeWidth={EPAISSEUR_ARC}
-                depart={{ couleur: couleurs.bleu, bord: couleurs.fond }}
               />
             ) : null}
           </Svg>

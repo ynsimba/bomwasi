@@ -452,3 +452,7 @@ L'état de chaque point de la section 12 est tenu dans `docs/TERMINE.md`.
 - **Demande** : afficher les règles estimées sur l'anneau. L'arc rose pâle des règles suivantes (fourchette, en fin de tour) était masqué pendant les règles en cours ; il est désormais toujours affiché, sauf après la fin de la fourchette (retard), où il n'a plus de sens.
 - **Sans chevauchement** : les règles notées passent avant les règles estimées, qui passent avant la période fertile estimée (même ordre que le calendrier et la bande de la semaine). L'arc des règles estimées commence après celui des règles ; l'arc de la période fertile s'arrête la veille des règles estimées.
 - **Lecteur d'écran** : pendant les règles, l'anneau ajoute « Règles suivantes attendues entre le … et le … » (`fleuve.suivantes`), pour que l'arc ne repose pas sur la couleur seule. Lingala en brouillon.
+
+### D89. Parties de l'anneau à bouts droits
+- **Demande** : revoir le design de l'anneau ; les parties ne doivent pas avoir de bords arrondis. Les arcs (règles, période fertile, règles estimées, balayage sans données) passent en bouts droits (`strokeLinecap="butt"`), et les gros points ronds qui marquaient le début des règles et de la période fertile sont retirés.
+- Deux parties voisines sont séparées par un espace de 4 dp le long du cercle (`ECART_PARTIES`), pour rester distinctes sans bouts arrondis. La pastille du jour (avec son numéro) et le point de départ de l'anneau vide restent ronds : ce sont des repères, pas des parties.

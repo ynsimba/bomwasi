@@ -1,55 +1,18 @@
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { View } from 'react-native';
-import Animated, { FadeIn, FadeInDown, ReduceMotion, ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown, ReduceMotion } from 'react-native-reanimated';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import type { Reglages } from '@/data/reglages';
 import { useSession } from '@/features/session/session';
 import { DUREE_CYCLE_INITIALE, DUREE_REGLES_INITIALE } from '@/features/session/demarrage';
-import { Apparition, Bandeau, ChoixSegmente, Compteur, Ecran, Icone, iconesInterface, iconesMetier, Puce, Texte, type OptionSegment } from '@/ui';
-import type { LucideIcon } from '@/ui/icons';
-import type { NomJeton } from '@/ui/jetons';
+import { Apparition, Bandeau, CarteReglage, ChoixSegmente, Compteur, Ecran, iconesInterface, iconesMetier, Puce, Texte, type OptionSegment } from '@/ui';
 
 const echelles = [1, 1.15, 1.3] as const;
 type Echelle = (typeof echelles)[number];
 const variantesExemple = { 1: 'corps', 1.15: 'titre-3', 1.3: 'titre-2' } as const;
 const clesTailles = { 1: 'normale', 1.15: 'grande', 1.3: 'tresGrande' } as const;
-
-interface PropsSection {
-  icone: LucideIcon;
-  /** Fond de la pastille d'icône (classe Tailwind) et ton de l'icône. */
-  fond: string;
-  ton: NomJeton;
-  titre: string;
-  aide?: string;
-  children: ReactNode;
-  testID?: string;
-}
-
-/** Carte de réglage (D58) : pastille d'icône qui surgit, titre, aide, contenu. */
-function Section({ icone, fond, ton, titre, aide, children, testID }: PropsSection) {
-  return (
-    <View className="mx-ecran mb-4 gap-4 rounded-carte bg-surface p-5" testID={testID}>
-      <View className="flex-row items-center gap-3">
-        <Animated.View entering={ZoomIn.delay(160).springify().damping(13).reduceMotion(ReduceMotion.System)}>
-          <View className={`h-12 w-12 items-center justify-center rounded-full ${fond}`}>
-            <Icone icone={icone} taille={22} ton={ton} />
-          </View>
-        </Animated.View>
-        <View className="flex-1 gap-0.5">
-          <Texte variante="titre-3">{titre}</Texte>
-          {aide ? (
-            <Texte variante="petit" ton="encre-douce">
-              {aide}
-            </Texte>
-          ) : null}
-        </View>
-      </View>
-      {children}
-    </View>
-  );
-}
 
 interface PropsDuree {
   testID: string;
@@ -137,7 +100,7 @@ export default function EcranProfil() {
     <Ecran testID="ecran-profil" onRetour={() => router.back()} titre={t('profil.titre')}>
       <View className="h-2" />
 
-      <Section
+      <CarteReglage
         icone={iconesMetier.calendrier}
         fond="bg-rose-pale"
         ton="terre"
@@ -164,9 +127,9 @@ export default function EcranProfil() {
           initiale={DUREE_REGLES_INITIALE}
           onChange={(v) => modifier({ dureeRegles: v })}
         />
-      </Section>
+      </CarteReglage>
 
-      <Section icone={iconesInterface.langue} fond="bg-lilas" ton="indigo" titre={t('langue.libelle')} testID="profil-section-langue">
+      <CarteReglage icone={iconesInterface.langue} fond="bg-lilas" ton="indigo" titre={t('langue.libelle')} testID="profil-section-langue">
         <ChoixSegmente
           testID="profil-langue"
           libelle={t('langue.libelle')}
@@ -174,9 +137,9 @@ export default function EcranProfil() {
           valeur={reglages.langue ?? 'fr'}
           onChoisir={(l) => modifier({ langue: l })}
         />
-      </Section>
+      </CarteReglage>
 
-      <Section icone={iconesInterface.theme} fond="bg-peche" ton="terre" titre={t('theme.libelle')} testID="profil-section-theme">
+      <CarteReglage icone={iconesInterface.theme} fond="bg-peche" ton="terre" titre={t('theme.libelle')} testID="profil-section-theme">
         <ChoixSegmente
           testID="profil-theme"
           libelle={t('theme.libelle')}
@@ -184,9 +147,9 @@ export default function EcranProfil() {
           valeur={reglages.theme}
           onChoisir={(v) => modifier({ theme: v })}
         />
-      </Section>
+      </CarteReglage>
 
-      <Section
+      <CarteReglage
         icone={iconesInterface.tailleTexte}
         fond="bg-lilas"
         ton="indigo"
@@ -208,7 +171,7 @@ export default function EcranProfil() {
             </Texte>
           </Apparition>
         </View>
-      </Section>
+      </CarteReglage>
 
       {erreur ? <Bandeau marge ton="attention" message={t('commun.erreur')} /> : null}
     </Ecran>

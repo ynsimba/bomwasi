@@ -232,3 +232,11 @@ L'écran Profil passe d'une liste de puces à des cartes de réglage, qui entren
 - **Aperçu de la taille** : la phrase est posée dans un encart et se rejoue en fondu à chaque changement.
 
 Mouvement réduit : la pastille saute, rien ne rebondit ni ne glisse. Les identifiants de test et les libellés lus restent les mêmes ; seule la clé `profil.exempleTaille` (« Aa ») est ajoutée.
+
+### D59. Écran Sécurité au design du Profil
+L'écran Confidentialité reprend le langage de D58. La carte à pastille d'icône devient un composant partagé, `CarteReglage` (`src/ui/CarteReglage.tsx`), utilisé par le Profil et la Sécurité. Elle accepte des lignes pleine largeur (`lignes`), séparées par un filet.
+- **Code d'accès** : carte à pastille lilas. L'avertissement « code oublié » passe en aide de la carte. Les lignes créer / changer / supprimer et l'interrupteur de biométrie sont dans la carte.
+- **Verrouiller après** : carte à pastille pêche. Les trois délais passent en `ChoixSegmente` vertical (nouvelle option `sens="colonne"`), car « Dès que je quitte l'application » est trop long pour trois segments côte à côte. La pastille indigo y glisse verticalement.
+- **Captures d'écran** : son interrupteur garde sa carte. `Interrupteur` accepte désormais une icône en tête de ligne (pastille ronde, comme `LigneListe`) : empreinte pour la biométrie, œil barré pour les captures.
+
+Le parcours du code (clavier) ne change pas. Les identifiants de test et les libellés lus restent les mêmes ; aucune nouvelle chaîne n'est ajoutée.

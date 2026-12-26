@@ -31,6 +31,8 @@ export interface PropsChoixSegmente<V extends string | number> {
   options: readonly OptionSegment<V>[];
   valeur: V;
   onChoisir: (valeur: V) => void;
+  /** `colonne` : options empilées (libellés longs), la pastille glisse verticalement. */
+  sens?: 'ligne' | 'colonne';
   testID?: string;
 }
 
@@ -46,11 +48,13 @@ interface Mesure {
 function Segment<V extends string | number>({
   option,
   choisi,
+  colonne,
   onChoisir,
   onMesure,
 }: {
   option: OptionSegment<V>;
   choisi: boolean;
+  colonne: boolean;
   onChoisir: () => void;
   onMesure: (m: Mesure) => void;
 }) {
@@ -76,7 +80,7 @@ function Segment<V extends string | number>({
 
   return (
     <Animated.View
-      style={[{ flex: 1 }, etats.style]}
+      style={[colonne ? null : { flex: 1 }, etats.style]}
       onLayout={(e: LayoutChangeEvent) => {
         const { x, y, width, height } = e.nativeEvent.layout;
         onMesure({ x, y, largeur: width, hauteur: height });
@@ -90,7 +94,11 @@ function Segment<V extends string | number>({
         {...aria({ checked: choisi })}
         onPress={onChoisir}
         {...etats.gestes}
-        className="min-h-12 flex-1 items-center justify-center gap-1 rounded-3xl px-2 py-2"
+        className={
+          colonne
+            ? 'min-h-12 flex-row items-center gap-3 rounded-3xl px-4 py-3'
+            : 'min-h-12 flex-1 items-center justify-center gap-1 rounded-3xl px-2 py-2'
+        }
       >
         {choisi ? null : <CoucheEtats etats={etats} rayon={24} />}
         {visuel ? (
@@ -98,9 +106,17 @@ function Segment<V extends string | number>({
             <Animated.View style={styleRebond}>{visuel}</Animated.View>
           </Decalage>
         ) : null}
-        <Texte variante="petit" ton={choisi ? 'sur-indigo' : 'encre'} className="text-center">
-          {option.libelle}
-        </Texte>
+        {colonne ? (
+          <View className="flex-1">
+            <Texte variante="corps" ton={choisi ? 'sur-indigo' : 'encre'}>
+              {option.libelle}
+            </Texte>
+          </View>
+        ) : (
+          <Texte variante="petit" ton={choisi ? 'sur-indigo' : 'encre'} className="text-center">
+            {option.libelle}
+          </Texte>
+        )}
       </Pressable>
     </Animated.View>
   );
@@ -115,7 +131,15 @@ function Segment<V extends string | number>({
  * taille suit celle du segment sans transition. Mouvement réduit : la
  * pastille saute, rien ne rebondit.
  */
-export function ChoixSegmente<V extends string | number>({ libelle, options, valeur, onChoisir, testID }: PropsChoixSegmente<V>) {
+export function ChoixSegmente<V extends string | number>({
+  libelle,
+  options,
+  valeur,
+  onChoisir,
+  sens = 'ligne',
+  testID,
+}: PropsChoixSegmente<V>) {
+  const colonne = sens === 'colonne';
   const c = useCouleurs();
   const reduit = useReducedMotion();
   const mesures = useRef(new Map<V, Mesure>());
@@ -149,7 +173,7 @@ export function ChoixSegmente<V extends string | number>({ libelle, options, val
   }));
 
   return (
-    <View testID={testID} accessibilityRole="radiogroup" accessibilityLabel={libelle} className="flex-row gap-1 rounded-[28px] bg-fond p-1">
+    <View testID={testID} accessibilityRole="radiogroup" accessibilityLabel={libelle} className={`${colonne ? '' : 'flex-row'} gap-1 rounded-[28px] bg-fond p-1`}>
       <Animated.View
         pointerEvents="none"
         testID={testID ? `${testID}-pastille` : undefined}
@@ -160,6 +184,7 @@ export function ChoixSegmente<V extends string | number>({ libelle, options, val
           key={String(option.valeur)}
           option={option}
           choisi={option.valeur === valeur}
+          colonne={colonne}
           onChoisir={() => onChoisir(option.valeur)}
           onMesure={(m) => {
             mesures.current.set(option.valeur, m);

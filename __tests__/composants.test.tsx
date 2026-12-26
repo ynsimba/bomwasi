@@ -6,6 +6,7 @@ import {
   aria,
   Bandeau,
   Bouton,
+  CarteReglage,
   Champ,
   ChoixSegmente,
   ClavierPin,
@@ -154,6 +155,36 @@ describe('aria (web)', () => {
   });
 });
 
+describe('CarteReglage', () => {
+  it('en-tête, contenu et lignes pleine largeur, fragments compris', async () => {
+    await render(
+      <CarteReglage
+        testID="c"
+        icone={iconesMetier.verrou}
+        fond="bg-lilas"
+        ton="indigo"
+        titre="Code d’accès"
+        aide="Aide"
+        lignes={
+          <>
+            <>
+              <LigneListe testID="l1" titre="Changer" />
+              <LigneListe testID="l2" titre="Supprimer" />
+            </>
+            <LigneListe testID="l3" titre="Biométrie" />
+          </>
+        }
+      >
+        <Texte>Contenu</Texte>
+      </CarteReglage>,
+    );
+    expect(screen.getByText('Code d’accès')).toBeTruthy();
+    expect(screen.getByText('Aide')).toBeTruthy();
+    expect(screen.getByText('Contenu')).toBeTruthy();
+    for (const id of ['l1', 'l2', 'l3']) expect(screen.getByTestId(id)).toBeTruthy();
+  });
+});
+
 describe('ChoixSegmente', () => {
   it('groupe radio : l’option choisie est cochée, un appui en choisit une autre', async () => {
     const choisir = jest.fn();
@@ -203,18 +234,14 @@ describe('SelecteurDate', () => {
     expect(screen.getByText('Mars 2026')).toBeTruthy();
     const jour = screen.getByTestId('jour-2026-03-14');
     expect(jour.props.accessibilityLabel).toBe('samedi 14 mars 2026');
-    expect(screen.getByTestId('jour-2026-03-12').props.accessibilityLabel).toBe(
-      "jeudi 12 mars 2026, aujourd'hui",
-    );
+    expect(screen.getByTestId('jour-2026-03-12').props.accessibilityLabel).toBe("jeudi 12 mars 2026, aujourd'hui");
     await fireEvent.press(jour);
     expect(choix).toHaveBeenCalledWith('2026-03-14');
   });
 
   it('respecte les bornes et la navigation entre mois', async () => {
     const choix = jest.fn();
-    await render(
-      <SelecteurDate valeur="2026-03-12" onChange={choix} min="2026-03-05" max="2026-04-10" aujourdhui="2026-03-12" />,
-    );
+    await render(<SelecteurDate valeur="2026-03-12" onChange={choix} min="2026-03-05" max="2026-04-10" aujourdhui="2026-03-12" />);
     expect(screen.getByRole('button', { name: 'Mois précédent' }).props.accessibilityState).toMatchObject({ disabled: true });
     const avant = screen.getByTestId('jour-2026-03-04');
     expect(avant.props.accessibilityLabel).toContain('indisponible');

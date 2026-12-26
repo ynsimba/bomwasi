@@ -3,6 +3,8 @@ import { Pressable, View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 
 import { aria, CoucheEtats, useEtats } from './Etats';
+import { Icone } from './Icone';
+import type { LucideIcon } from './icons';
 import { ombres } from './jetons';
 import { Texte } from './Texte';
 import { useCouleurs } from './theme';
@@ -13,6 +15,8 @@ export interface PropsInterrupteur {
   valeur: boolean;
   onChange: (valeur: boolean) => void;
   desactive?: boolean;
+  /** Icône dans une pastille ronde en tête de ligne, comme `LigneListe`. */
+  icone?: LucideIcon;
   testID?: string;
 }
 
@@ -32,7 +36,7 @@ const RESSORT = { damping: 16, stiffness: 260, mass: 0.7 };
  * porte l'état, pas la seule couleur). Mouvement réduit : la pastille change
  * de côté sans ressort ni déformation.
  */
-export function Interrupteur({ libelle, aide, valeur, onChange, desactive = false, testID }: PropsInterrupteur) {
+export function Interrupteur({ libelle, aide, valeur, onChange, desactive = false, icone, testID }: PropsInterrupteur) {
   const c = useCouleurs();
   const reduit = useReducedMotion();
   const etats = useEtats({ echelle: 0.985 });
@@ -70,6 +74,11 @@ export function Interrupteur({ libelle, aide, valeur, onChange, desactive = fals
         className={`min-h-14 flex-row items-center gap-4 px-5 py-3 ${desactive ? 'opacity-50' : ''}`}
       >
         <CoucheEtats etats={etats} rayon={0} />
+        {icone ? (
+          <View className="h-10 w-10 items-center justify-center rounded-full bg-fond">
+            <Icone icone={icone} taille={22} ton="encre" />
+          </View>
+        ) : null}
         <View className="flex-1 gap-1">
           <Texte variante="corps">{libelle}</Texte>
           {aide ? (

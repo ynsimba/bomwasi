@@ -30,3 +30,4 @@ export { aria, CoucheEtats, Decalage, focusClavier, useEtats, type Etats } from 
 export { Cloche } from './Cloche';
 export { BoutonIcone } from './BoutonIcone';
 export { ChoixSegmente, type OptionSegment } from './ChoixSegmente';
+export { CarteReglage } from './CarteReglage';

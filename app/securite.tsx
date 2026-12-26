@@ -9,7 +9,7 @@ import { authentifier, biometrieDisponible } from '@/features/confidentialite/bi
 import { definirPin, supprimerPin, verifierPin } from '@/features/confidentialite/pin';
 import { libelleAttente } from '@/features/confidentialite/Verrou';
 import { useSession } from '@/features/session/session';
-import { Bandeau, CarteListe, ClavierPin, Ecran, iconesMetier, Interrupteur, LigneListe, Puce, Texte } from '@/ui';
+import { Bandeau, CarteListe, CarteReglage, ChoixSegmente, ClavierPin, Ecran, iconesInterface, iconesMetier, Interrupteur, LigneListe } from '@/ui';
 
 /** Parcours du code : vérifier l'actuel, puis saisir et confirmer le nouveau. */
 type Parcours = 'creer' | 'changer' | 'supprimer';
@@ -125,24 +125,30 @@ export default function EcranSecurite() {
     );
   }
 
+  const delais = delaisVerrouillage.map((d) => ({ valeur: d, libelle: t(`securite.delais.d${d}`), testID: `delai-${d}` }));
+
   return (
     <Ecran testID="ecran-securite" onRetour={() => router.back()} titre={t('securite.titre')}>
-      <View className="gap-8 pt-4">
-        {message ? <Bandeau marge ton="succes" testID="securite-message" message={message} /> : null}
+      <View className="h-2" />
 
-        <View className="gap-2">
-          <View className="px-ecran">
-            <Texte variante="titre-3">{t('securite.code')}</Texte>
-          </View>
-          <CarteListe>
+      {message ? (
+        <View className="mb-4">
+          <Bandeau marge ton="succes" testID="securite-message" message={message} />
+        </View>
+      ) : null}
+
+      <CarteReglage
+        icone={iconesMetier.verrou}
+        fond="bg-lilas"
+        ton="indigo"
+        titre={t('securite.code')}
+        aide={pinActif ? t('securite.oubliAvertissement') : undefined}
+        testID="securite-section-code"
+        lignes={
+          <>
             {pinActif ? (
               <>
-                <LigneListe
-                  testID="changer-code"
-                  icone={iconesMetier.verrou}
-                  titre={t('securite.changerCode')}
-                  onPress={() => commencer('changer')}
-                />
+                <LigneListe testID="changer-code" icone={iconesMetier.verrou} titre={t('securite.changerCode')} onPress={() => commencer('changer')} />
                 <LigneListe
                   testID="supprimer-code"
                   icone={iconesMetier.suppression}
@@ -163,52 +169,44 @@ export default function EcranSecurite() {
             {pinActif && bioDispo ? (
               <Interrupteur
                 testID="securite-biometrie"
+                icone={iconesInterface.biometrie}
                 libelle={t('securite.biometrie')}
                 aide={t('securite.biometrieAide')}
                 valeur={reglages.biometrie}
                 onChange={(v) => void basculerBiometrie(v)}
               />
             ) : null}
-          </CarteListe>
-          {pinActif ? (
-            <View className="px-ecran">
-              <Texte variante="petit" ton="encre-douce">
-                {t('securite.oubliAvertissement')}
-              </Texte>
-            </View>
-          ) : null}
-        </View>
+          </>
+        }
+      />
 
-        {pinActif ? (
-          <View className="gap-3 px-ecran">
-            <Texte variante="titre-3">{t('securite.delai')}</Texte>
-            <View accessibilityRole="radiogroup" className="gap-2">
-              {delaisVerrouillage.map((d) => (
-                <Puce
-                  key={d}
-                  testID={`delai-${d}`}
-                  mode="radio"
-                  libelle={t(`securite.delais.d${d}`)}
-                  selectionnee={reglages.delaiVerrouillage === d}
-                  onPress={() => modifier({ delaiVerrouillage: d })}
-                />
-              ))}
-            </View>
-          </View>
-        ) : null}
+      {pinActif ? (
+        <CarteReglage icone={iconesInterface.heure} fond="bg-peche" ton="terre" titre={t('securite.delai')} testID="securite-section-delai">
+          <ChoixSegmente
+            testID="securite-delai"
+            sens="colonne"
+            libelle={t('securite.delai')}
+            options={delais}
+            valeur={reglages.delaiVerrouillage}
+            onChoisir={(d) => modifier({ delaiVerrouillage: d })}
+          />
+        </CarteReglage>
+      ) : null}
 
-        <CarteListe>
+      <View className="mb-4">
+        <CarteListe testID="securite-section-captures">
           <Interrupteur
             testID="securite-captures"
+            icone={iconesMetier.masquer}
             libelle={t('securite.captures')}
             aide={t('securite.capturesAide')}
             valeur={reglages.bloquerCaptures}
             onChange={(v) => modifier({ bloquerCaptures: v })}
           />
         </CarteListe>
-
-        {erreur ? <Bandeau marge ton="attention" message={t('commun.erreur')} /> : null}
       </View>
+
+      {erreur ? <Bandeau marge ton="attention" message={t('commun.erreur')} /> : null}
     </Ecran>
   );
 }

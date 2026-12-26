@@ -1,8 +1,10 @@
 import { Pressable, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 
 import { Degrade, type ArretDegrade } from './Degrade';
 import { Icone } from './Icone';
 import type { LucideIcon } from './icons';
+import { usePression } from './Pression';
 import { Texte } from './Texte';
 
 export interface PropsCarteVedette {
@@ -22,13 +24,17 @@ export interface PropsCarteVedette {
 
 /** Grande carte en dégradé, toute la surface est touchable (D41). */
 export function CarteVedette({ titre, texte, surtitre, arrets, icone, onPress, libelleAction, testID, testIDTitre }: PropsCarteVedette) {
+  const pression = usePression(0.98);
   return (
+    <Animated.View style={pression.style}>
     <Pressable
       testID={testID}
+      onPressIn={pression.onPressIn}
+      onPressOut={pression.onPressOut}
       accessibilityRole="button"
       accessibilityLabel={[surtitre, titre, texte, libelleAction].filter(Boolean).join('. ')}
       onPress={onPress}
-      className="mx-ecran min-h-32 flex-row items-end gap-4 overflow-hidden rounded-carte p-5 active:opacity-80"
+      className="mx-ecran min-h-32 flex-row items-end gap-4 overflow-hidden rounded-carte p-5 active:opacity-90"
     >
       <Degrade arrets={arrets} sens="horizontal" rayon={28} />
       <View className="flex-1 gap-1">
@@ -42,5 +48,6 @@ export function CarteVedette({ titre, texte, surtitre, arrets, icone, onPress, l
         <Icone icone={icone} taille={24} ton="sur-indigo" />
       </View>
     </Pressable>
+    </Animated.View>
   );
 }

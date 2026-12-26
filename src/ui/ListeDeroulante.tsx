@@ -1,9 +1,20 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
+import Animated, {
+  Easing,
+  FadeInDown,
+  FadeOut,
+  ReduceMotion,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 
 import { Icone } from './Icone';
 import { iconesInterface } from './icons';
+import { usePression } from './Pression';
 import { Texte } from './Texte';
 
 export interface OptionListe {
@@ -33,12 +44,23 @@ export function ListeDeroulante({ libelle, options, selection, onChoisir, multip
   const [ouverte, setOuverte] = useState(false);
   const choisies = options.filter((o) => selection.includes(o.valeur));
   const resume = choisies.length > 0 ? choisies.map((o) => o.libelle).join(', ') : t('commun.choisirListe');
+  const pression = usePression(0.98);
+  const reduit = useReducedMotion();
+  const rotation = useSharedValue(0);
+  useEffect(() => {
+    const cible = ouverte ? 180 : 0;
+    rotation.set(reduit ? cible : withTiming(cible, { duration: 220, easing: Easing.out(Easing.cubic) }));
+  }, [ouverte, reduit, rotation]);
+  const styleChevron = useAnimatedStyle(() => ({ transform: [{ rotate: `${rotation.get()}deg` }] }));
 
   return (
     <View className="gap-2">
       <Texte variante="etiquette">{libelle}</Texte>
+      <Animated.View style={pression.style}>
       <Pressable
         testID={testID}
+        onPressIn={pression.onPressIn}
+        onPressOut={pression.onPressOut}
         accessibilityRole="button"
         accessibilityLabel={`${libelle}, ${resume}`}
         accessibilityState={{ expanded: ouverte }}
@@ -50,12 +72,17 @@ export function ListeDeroulante({ libelle, options, selection, onChoisir, multip
             {resume}
           </Texte>
         </View>
-        <View style={{ transform: [{ rotate: ouverte ? '180deg' : '0deg' }] }}>
+        <Animated.View style={styleChevron}>
           <Icone icone={iconesInterface.deroulant} taille={22} ton="encre" />
-        </View>
+        </Animated.View>
       </Pressable>
+      </Animated.View>
 
       {ouverte ? (
+        <Animated.View
+          entering={FadeInDown.duration(220).reduceMotion(ReduceMotion.System)}
+          exiting={FadeOut.duration(120).reduceMotion(ReduceMotion.System)}
+        >
         <View
           testID={testID ? `${testID}-options` : undefined}
           accessibilityRole={multiple ? 'list' : 'radiogroup'}
@@ -93,6 +120,7 @@ export function ListeDeroulante({ libelle, options, selection, onChoisir, multip
             );
           })}
         </View>
+        </Animated.View>
       ) : null}
     </View>
   );

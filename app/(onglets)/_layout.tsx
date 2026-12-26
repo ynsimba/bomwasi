@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { Tabs } from 'expo-router';
 import type { BottomTabBarProps } from 'expo-router/tabs';
 import { useTranslation } from 'react-i18next';
 
 import { FeuilleNoter } from '@/features/journal/FeuilleNoter';
 import { useSession } from '@/features/session/session';
-import { Icone, iconesMetier, ombres, Texte, useCouleurs, type LucideIcon } from '@/ui';
+import { Icone, iconesMetier, ombres, Texte, useCouleurs, usePression, type LucideIcon } from '@/ui';
 
 const onglets = ['aujourdhui', 'calendrier', 'contraception', 'moi'] as const;
 type Onglet = (typeof onglets)[number];
@@ -27,6 +28,7 @@ const estOnglet = (nom: string): nom is Onglet => (onglets as readonly string[])
  */
 function BarreOnglets({ state, navigateToTab, insets, onNoter }: BottomTabBarProps & { onNoter: () => void }) {
   const { t } = useTranslation();
+  const pressionNoter = usePression(0.92);
   const entrees = state.routes.flatMap((route, index) => (estOnglet(route.name) ? [{ route, index, nom: route.name }] : []));
   const milieu = Math.ceil(entrees.length / 2);
 
@@ -61,16 +63,20 @@ function BarreOnglets({ state, navigateToTab, insets, onNoter }: BottomTabBarPro
     >
       {entrees.slice(0, milieu).map(onglet)}
       <View className="items-center justify-end px-1 pb-2">
-        <Pressable
-          testID="onglet-noter"
-          accessibilityRole="button"
-          accessibilityLabel={t('accueil.noter')}
-          onPress={onNoter}
-          className="-mt-7 h-16 w-16 items-center justify-center rounded-full bg-indigo active:opacity-80"
-          style={{ boxShadow: ombres.pastille }}
-        >
-          <Icone icone={iconesMetier.ajouter} taille={24} ton="sur-indigo" />
-        </Pressable>
+        <Animated.View style={[{ marginTop: -28 }, pressionNoter.style]}>
+          <Pressable
+            testID="onglet-noter"
+            accessibilityRole="button"
+            accessibilityLabel={t('accueil.noter')}
+            onPress={onNoter}
+            onPressIn={pressionNoter.onPressIn}
+            onPressOut={pressionNoter.onPressOut}
+            className="h-16 w-16 items-center justify-center rounded-full bg-indigo"
+            style={{ boxShadow: ombres.pastille }}
+          >
+            <Icone icone={iconesMetier.ajouter} taille={24} ton="sur-indigo" />
+          </Pressable>
+        </Animated.View>
       </View>
       {entrees.slice(milieu).map(onglet)}
     </View>

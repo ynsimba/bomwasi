@@ -34,17 +34,6 @@ export function Embleme() {
           </LinearGradient>
         </Defs>
         <Circle cx={c} cy={c} r={r} stroke={couleurs.surface} strokeWidth={32} fill="none" />
-        <Circle
-          cx={c}
-          cy={c}
-          r={r - 30}
-          stroke={couleurs['encre-douce']}
-          strokeOpacity={0.35}
-          strokeWidth={4}
-          strokeLinecap="round"
-          strokeDasharray="0.1 12"
-          fill="none"
-        />
         <Path d={cheminArc(c, r, 8, 92)} stroke={`url(#r${ids})`} strokeWidth={22} strokeLinecap="round" fill="none" />
         <Path d={cheminArc(c, r, 150, 250)} stroke={`url(#b${ids})`} strokeWidth={22} strokeLinecap="round" fill="none" />
       </Svg>

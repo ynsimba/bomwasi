@@ -1,10 +1,12 @@
-import type { ReactNode } from 'react';
+import { Children, isValidElement, type ReactNode } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
+import Animated, { FadeIn, FadeInDown, ReduceMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { Icone } from './Icone';
 import { iconesInterface } from './icons';
+import { usePression } from './Pression';
 import { Texte } from './Texte';
 
 export interface PropsEcran {
@@ -26,7 +28,21 @@ export interface PropsEcran {
   bords?: ('top' | 'bottom')[];
 }
 
-/** Gabarit d'écran : marges de 20 dp, en-tête avec retour, pied d'actions. */
+/** Les blocs d'un écran arrivent l'un après l'autre, puis tous ensemble au-delà du sixième. */
+const PAS_ENTREE = 55;
+const DUREE_ENTREE = 380;
+
+function entreeBloc(rang: number) {
+  return FadeInDown.delay(80 + Math.min(rang, 6) * PAS_ENTREE)
+    .duration(DUREE_ENTREE)
+    .reduceMotion(ReduceMotion.System);
+}
+
+/**
+ * Gabarit d'écran : marges de 20 dp, en-tête avec retour, pied d'actions.
+ * À l'ouverture, l'en-tête apparaît en fondu et chaque bloc du contenu monte
+ * légèrement, en cascade (mouvement réduit : tout est affiché d'emblée).
+ */
 export function Ecran({
   titre,
   intro,
@@ -40,8 +56,17 @@ export function Ecran({
   bords = ['top', 'bottom'],
 }: PropsEcran) {
   const { t } = useTranslation();
+  const pressionRetour = usePression(0.9);
+  const blocs = Children.toArray(children).map((enfant, rang) => (
+    <Animated.View key={isValidElement(enfant) && enfant.key !== null ? enfant.key : rang} entering={entreeBloc(rang)}>
+      {enfant}
+    </Animated.View>
+  ));
   const boutonRetour = onRetour ? (
+    <Animated.View style={pressionRetour.style}>
     <Pressable
+      onPressIn={pressionRetour.onPressIn}
+      onPressOut={pressionRetour.onPressOut}
       accessibilityRole="button"
       accessibilityLabel={t('commun.retour')}
       onPress={onRetour}
@@ -50,6 +75,7 @@ export function Ecran({
     >
       <Icone icone={iconesInterface.retour} taille={22} ton="encre" />
     </Pressable>
+    </Animated.View>
   ) : null;
 
   // Avec un surtitre (parcours de démarrage), le titre reste grand et aligné à gauche.
@@ -99,15 +125,21 @@ export function Ecran({
       {fixe ? (
         <View className="flex-1">
           {entete}
-          {children}
+          <Animated.View entering={FadeIn.delay(80).duration(DUREE_ENTREE).reduceMotion(ReduceMotion.System)} style={{ flex: 1 }}>
+            {children}
+          </Animated.View>
         </View>
       ) : (
         <ScrollView contentContainerClassName="pb-8" keyboardShouldPersistTaps="handled">
-          {entete}
-          {children}
+          <Animated.View entering={FadeIn.duration(260).reduceMotion(ReduceMotion.System)}>{entete}</Animated.View>
+          {blocs}
         </ScrollView>
       )}
-      {pied ? <View className="gap-3 px-ecran pb-2 pt-3">{pied}</View> : null}
+      {pied ? (
+        <Animated.View entering={entreeBloc(blocs.length)}>
+          <View className="gap-3 px-ecran pb-2 pt-3">{pied}</View>
+        </Animated.View>
+      ) : null}
     </SafeAreaView>
   );
 }

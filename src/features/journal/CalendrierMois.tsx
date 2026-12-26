@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
+import Animated, { FadeInLeft, FadeInRight, ReduceMotion } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 
 import type { NatureJour } from '@/domain/cycle';
@@ -68,6 +69,11 @@ export function CalendrierMois({ mois, onChangerMois, min, max, jour, natureDe, 
   const peutAvancer = comparerMois(suivant, max) <= 0;
   const joursCourts = t('dates.joursCourts', { returnObjects: true });
   const nomMois = libelleMois(t, mois).replace(String(mois.annee), '').trim();
+  // Sens du dernier changement de mois : la grille arrive du côté où l'on va.
+  const [suivi, setSuivi] = useState({ mois, sens: 1 });
+  if (comparerMois(suivi.mois, mois) !== 0) setSuivi({ mois, sens: comparerMois(mois, suivi.mois) });
+  const entreeGrille = (suivi.sens >= 0 ? FadeInRight : FadeInLeft).duration(280).reduceMotion(ReduceMotion.System);
+  const cleMois = `${mois.annee}-${mois.mois}`;
 
   const fleche = (sens: 'precedent' | 'suivant') => {
     const actif = sens === 'precedent' ? peutReculer : peutAvancer;
@@ -121,6 +127,7 @@ export function CalendrierMois({ mois, onChangerMois, min, max, jour, natureDe, 
         ))}
       </View>
 
+      <Animated.View key={cleMois} entering={entreeGrille}>
       {grilleComplete(mois).map((semaine, i) => (
         <View key={i} className="flex-row">
           {semaine.map(({ date: d, horsMois }) => {
@@ -162,6 +169,7 @@ export function CalendrierMois({ mois, onChangerMois, min, max, jour, natureDe, 
           })}
         </View>
       ))}
+      </Animated.View>
 
       <Feuille testID="feuille-mois" visible={choixMois} titre={t('calendrier.choisirMois')} onFermer={() => setChoixMois(false)}>
         <View className="flex-row flex-wrap gap-2">

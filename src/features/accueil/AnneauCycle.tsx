@@ -233,7 +233,6 @@ export function AnneauCycle({ prediction, jour, hormonale, passage = 0, actif = 
   const taille = Math.min(largeur - 40, TAILLE_MAX);
   const centre = taille / 2;
   const rayon = centre - EPAISSEUR_PISTE / 2 - 4;
-  const rayonPoints = rayon - EPAISSEUR_PISTE / 2 - 14;
 
   const resume = resumeFleuve(t, prediction, hormonale);
   const libelle = [resume.titre, resume.detail, resume.fiabilite].filter(Boolean).join('. ');
@@ -246,8 +245,6 @@ export function AnneauCycle({ prediction, jour, hormonale, passage = 0, actif = 
   const regles = angles(segments?.regles ?? null, EPAISSEUR_ARC, rayon);
   const fertile = angles(segments?.fertilite ?? null, EPAISSEUR_ARC, rayon);
   const estimees = angles(segments?.reglesEstimees ?? null, 10, rayon);
-  const pointsRegles = angles(segments?.regles ?? null, 4, rayonPoints);
-  const pointsFertile = angles(segments?.fertilite ?? null, 4, rayonPoints);
   const angleAujourdhui = segments ? angleDuJour(segments.aujourdhui + 0.5, segments.total) : 0;
 
   // Pastille du jour : parcourt le cycle depuis midi, puis suit les changements.
@@ -321,17 +318,6 @@ export function AnneauCycle({ prediction, jour, hormonale, passage = 0, actif = 
               </LinearGradient>
             </Defs>
             <Circle cx={centre} cy={centre} r={rayon} stroke={couleurs.surface} strokeWidth={EPAISSEUR_PISTE} fill="none" />
-            <Circle
-              cx={centre}
-              cy={centre}
-              r={rayonPoints}
-              stroke={couleurs['encre-douce']}
-              strokeOpacity={0.35}
-              strokeWidth={4}
-              strokeLinecap="round"
-              strokeDasharray="0.1 14"
-              fill="none"
-            />
             {vide && !reduit ? (
               <PathAnime
                 testID="anneau-balayage"
@@ -340,20 +326,6 @@ export function AnneauCycle({ prediction, jour, hormonale, passage = 0, actif = 
                 strokeWidth={EPAISSEUR_ARC}
                 strokeLinecap="round"
                 fill="none"
-              />
-            ) : null}
-            {pointsRegles ? (
-              <ArcAnime {...commun} rayon={rayonPoints} angles={pointsRegles} delai={0} stroke={couleurs.rose} strokeWidth={4} strokeDasharray="0.1 14" />
-            ) : null}
-            {pointsFertile ? (
-              <ArcAnime
-                {...commun}
-                rayon={rayonPoints}
-                angles={pointsFertile}
-                delai={250}
-                stroke={couleurs.pervenche}
-                strokeWidth={4}
-                strokeDasharray="0.1 14"
               />
             ) : null}
             {estimees ? (

@@ -1,4 +1,5 @@
 import { View } from 'react-native';
+import Animated, { ReduceMotion, ZoomIn } from 'react-native-reanimated';
 
 import { Bouton } from './Bouton';
 import { Icone } from './Icone';
@@ -16,9 +17,11 @@ export interface PropsEtatVide {
 export function EtatVide({ icone, titre, message, action }: PropsEtatVide) {
   return (
     <View className="items-center gap-3 px-5 py-8">
-      <View className="h-20 w-20 items-center justify-center rounded-full bg-lilas">
-        <Icone icone={icone} ton="encre" />
-      </View>
+      <Animated.View entering={ZoomIn.delay(150).springify().damping(14).reduceMotion(ReduceMotion.System)}>
+        <View className="h-20 w-20 items-center justify-center rounded-full bg-lilas">
+          <Icone icone={icone} ton="encre" />
+        </View>
+      </Animated.View>
       <Texte variante="titre-3" className="text-center">
         {titre}
       </Texte>

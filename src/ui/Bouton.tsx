@@ -1,13 +1,9 @@
 import { ActivityIndicator, Pressable, View } from 'react-native';
-import Animated, {
-  useAnimatedStyle,
-  useReducedMotion,
-  useSharedValue,
-  withTiming,
-} from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 
 import { Icone } from './Icone';
+import { usePression } from './Pression';
 import type { LucideIcon } from './icons';
 import { Texte, type TonTexte } from './Texte';
 import { useCouleurs } from './theme';
@@ -50,14 +46,12 @@ export function Bouton({
 }: PropsBouton) {
   const { t } = useTranslation();
   const couleurs = useCouleurs();
-  const mouvementReduit = useReducedMotion();
-  const echelle = useSharedValue(1);
-  const style = useAnimatedStyle(() => ({ transform: [{ scale: echelle.get() }] }));
+  const pression = usePression(0.98);
   const inactif = desactive || chargement;
   const ton = tonsTexte[variante];
 
   return (
-    <Animated.View style={style}>
+    <Animated.View style={pression.style}>
       <Pressable
         testID={testID}
         accessibilityRole="button"
@@ -66,12 +60,8 @@ export function Bouton({
         accessibilityState={{ disabled: inactif, busy: chargement }}
         disabled={inactif}
         onPress={onPress}
-        onPressIn={() => {
-          if (!mouvementReduit) echelle.set(withTiming(0.98, { duration: 90 }));
-        }}
-        onPressOut={() => {
-          echelle.set(withTiming(1, { duration: mouvementReduit ? 0 : 140 }));
-        }}
+        onPressIn={pression.onPressIn}
+        onPressOut={pression.onPressOut}
         className={`min-h-14 flex-row items-center justify-center gap-2 rounded-bouton px-6 py-3 ${fonds[variante]} ${desactive ? 'opacity-50' : ''}`}
       >
         {chargement ? (

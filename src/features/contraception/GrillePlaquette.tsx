@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AccessibilityInfo, Pressable, View } from 'react-native';
+import Animated, { ReduceMotion, ZoomIn } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 import { useTranslation } from 'react-i18next';
 
@@ -88,7 +89,9 @@ export function GrillePlaquette({ plaquette, prises, jour, progestative, onBascu
                     className={`h-11 w-11 items-center justify-center ${actif ? 'rounded-full' : 'rounded-xl'} ${classesCase[etat]}`}
                   >
                     {pris ? (
-                      <Icone icone={iconesInterface.valide} ton="sur-indigo" taille={22} />
+                      <Animated.View entering={ZoomIn.springify().damping(12).reduceMotion(ReduceMotion.System)}>
+                        <Icone icone={iconesInterface.valide} ton="sur-indigo" taille={22} />
+                      </Animated.View>
                     ) : (
                       <Texte variante="etiquette" ton={etat === 'futur' ? 'encre-douce' : 'encre'}>
                         {String(position)}

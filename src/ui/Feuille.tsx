@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Icone } from './Icone';
 import { iconesInterface } from './icons';
+import { usePression } from './Pression';
 import { Texte } from './Texte';
 
 export interface PropsFeuille {
@@ -26,6 +27,7 @@ const DUREE_ENTREE = 260;
 export function Feuille({ visible, titre, onFermer, children, testID }: PropsFeuille) {
   const { t } = useTranslation();
   const marges = useSafeAreaInsets();
+  const pressionFermer = usePression(0.9);
 
   return (
     <Modal
@@ -65,14 +67,18 @@ export function Feuille({ visible, titre, onFermer, children, testID }: PropsFeu
             <View className="shrink">
               <Texte variante="titre-3">{titre}</Texte>
             </View>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t('commun.fermer')}
-              onPress={onFermer}
-              className="h-12 w-12 items-center justify-center rounded-full bg-surface"
-            >
-              <Icone icone={iconesInterface.fermer} />
-            </Pressable>
+            <Animated.View style={pressionFermer.style}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t('commun.fermer')}
+                onPress={onFermer}
+                onPressIn={pressionFermer.onPressIn}
+                onPressOut={pressionFermer.onPressOut}
+                className="h-12 w-12 items-center justify-center rounded-full bg-surface"
+              >
+                <Icone icone={iconesInterface.fermer} />
+              </Pressable>
+            </Animated.View>
           </View>
           <ScrollView className="grow-0" contentContainerClassName="px-5 pb-2 gap-4">
             {children}

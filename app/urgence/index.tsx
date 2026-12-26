@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { ajouterJours, type DateCivile } from '@/domain/dates';
 import { raisonsRapport, type RaisonRapport, type Rapport } from '@/domain/types';
 import { etatUrgence, heuresEcoulees, rappelsUrgence } from '@/domain/urgence';
+import { demanderPermission } from '@/features/contraception/notifications';
 import { useSession } from '@/features/session/session';
 import { Bandeau, Bouton, CarteListe, ChoixHeure, Ecran, iconesMetier, LigneListe, SelecteurDate, Puce, Texte } from '@/ui';
 
@@ -35,7 +36,7 @@ export default function UrgenceSaisie() {
 
   const continuer = async () => {
     const maintenant = new Date();
-    const rapport: Rapport = { id: randomUUID(), date, heure, raison };
+    const rapport: Rapport = { id: randomUUID(), date, heure, raison, priseUrgence: null };
     if (etatUrgence(heuresEcoulees(rapport, maintenant)) === 'invalide') {
       setErreur('futur');
       return;
@@ -48,6 +49,8 @@ export default function UrgenceSaisie() {
     }));
     try {
       await ecrire((d) => d.enregistrerRapport(rapport, ponctuels));
+      // Les rappels viennent d'être programmés : l'autorisation est demandée maintenant (SPEC §9), jamais avant.
+      if (ponctuels.some((r) => r.type === 'point')) await demanderPermission().catch(() => undefined);
       router.replace({ pathname: '/urgence/[id]', params: { id: rapport.id } });
     } catch {
       setErreur('enregistrement');

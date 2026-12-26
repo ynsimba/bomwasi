@@ -66,6 +66,11 @@ export const migrations: readonly Migration[] = [
       )`,
     ],
   },
+  {
+    version: 2,
+    nom: 'prise_contraception_urgence',
+    instructions: ['ALTER TABLE rapports ADD COLUMN prise_urgence TEXT'],
+  },
 ];
 
 export class ErreurVersionBase extends Error {

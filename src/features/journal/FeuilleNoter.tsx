@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import * as Haptics from 'expo-haptics';
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import type { DateCivile } from '@/domain/dates';
@@ -14,7 +15,7 @@ import {
   type Symptome,
 } from '@/domain/types';
 import { useSession } from '@/features/session/session';
-import { Bandeau, Bouton, Champ, Feuille, libelleJourSemaine, ListeDeroulante } from '@/ui';
+import { Bandeau, Bouton, CarteListe, Champ, Feuille, iconesMetier, libelleJourSemaine, LigneListe, ListeDeroulante } from '@/ui';
 
 export const NOTE_MAX = 500;
 const douleurs: readonly Douleur[] = [0, 1, 2, 3, 4];
@@ -38,6 +39,7 @@ function retourHaptique() {
 }
 
 function Formulaire({ date, onFermer, onEnregistre, fluxInitial }: PropsFeuilleNoter & { date: DateCivile }) {
+  const router = useRouter();
   const { t } = useTranslation();
   const existant = useSession((s) => s.journal.find((j) => j.date === date));
   const ecrire = useSession((s) => s.ecrire);
@@ -144,6 +146,19 @@ function Formulaire({ date, onFermer, onEnregistre, fluxInitial }: PropsFeuilleN
       {existant ? (
         <Bouton testID="noter-supprimer" variante="discret" libelle={t('journal.supprimerJour')} onPress={supprimer} />
       ) : null}
+      {/* Rapport : parcours à part (D64), la feuille se ferme d'abord. */}
+      <CarteListe marge={false}>
+        <LigneListe
+          testID="noter-rapport"
+          icone={iconesMetier.soin}
+          titre={t('journal.noterRapport')}
+          sousTitre={t('journal.noterRapportAide')}
+          onPress={() => {
+            onFermer();
+            router.push('/rapport');
+          }}
+        />
+      </CarteListe>
     </>
   );
 }

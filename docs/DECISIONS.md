@@ -267,3 +267,13 @@ L'onglet Contraception reprend le langage de D58 à D61, sans nouvelle chaîne. 
 
 ### D63. Onglet Moi au design du Profil
 Les deux groupes de l'onglet Moi, « Réglages » et « Informations », deviennent des `CarteReglage` à lignes, comme l'écran Sécurité (D59). Leurs titres passent dans la carte avec une pastille d'icône qui surgit : curseurs sur fond lilas pour les réglages, bibliothèque sur fond pêche pour les informations. Deux icônes propres (`reglages`, `informations`) évitent de répéter celle de la première ligne. Les lignes, leurs sous-titres (dont l'état du code d'accès) et leurs destinations ne changent pas.
+
+### D64. Noter un rapport et rappels jusqu'à la prise
+Décision de l'utilisatrice du projet (2026-12-26) : on peut noter un rapport ; l'application demande s'il était protégé ; sinon, elle propose la contraception d'urgence et la rappelle toutes les 2 h jusqu'à ce qu'une prise soit notée.
+- **Entrées** : une ligne « Noter un rapport » dans la feuille « Noter », et la carte « Contraception d'urgence » existante de l'onglet Contraception. Nouvel écran `app/rapport.tsx` avec une seule question.
+- **Oui** : félicitations, et **rien n'est enregistré** (choix de l'utilisatrice du projet ; moins de données sensibles).
+- **Non, ou doute** : le parcours d'urgence existant (`/urgence`) enregistre le rapport. Le doute (préservatif qui glisse, oubli de méthode) est explicitement rangé du côté « Non ».
+- **Écart à SPEC §7.8** (« au plus deux rappels neutres ») : rappels toutes les 2 h à partir de l'heure du rapport, jusqu'à 120 h (fenêtre de SPEC §7, limites inchangées). Pause la nuit de 22 h à 7 h : un rappel qui tomberait la nuit est reporté à 7 h, sans doublon. La proposition de test à 21 jours reste.
+- **Prise notée** : `Rapport.priseUrgence` (instant ISO), colonne `prise_urgence` (migration v2). Sur l'écran de la situation, « C'est fait » note la prise et ne garde que le rappel du test ; « Annuler » rétablit les rappels restants. Sans prise notée et tant qu'il est encore temps d'agir, l'accueil affiche « Un petit point t'attend », qui ouvre la situation.
+- **Notifications** : le texte reste neutre et inchangé (règle 3). La permission est demandée juste après l'enregistrement du rapport, quand des rappels sont programmés.
+- Les textes en lingala sont des brouillons à relire (D7).

@@ -11,6 +11,8 @@ import i18n from '@/i18n';
 import { rendre } from './outils/rendu';
 
 jest.mock('@/data/ouvrir', () => ({ ouvrirBase: jest.fn(), effacerBase: jest.fn() }));
+const mockPousser = jest.fn();
+jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPousser, back: jest.fn(), replace: jest.fn() }) }));
 
 beforeEach(async () => {
   const base: Base = {
@@ -27,6 +29,15 @@ beforeEach(async () => {
 });
 
 describe('feuille « Noter »', () => {
+  it('« Noter un rapport » ferme la feuille et ouvre la question', async () => {
+    await i18n.changeLanguage('fr');
+    const fermer = jest.fn();
+    await rendre(<FeuilleNoter date="2026-12-10" onFermer={fermer} />);
+    await fireEvent.press(screen.getByTestId('noter-rapport'));
+    expect(fermer).toHaveBeenCalled();
+    expect(mockPousser).toHaveBeenCalledWith('/rapport');
+  });
+
   it('enregistre flux, douleur et symptômes puis se ferme', async () => {
     const fermer = jest.fn();
     const enregistre = jest.fn();

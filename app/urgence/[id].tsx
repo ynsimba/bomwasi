@@ -4,11 +4,28 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { libelleHeure } from '@/domain/rappels';
-import { dateTestGrossesse, etatUrgence, heuresEcoulees, heuresRestantes } from '@/domain/urgence';
+import { depuisDateLocale } from '@/domain/dates';
+import { dateTestGrossesse, etatUrgence, heuresEcoulees, heuresRestantes, rappelsUrgence } from '@/domain/urgence';
 import { BlocMedical } from '@/features/contraception/BlocMedical';
 import { useParagraphesMedicaux, type IdTexteMedical } from '@/features/contraception/contenus';
 import { useSession } from '@/features/session/session';
-import { Bandeau, Bouton, CarteListe, Degrade, Ecran, EtatVide, iconesMetier, libelleDateLong, LigneListe, Texte } from '@/ui';
+import {
+  Bandeau,
+  Bouton,
+  CarteListe,
+  CarteReglage,
+  Degrade,
+  Ecran,
+  EtatVide,
+  iconesInterface,
+  iconesMetier,
+  libelleDateLong,
+  LigneListe,
+  Texte,
+} from '@/ui';
+
+const deux = (n: number) => String(n).padStart(2, '0');
+const heureDe = (d: Date) => `${deux(d.getHours())}:${deux(d.getMinutes())}`;
 
 /** Rafraîchit l'affichage ; le calcul repart toujours de l'heure enregistrée du rapport. */
 const RAFRAICHISSEMENT_MS = 60_000;
@@ -58,15 +75,20 @@ export default function UrgenceSituation() {
   const etat = etatUrgence(heures);
   const agir = etat === 'agir_et_pep' || etat === 'agir';
   const ids: IdTexteMedical[] = [
-    ...(agir
-      ? (['urgence.agir', 'urgence.pilule', 'urgence.diu', 'urgence.vomissements'] as const)
-      : (['urgence.soignant'] as const)),
+    ...(agir ? (['urgence.agir', 'urgence.pilule', 'urgence.diu', 'urgence.vomissements'] as const) : (['urgence.soignant'] as const)),
     ...(etat === 'agir_et_pep' ? (['urgence.pep'] as const) : []),
     'urgence.ist',
     'urgence.pasAvortement',
   ];
   const brouillon = ids.some((i) => paragraphe(i).statut === 'brouillon');
   const p = (liste: IdTexteMedical[]) => liste.map((i) => paragraphe(i));
+
+  /** Note (ou annule) la prise : les rappels toutes les 2 h sont recalculés, le test à 21 jours reste. */
+  const noterPrise = async (quand: Date | null) => {
+    const maj = { ...rapport, priseUrgence: quand ? quand.toISOString() : null };
+    const ponctuels = rappelsUrgence(maj, new Date()).map((r, i) => ({ id: `urgence-${maj.id}-${i}`, quand: r.quand, type: r.type }));
+    await ecrire((d) => d.enregistrerRapport(maj, ponctuels));
+  };
 
   const supprimer = async () => {
     await ecrire((d) => d.supprimerRapport(rapport.id));
@@ -81,12 +103,14 @@ export default function UrgenceSituation() {
       titre={t('urgence.titre')}
     >
       <View className="gap-8 pt-2">
-        {brouillon ? (
-          <Bandeau marge ton="non-valide" testID="bandeau-non-valide" message={t('contenu.nonValideDetail')} />
-        ) : null}
+        {brouillon ? <Bandeau marge ton="non-valide" testID="bandeau-non-valide" message={t('contenu.nonValideDetail')} /> : null}
 
         <View className="mx-ecran gap-1 overflow-hidden rounded-carte px-5 py-5" accessibilityLiveRegion="polite">
-          <Degrade arrets={agir ? [{ couleur: 'rose', opacite: 0.75 }, { couleur: 'peche' }] : [{ couleur: 'surface' }]} sens="horizontal" rayon={28} />
+          <Degrade
+            arrets={agir ? [{ couleur: 'rose', opacite: 0.75 }, { couleur: 'peche' }] : [{ couleur: 'surface' }]}
+            sens="horizontal"
+            rayon={28}
+          />
           <Texte variante="titre-3" testID="urgence-ecoule">
             {heures < 1 ? t('urgence.ecouleMoinsUneHeure') : t('urgence.ecoule', { count: Math.floor(heures) })}
           </Texte>
@@ -96,6 +120,35 @@ export default function UrgenceSituation() {
             </Texte>
           ) : null}
         </View>
+
+        {agir || rapport.priseUrgence ? (
+          <CarteReglage
+            icone={iconesMetier.contraception}
+            fond={rapport.priseUrgence ? 'bg-lilas' : 'bg-peche'}
+            ton={rapport.priseUrgence ? 'indigo' : 'terre'}
+            titre={t('urgence.priseTitre')}
+            aide={
+              rapport.priseUrgence
+                ? t('urgence.priseNotee', {
+                    date: libelleDateLong(t, depuisDateLocale(new Date(rapport.priseUrgence))),
+                    heure: heureDe(new Date(rapport.priseUrgence)),
+                  })
+                : t('urgence.priseAide')
+            }
+            testID="carte-prise"
+          >
+            {rapport.priseUrgence ? (
+              <Bouton testID="prise-annuler" variante="discret" libelle={t('commun.annuler')} onPress={() => void noterPrise(null)} />
+            ) : (
+              <Bouton
+                testID="prise-faite"
+                icone={iconesInterface.valide}
+                libelle={t('urgence.priseFaite')}
+                onPress={() => void noterPrise(new Date())}
+              />
+            )}
+          </CarteReglage>
+        ) : null}
 
         {agir ? (
           <Section titre={t('urgence.sectionContraception')} testID="section-contraception">
@@ -119,9 +172,7 @@ export default function UrgenceSituation() {
 
         <Section titre={t('urgence.sectionTest')} testID="section-test">
           <View className="px-ecran">
-            <Texte variante="corps">
-              {t('urgence.test', { date: libelleDateLong(t, dateTestGrossesse(rapport)) })}
-            </Texte>
+            <Texte variante="corps">{t('urgence.test', { date: libelleDateLong(t, dateTestGrossesse(rapport)) })}</Texte>
           </View>
         </Section>
 

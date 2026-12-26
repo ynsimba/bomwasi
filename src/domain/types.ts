@@ -101,4 +101,6 @@ export interface Rapport {
   /** « HH:mm » */
   heure: string;
   raison: RaisonRapport | null;
+  /** Instant ISO où la prise d'une contraception d'urgence a été notée (arrête les rappels), sinon null. */
+  priseUrgence: string | null;
 }

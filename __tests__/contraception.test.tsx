@@ -1,8 +1,10 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
 
+import Aujourdhui from '../app/(onglets)/aujourdhui';
 import Contraception from '../app/(onglets)/contraception';
 import EcranMethode from '../app/methode';
 import EcranOubli from '../app/oubli';
+import EcranRapport from '../app/rapport';
 import EcranRappels from '../app/rappels';
 import UrgenceSituation from '../app/urgence/[id]';
 import UrgenceSaisie from '../app/urgence/index';
@@ -258,8 +260,12 @@ describe('parcours d’urgence', () => {
     await fireEvent.press(screen.getByTestId('raison-preservatif'));
     await fireEvent.press(screen.getByTestId('urgence-continuer'));
     const { rapports, ponctuels } = useSession.getState();
-    expect(rapports).toMatchObject([{ date: JOUR, heure: '12:00', raison: 'preservatif' }]);
-    expect(ponctuels.map((p) => p.type)).toEqual(['point', 'point', 'test']);
+    expect(rapports).toMatchObject([{ date: JOUR, heure: '12:00', raison: 'preservatif', priseUrgence: null }]);
+    // Toutes les 2 h jusqu'à 120 h (pause la nuit), puis le test à 21 jours (D64).
+    expect(ponctuels.at(-1)?.type).toBe('test');
+    expect(ponctuels.filter((p) => p.type === 'point')).toHaveLength(39);
+    expect(ponctuels[0]?.quand).toEqual(new Date(2026, 11, 14, 14, 0));
+    expect(notifications.demanderPermission).toHaveBeenCalled();
     expect(mockRouteur.replace).toHaveBeenCalledWith({ pathname: '/urgence/[id]', params: { id: rapports[0]?.id } });
   });
 
@@ -273,7 +279,7 @@ describe('parcours d’urgence', () => {
   });
 
   describe('limites 71 h 59, 72 h, 119 h 59 et 120 h', () => {
-    const rapport: Rapport = { id: 'r1', date: '2026-12-10', heure: '12:00', raison: null };
+    const rapport: Rapport = { id: 'r1', date: '2026-12-10', heure: '12:00', raison: null, priseUrgence: null };
     const cas: [string, string, { vih: boolean; contraception: boolean }][] = [
       ['71 h 59', '2026-12-13T11:59:00', { vih: true, contraception: true }],
       ['72 h', '2026-12-13T12:00:00', { vih: false, contraception: true }],
@@ -298,7 +304,7 @@ describe('parcours d’urgence', () => {
   it('affiche le temps écoulé et restant, puis supprime le rapport en deux temps', async () => {
     await useSession
       .getState()
-      .ecrire((d) => d.enregistrerRapport({ id: 'r1', date: '2026-12-14', heure: '08:00', raison: null }, []));
+      .ecrire((d) => d.enregistrerRapport({ id: 'r1', date: '2026-12-14', heure: '08:00', raison: null, priseUrgence: null }, []));
     mockParams = { id: 'r1' };
     figerHorloge('2026-12-14T10:30:00');
     await rendre(<UrgenceSituation />);
@@ -314,6 +320,69 @@ describe('parcours d’urgence', () => {
     expect(screen.getByText(/n’est pas de ta faute/)).toBeTruthy();
     expect(screen.getByText('Rien n’est enregistré sur cet écran.')).toBeTruthy();
     expect(useSession.getState().rapports).toEqual([]);
+  });
+});
+
+describe('noter un rapport (D64)', () => {
+  it('« Oui » : félicitations et rien n’est enregistré', async () => {
+    await rendre(<EcranRapport />);
+    await fireEvent.press(screen.getByTestId('rapport-oui'));
+    expect(screen.getByTestId('rapport-bravo')).toBeTruthy();
+    expect(screen.getByText('Félicitations !')).toBeTruthy();
+    expect(useSession.getState().rapports).toEqual([]);
+    expect(useSession.getState().ponctuels).toEqual([]);
+    await fireEvent.press(screen.getByTestId('rapport-terminer'));
+    expect(mockRouteur.back).toHaveBeenCalled();
+  });
+
+  it('« Non » : ouvre le parcours d’urgence', async () => {
+    await rendre(<EcranRapport />);
+    await fireEvent.press(screen.getByTestId('rapport-non'));
+    expect(mockRouteur.replace).toHaveBeenCalledWith('/urgence');
+    expect(useSession.getState().rapports).toEqual([]);
+  });
+
+  it('noter la prise arrête les rappels toutes les 2 h ; annuler les rétablit', async () => {
+    figerHorloge('2026-12-14T12:02:00');
+    await rendre(<UrgenceSaisie />);
+    await fireEvent.press(screen.getByTestId('raison-preservatif'));
+    await fireEvent.press(screen.getByTestId('urgence-continuer'));
+    const id = useSession.getState().rapports[0]!.id;
+    mockParams = { id };
+    figerHorloge('2026-12-14T15:30:00');
+    await rendre(<UrgenceSituation />);
+    await fireEvent.press(screen.getByTestId('prise-faite'));
+    const apres = useSession.getState();
+    expect(apres.rapports[0]?.priseUrgence).toBe(new Date(2026, 11, 14, 15, 30).toISOString());
+    expect(apres.ponctuels.map((p) => p.type)).toEqual(['test']);
+    expect(screen.getByText(/Notée le lundi 14 décembre 2026 à 15:30/)).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('prise-annuler'));
+    const retour = useSession.getState();
+    expect(retour.rapports[0]?.priseUrgence).toBeNull();
+    expect(retour.ponctuels[0]?.quand).toEqual(new Date(2026, 11, 14, 16, 0));
+    expect(retour.ponctuels.filter((p) => p.type === 'point').length).toBeGreaterThan(30);
+  });
+
+  it('l’accueil propose « Un petit point t’attend » tant que la prise n’est pas notée', async () => {
+    await useSession
+      .getState()
+      .ecrire((d) => d.enregistrerRapport({ id: 'r1', date: JOUR, heure: '08:00', raison: 'sans_methode', priseUrgence: null }, []));
+    figerHorloge('2026-12-14T10:00:00');
+    await rendre(<Aujourdhui />);
+    await fireEvent.press(screen.getByTestId('carte-point-attend'));
+    expect(mockRouteur.push).toHaveBeenCalledWith({ pathname: '/urgence/[id]', params: { id: 'r1' } });
+  });
+
+  it('l’accueil ne la montre plus une fois la prise notée', async () => {
+    await useSession.getState().ecrire((d) =>
+      d.enregistrerRapport(
+        { id: 'r1', date: JOUR, heure: '08:00', raison: 'sans_methode', priseUrgence: '2026-12-14T09:00:00.000Z' },
+        [],
+      ),
+    );
+    figerHorloge('2026-12-14T10:00:00');
+    await rendre(<Aujourdhui />);
+    expect(screen.queryByTestId('carte-point-attend')).toBeNull();
   });
 });
 

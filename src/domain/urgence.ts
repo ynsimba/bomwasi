@@ -5,7 +5,11 @@ import type { Rapport } from './types';
 export const HEURES_ORIENTATION_PEP = 72;
 export const HEURES_CONTRACEPTION_URGENCE = 120;
 export const JOURS_AVANT_TEST = 21;
-export const NB_MAX_RAPPELS_NEUTRES = 2;
+/** Rythme des rappels neutres tant qu'aucune prise n'est notée (D64, choix de la porteuse du projet). */
+export const INTERVALLE_RAPPELS_URGENCE_H = 2;
+/** Pas de rappel la nuit : de 22 h à 7 h, reporté à 7 h (D64). */
+export const DEBUT_NUIT_H = 22;
+export const FIN_NUIT_H = 7;
 
 export type EtatUrgence = 'invalide' | 'agir_et_pep' | 'agir' | 'soignant';
 
@@ -58,17 +62,33 @@ export interface RappelUrgence {
   type: 'point' | 'test';
 }
 
+/** Reporte un instant tombant la nuit (22 h – 7 h) au matin suivant, 7 h. */
+export function horsNuit(quand: Date): Date {
+  const h = quand.getHours();
+  if (h >= FIN_NUIT_H && h < DEBUT_NUIT_H) return quand;
+  const matin = new Date(quand);
+  if (h >= DEBUT_NUIT_H) matin.setDate(matin.getDate() + 1);
+  matin.setHours(FIN_NUIT_H, 0, 0, 0);
+  return matin;
+}
+
 /**
- * Au plus deux rappels neutres (dans 2 h et dans 24 h), seulement tant que la
- * fenêtre de 120 h est ouverte, puis une proposition de test 21 jours après.
+ * Rappels neutres toutes les 2 h à partir de l'heure du rapport, tant que la
+ * fenêtre de 120 h est ouverte et qu'aucune prise de contraception d'urgence
+ * n'est notée ; la nuit (22 h – 7 h), un seul rappel à 7 h. Puis, dans tous
+ * les cas, une proposition de test 21 jours après (SPEC §7, D64).
  */
-export function rappelsUrgence(r: Pick<Rapport, 'date' | 'heure'>, maintenant: Date): RappelUrgence[] {
-  const debut = instantRapport(r);
-  const finFenetre = debut.getTime() + HEURES_CONTRACEPTION_URGENCE * 3_600_000;
+export function rappelsUrgence(r: Pick<Rapport, 'date' | 'heure' | 'priseUrgence'>, maintenant: Date): RappelUrgence[] {
+  const debut = instantRapport(r).getTime();
+  const finFenetre = debut + HEURES_CONTRACEPTION_URGENCE * 3_600_000;
   const rappels: RappelUrgence[] = [];
-  for (const h of [2, 24]) {
-    const quand = new Date(maintenant.getTime() + h * 3_600_000);
-    if (quand.getTime() < finFenetre && rappels.length < NB_MAX_RAPPELS_NEUTRES) {
+  if (r.priseUrgence === null) {
+    const vus = new Set<number>();
+    for (let k = 1; debut + k * INTERVALLE_RAPPELS_URGENCE_H * 3_600_000 < finFenetre; k += 1) {
+      const quand = horsNuit(new Date(debut + k * INTERVALLE_RAPPELS_URGENCE_H * 3_600_000));
+      const t = quand.getTime();
+      if (t <= maintenant.getTime() || t >= finFenetre || vus.has(t)) continue;
+      vus.add(t);
       rappels.push({ quand, type: 'point' });
     }
   }
@@ -76,4 +96,21 @@ export function rappelsUrgence(r: Pick<Rapport, 'date' | 'heure'>, maintenant: D
   test.setHours(9, 0, 0, 0);
   if (test.getTime() > maintenant.getTime()) rappels.push({ quand: test, type: 'test' });
   return rappels;
+}
+
+/**
+ * Rapport pour lequel une action reste possible : moins de 120 h et aucune
+ * prise notée. Le plus récent s'il y en a plusieurs.
+ */
+export function urgenceEnCours<R extends Pick<Rapport, 'date' | 'heure' | 'priseUrgence'>>(
+  rapports: readonly R[],
+  maintenant: Date,
+): R | null {
+  let choisi: R | null = null;
+  for (const r of rapports) {
+    const etat = etatUrgence(heuresEcoulees(r, maintenant));
+    if (r.priseUrgence !== null || (etat !== 'agir_et_pep' && etat !== 'agir')) continue;
+    if (choisi === null || instantRapport(r).getTime() > instantRapport(choisi).getTime()) choisi = r;
+  }
+  return choisi;
 }

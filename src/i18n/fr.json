@@ -248,7 +248,9 @@
         "moyenne": "Estimation moyenne",
         "bonne": "Estimation fiable"
       }
-    }
+    },
+    "pointAttend": "Un petit point t’attend",
+    "pointAttendAide": "Touche pour voir où tu en es."
   },
   "journal": {
     "titre": "Noter : {{date}}",
@@ -293,7 +295,9 @@
     "noteAide": "Visible seulement sur ce téléphone.",
     "noteTropLongue": "500 caractères au maximum.",
     "enregistre": "Enregistré",
-    "supprimerJour": "Effacer ce jour"
+    "supprimerJour": "Effacer ce jour",
+    "noterRapport": "Noter un rapport",
+    "noterRapportAide": "Bomwasi te demandera si tu étais protégée."
   },
   "calendrier": {
     "noteePresente": "note enregistrée",
@@ -511,7 +515,11 @@
     "supprimerTexte": "Le rapport et ses rappels seront supprimés.",
     "supprimerConfirmer": "Oui, supprimer",
     "pasVouluTitre": "Ce rapport n’était pas voulu",
-    "rienEnregistre": "Rien n’est enregistré sur cet écran."
+    "rienEnregistre": "Rien n’est enregistré sur cet écran.",
+    "priseTitre": "Contraception d’urgence",
+    "priseAide": "Dès que c’est fait, note-le ici : les rappels toutes les 2 heures s’arrêtent.",
+    "priseFaite": "C’est fait",
+    "priseNotee": "Notée le {{date}} à {{heure}}. Les rappels sont arrêtés."
   },
   "rappels": {
     "titre": "Mes rappels",
@@ -645,5 +653,15 @@
     "etatContenus": "{{valides}} validés sur {{total}}. Les autres portent la mention « Non validé ».",
     "sources": "Sources",
     "sourcesAide": "Les contenus sont rédigés à partir de ces pages. Les ouvrir nécessite une connexion."
+  },
+  "rapport": {
+    "titre": "Noter un rapport",
+    "question": "Lors de ce rapport, étais-tu protégée ?",
+    "questionAide": "En cas de doute (préservatif qui a glissé ou s’est déchiré, oubli de ta méthode), réponds « Non » : Bomwasi te dira quoi faire.",
+    "oui": "Oui, j’étais protégée",
+    "non": "Non, ou je ne suis pas sûre",
+    "bravoTitre": "Félicitations !",
+    "bravo": "Tu as pensé à te protéger. Rien n’est enregistré dans l’application.",
+    "terminer": "Terminé"
   }
 }

@@ -216,18 +216,25 @@ export class DepotSql implements Depot {
   }
 
   async lireRapports(): Promise<Rapport[]> {
-    const lignes = await this.ex.tous<{ id: string; date: string; heure: string; raison: string | null }>(
-      'SELECT id, date, heure, raison FROM rapports ORDER BY date, heure',
+    const lignes = await this.ex.tous<{ id: string; date: string; heure: string; raison: string | null; prise_urgence: string | null }>(
+      'SELECT id, date, heure, raison, prise_urgence FROM rapports ORDER BY date, heure',
     );
-    return lignes.map((l) => ({ ...l, raison: l.raison as RaisonRapport | null }));
+    return lignes.map((l) => ({
+      id: l.id,
+      date: l.date,
+      heure: l.heure,
+      raison: l.raison as RaisonRapport | null,
+      priseUrgence: l.prise_urgence,
+    }));
   }
 
   async enregistrerRapport(r: Rapport, rappels: readonly RappelPonctuel[]): Promise<void> {
     await this.ex.transaction(async () => {
       await this.ex.lancer(
-        `INSERT INTO rapports (id, date, heure, raison) VALUES (?, ?, ?, ?)
-         ON CONFLICT(id) DO UPDATE SET date = excluded.date, heure = excluded.heure, raison = excluded.raison`,
-        [r.id, r.date, r.heure, r.raison],
+        `INSERT INTO rapports (id, date, heure, raison, prise_urgence) VALUES (?, ?, ?, ?, ?)
+         ON CONFLICT(id) DO UPDATE SET date = excluded.date, heure = excluded.heure, raison = excluded.raison,
+           prise_urgence = excluded.prise_urgence`,
+        [r.id, r.date, r.heure, r.raison, r.priseUrgence],
       );
       await this.ex.lancer('DELETE FROM rappels WHERE rapport_id = ?', [r.id]);
       for (const rp of rappels) {

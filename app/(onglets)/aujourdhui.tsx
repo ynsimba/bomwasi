@@ -1,12 +1,13 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
-import Animated from 'react-native-reanimated';
+import Animated, { FadeInDown, ReduceMotion } from 'react-native-reanimated';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { natureJour, proposerTestApresRetard } from '@/domain/cycle';
 import { depuisDateLocale, type DateCivile } from '@/domain/dates';
 import type { Flux } from '@/domain/types';
+import { urgenceEnCours } from '@/domain/urgence';
 import { AnneauCycle } from '@/features/accueil/AnneauCycle';
 import { cleSalutation } from '@/features/accueil/anneau';
 import { BandeSemaine } from '@/features/accueil/BandeSemaine';
@@ -14,7 +15,21 @@ import { FeuilleNoter } from '@/features/journal/FeuilleNoter';
 import { planSession } from '@/features/session/rappels-session';
 import { estHormonale, methodeCourante, predictionDe } from '@/features/session/selecteurs';
 import { useSession } from '@/features/session/session';
-import { Bandeau, Bouton, CarteAction, Cloche, CoucheEtats, Ecran, Icone, iconesInterface, iconesMetier, libelleJourSemaine, Texte, useEtats } from '@/ui';
+import {
+  Bandeau,
+  Bouton,
+  CarteAction,
+  CarteVedette,
+  Cloche,
+  CoucheEtats,
+  Ecran,
+  Icone,
+  iconesInterface,
+  iconesMetier,
+  libelleJourSemaine,
+  Texte,
+  useEtats,
+} from '@/ui';
 
 export default function Aujourdhui() {
   const { t } = useTranslation();
@@ -25,9 +40,11 @@ export default function Aujourdhui() {
   // Chaque arrivée sur l'onglet rejoue la bande et retrace l'anneau ; hors de l'écran, la pulsation s'arrête.
   const [passage, setPassage] = useState(0);
   const [visible, setVisible] = useState(true);
+  const [arrivee, setArrivee] = useState(() => new Date());
   useFocusEffect(
     useCallback(() => {
       setPassage((n) => n + 1);
+      setArrivee(new Date());
       setVisible(true);
       return () => setVisible(false);
     }, []),
@@ -39,6 +56,8 @@ export default function Aujourdhui() {
   const flux = useMemo(() => new Map<DateCivile, Flux | null>(journal.map((j) => [j.date, j.flux])), [journal]);
   const etatsCloche = useEtats({ echelle: 0.92 });
   const prochain = useMemo(() => planSession(session, jour, new Date())[0] ?? null, [session, jour]);
+  // Rapport pour lequel une action reste possible (D64) : la notification neutre mène ici. Recalculé à chaque arrivée.
+  const enCours = useMemo(() => urgenceEnCours(session.rapports, arrivee), [session.rapports, arrivee]);
 
   const libelleRappels = prochain
     ? `${t('rappels.titre')}. ${t('accueil.prochainRappel')} : ${t('accueil.rappelLe', {
@@ -74,6 +93,21 @@ export default function Aujourdhui() {
             </Pressable>
           </Animated.View>
         </View>
+
+        {enCours ? (
+          <Animated.View entering={FadeInDown.duration(320).reduceMotion(ReduceMotion.System)}>
+            <View className="px-ecran">
+              <CarteVedette
+                testID="carte-point-attend"
+                titre={t('accueil.pointAttend')}
+                texte={t('accueil.pointAttendAide')}
+                arrets={[{ couleur: 'rose', opacite: 0.75 }, { couleur: 'peche' }]}
+                icone={iconesInterface.ouvrir}
+                onPress={() => router.push({ pathname: '/urgence/[id]', params: { id: enCours.id } })}
+              />
+            </View>
+          </Animated.View>
+        ) : null}
 
         <BandeSemaine
           key={passage}
